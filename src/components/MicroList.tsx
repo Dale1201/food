@@ -21,7 +21,10 @@ export function MicroList({ rows }: { rows: MicroRow[] }) {
               {r.quality && r.quality !== 'measured' && <Badge kind={r.quality} />}
             </span>
             <NutrientBar fraction={r.fraction} tone={r.overUl ? 'danger' : 'accent'} />
-            <span className="text-right tabular-nums text-muted">{r.amount === null ? 'no data' : `${formatAmount(r.amount)} ${formatUnit(r.unit)}`}</span>
+            <span className="text-right tabular-nums text-muted" title={r.missingCount ? `${r.missingCount} item${r.missingCount > 1 ? 's' : ''} without data` : undefined}>
+              {r.amount === null ? 'no data' : `${r.missingCount ? '≥ ' : ''}${formatAmount(r.amount)} ${formatUnit(r.unit)}`}
+              {r.missingCount > 0 && <span className="block text-[11px]">{r.missingCount} item{r.missingCount > 1 ? 's' : ''} no data</span>}
+            </span>
             <span className={`text-right tabular-nums ${r.overUl ? 'text-danger' : ''}`}>{r.fraction === null ? '-' : formatPct(r.fraction)}</span>
           </li>
         ))}

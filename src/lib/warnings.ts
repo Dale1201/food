@@ -15,12 +15,12 @@ export function ulAmount(key: NutrientKey, amounts: Partial<Record<NutrientKey, 
   return amounts[UL_BASIS[key] ?? key];
 }
 
-export function warningsFor(amounts: Partial<Record<NutrientKey, number>>, targets: Targets): Warning[] {
+export function warningsFor(amounts: Partial<Record<NutrientKey, number>>, targets: Targets, highFraction = 1 / 3): Warning[] {
   const out: Warning[] = [];
   for (const k of HIGH_IN) {
     const v = amounts[k];
     const t = targets[k];
-    if (v !== undefined && t && v > t.amount / 3) out.push({ key: k, level: 'high' });
+    if (v !== undefined && t && v > t.amount * highFraction) out.push({ key: k, level: 'high' });
   }
   for (const [k, t] of Object.entries(targets) as [NutrientKey, Target][]) {
     const v = ulAmount(k, amounts);

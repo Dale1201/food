@@ -20,10 +20,12 @@ export function MacroCard({
   amounts,
   qualities,
   warnings,
+  missing = {},
 }: {
   amounts: Partial<Record<NutrientKey, number>>;
   qualities: Partial<Record<NutrientKey, Quality>>;
   warnings: Warning[];
+  missing?: Partial<Record<NutrientKey, number>>;
 }) {
   const p = amounts.protein ?? 0;
   const c = amounts.carbs ?? 0;
@@ -34,10 +36,15 @@ export function MacroCard({
     <section className="rounded-lg border border-line bg-surface p-5">
       <div className="flex items-baseline gap-2">
         <span className="text-3xl font-semibold tabular-nums" data-testid="kcal">
-          {amounts.energy_kj === undefined ? '-' : formatAmount(kcal(amounts.energy_kj))}
+          {amounts.energy_kj === undefined ? '-' : `${missing.energy_kj ? '≥ ' : ''}${formatAmount(kcal(amounts.energy_kj))}`}
         </span>
         <span className="text-muted">kcal</span>
         {amounts.energy_kj !== undefined && <span className="ml-2 text-sm text-muted">{formatAmount(amounts.energy_kj)} kJ</span>}
+        {missing.energy_kj ? (
+          <span className="ml-2 text-xs text-muted">
+            ({missing.energy_kj} item{missing.energy_kj > 1 ? 's' : ''} no data)
+          </span>
+        ) : null}
       </div>
       {split && (
         <div className="mt-4">
@@ -58,7 +65,12 @@ export function MacroCard({
           <div key={key}>
             <dt className="text-xs text-muted">{label}</dt>
             <dd className="text-lg tabular-nums">
-              {amounts[key] === undefined ? '-' : `${formatAmount(amounts[key]!)} ${NUTRIENT_BY_KEY[key].unit}`}
+              {amounts[key] === undefined ? '-' : `${missing[key] ? '≥ ' : ''}${formatAmount(amounts[key]!)} ${NUTRIENT_BY_KEY[key].unit}`}
+              {missing[key] ? (
+                <span className="block text-[11px] text-muted">
+                  {missing[key]} item{missing[key]! > 1 ? 's' : ''} no data
+                </span>
+              ) : null}
               {qualities[key] === 'estimated' && (
                 <span className="ml-1.5 align-middle text-[11px] text-warn" title="Estimated from a similar food">
                   est.

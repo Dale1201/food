@@ -112,3 +112,14 @@ test('dark mode native controls use the dark color scheme', async ({ browser }) 
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toContain('dark');
   await page.close();
 });
+
+test('expanded US section resets for a new search; chips have full-name labels', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Search foods').fill('egg');
+  await page.getByRole('button', { name: /results from US data/ }).click();
+  await expect(page.getByRole('button', { name: /results from US data/ })).toHaveCount(0);
+  await page.getByLabel('Search foods').fill('milk');
+  await expect(page.getByRole('button', { name: /results from US data/ })).toBeVisible();
+  await page.getByLabel('Search foods').fill('egg');
+  await expect(page.getByRole('link', { name: 'Egg, chicken, whole, poached' })).toBeVisible();
+});

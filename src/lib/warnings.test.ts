@@ -23,3 +23,8 @@ test('vitamin A upper limit applies to preformed retinol only', () => {
 test('energy and protein never warn', () => {
   expect(warningsFor({ energy_kj: 8000, protein: 200 }, t)).toEqual([]);
 });
+
+test('a whole day is only "high" above the full daily limit', () => {
+  expect(warningsFor({ sodium: 1500 }, t, 1)).toEqual([]);
+  expect(warningsFor({ sodium: 2100 }, t, 1)).toEqual([{ key: 'sodium', level: 'high' }]);
+});

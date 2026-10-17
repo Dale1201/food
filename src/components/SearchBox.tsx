@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { FoodSummary } from '@/lib/types';
-import { FoodRow } from './FoodRow';
+import { SearchResults } from './SearchResults';
 
 export function SearchBox() {
   const [q, setQ] = useState('');
@@ -35,11 +35,11 @@ export function SearchBox() {
         className="w-full rounded-lg border border-line bg-surface px-4 py-3 text-lg outline-none placeholder:text-muted focus:border-accent"
       />
       {shown && (
-        <div className="mt-3 divide-y divide-line" data-testid="results">
+        <div className="mt-6" data-testid="results">
           {shown.foods.length === 0 ? (
             <p className="px-3 py-6 text-muted">No foods match &ldquo;{shown.q}&rdquo;.</p>
           ) : (
-            shown.foods.map((f) => <FoodRow key={f.id} food={f} />)
+            <SearchResults foods={shown.foods} query={shown.q} />
           )}
         </div>
       )}

@@ -5,9 +5,11 @@ import { targetsFor } from '@/lib/nrv';
 import { parseProfile } from '@/lib/profile';
 import { amountsFor, scale } from '@/lib/serving';
 import { useStore } from '@/lib/store';
-import { isNutrientKey, type NutrientKey } from '@/lib/nutrients';
-import type { FoodDetail, Quality } from '@/lib/types';
+import { qualitiesOf } from '@/lib/totals';
+import type { ItemPortion } from '@/lib/day';
+import type { FoodDetail } from '@/lib/types';
 import { warningsFor } from '@/lib/warnings';
+import { AddToDay } from './AddToDay';
 import { MacroCard } from './MacroCard';
 import { MicroList } from './MicroList';
 import { buildMicroRows } from './micro-rows';
@@ -15,19 +17,22 @@ import { ServingPicker } from './ServingPicker';
 
 export function FoodView({ food }: { food: FoodDetail }) {
   const [profile] = useStore('profile', parseProfile);
-  const [grams, setGrams] = useState(food.portions.find((p) => p.isDefault)?.grams ?? 100);
+  const [sel, setSel] = useState<{ portion: ItemPortion; qty: number }>(() => {
+    const p = food.portions.find((x) => x.isDefault);
+    return { portion: p ? { label: p.label, grams: p.grams } : { label: '100 g', grams: 100 }, qty: 1 };
+  });
+  const grams = sel.portion.grams * sel.qty;
   const amounts = useMemo(() => amountsFor(food.nutrients, grams), [food, grams]);
   const warnings = useMemo(() => warningsFor(amounts, targetsFor(profile)), [amounts, profile]);
   const rows = useMemo(() => buildMicroRows(food, grams, profile), [food, grams, profile]);
-  const qualities = useMemo(() => {
-    const q: Partial<Record<NutrientKey, Quality>> = {};
-    for (const n of food.nutrients) if (isNutrientKey(n.key)) q[n.key] = n.quality;
-    return q;
-  }, [food]);
+  const qualities = useMemo(() => qualitiesOf(food.nutrients), [food]);
   const raw = food.nutrients.filter((n) => n.key.startsWith('raw:'));
   return (
     <div className="space-y-6">
-      <ServingPicker portions={food.portions} grams={grams} onChange={setGrams} />
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <ServingPicker portions={food.portions} grams={grams} onChange={(portion, qty) => setSel({ portion, qty })} />
+        <AddToDay food={food} portion={sel.portion} qty={sel.qty} />
+      </div>
       <MacroCard amounts={amounts} qualities={qualities} warnings={warnings} />
       <MicroList rows={rows} />
       {raw.length > 0 && (

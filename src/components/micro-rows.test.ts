@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { buildMicroRows } from './micro-rows';
+import { buildMicroRows, microRowsFromAmounts } from './micro-rows';
 import { DEFAULT_PROFILE } from '@/lib/profile';
 import type { FoodDetail } from '@/lib/types';
 
@@ -34,4 +34,10 @@ test('rows with data come before rows without, keeping profile order within each
 test('beta-carotene-rich food is not flagged over the vitamin A limit', () => {
   const carrot = { nutrients: [{ key: 'vit_a', per100: 5000, quality: 'measured' }] } as unknown as FoodDetail;
   expect(buildMicroRows(carrot, 100, DEFAULT_PROFILE).find((r) => r.key === 'vit_a')!.overUl).toBe(false);
+});
+
+test('microRowsFromAmounts carries missing counts', () => {
+  const rows = microRowsFromAmounts({ iron: 9 }, { iron: 'measured' }, { ...DEFAULT_PROFILE, sex: 'female' }, { iron: 2 });
+  expect(rows[0]).toMatchObject({ key: 'iron', amount: 9, fraction: 0.5, missingCount: 2 });
+  expect(rows.find((r) => r.key === 'zinc')!.missingCount).toBe(0);
 });
