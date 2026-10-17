@@ -1,0 +1,41 @@
+import type { NutrientKey } from './nutrients';
+
+export type Quality = 'measured' | 'official' | 'reported' | 'estimated';
+export type FoodKind = 'ingredient' | 'dish' | 'fast_food';
+export type Region = 'au' | 'us';
+export type FoodSource = 'afcd' | 'ausnut' | 'usda' | 'chain';
+
+export interface Portion {
+  label: string;
+  grams: number;
+  isDefault: boolean;
+}
+
+export interface NutrientValue {
+  key: NutrientKey | `raw:${string}`;
+  per100: number;
+  quality: Quality;
+}
+
+export interface FoodSummary {
+  id: string;
+  name: string;
+  source: FoodSource;
+  kind: FoodKind;
+  region: Region;
+  chain: string | null;
+  chainName: string | null;
+  grade: string | null;
+  defaultPortion: Portion | null;
+  energyKjPer100: number | null;
+  proteinPer100: number | null;
+}
+
+export interface FoodDetail extends FoodSummary {
+  category: string | null;
+  sourceUrl: string | null;
+  estimateRef: { id: string; name: string } | null;
+  nrf: number | null;
+  nutrients: NutrientValue[];
+  portions: Portion[];
+}

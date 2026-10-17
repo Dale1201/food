@@ -1,0 +1,156 @@
+{
+  "slug": "guzman-au",
+  "name": "Guzman y Gomez",
+  "aliases": [
+    "guzman",
+    "gyg",
+    "guzman y gomez",
+    "mexican"
+  ],
+  "items": [
+    {
+      "slug": "chicken-burrito",
+      "name": "Chicken Burrito (Mild Grilled)",
+      "category": "Burritos",
+      "serve": {
+        "label": "1 regular burrito",
+        "grams": 480
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3250,
+        "protein": 47.2,
+        "fat": 26,
+        "sat_fat": 12.7,
+        "carbs": 87.9,
+        "sugars": 5.4,
+        "fibre": 7,
+        "sodium": 1910
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-meals-mild-grilled-chicken-burrito/4Lwvz3nDQ26mdU6nz_ExTQ",
+      "estimate_from": "usda-170334",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "beef-burrito",
+      "name": "Shredded Beef Burrito (Mild Slow Cooked)",
+      "category": "Burritos",
+      "serve": {
+        "label": "1 regular burrito",
+        "grams": 480
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3360,
+        "protein": 49.3,
+        "fat": 27.8,
+        "sat_fat": 13.7,
+        "carbs": 87.9,
+        "sugars": 5.4,
+        "fibre": 7,
+        "sodium": 1950
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-meals-mild-slow-cooked-beef-burrito/uXkrcE1IRw2UDdDI_FlNsA",
+      "estimate_from": "usda-170735",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-burrito-bowl",
+      "name": "Chicken Burrito Bowl (Mild Grilled)",
+      "category": "Bowls",
+      "serve": {
+        "label": "1 burrito bowl",
+        "grams": 455
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2780,
+        "protein": 62.7,
+        "fat": 23,
+        "sat_fat": 9.2,
+        "carbs": 71,
+        "sugars": 3.2,
+        "fibre": 6.3,
+        "sodium": 1660
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-meals-mild-grilled-chicken-burrito-bowl/a0Xa5AgeR2uzcgCX3AEdVg",
+      "estimate_from": "fsanz-F010547",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "corn-chips",
+      "name": "Corn Chips (no guacamole)",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve",
+        "grams": 100
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2170,
+        "protein": 7,
+        "fat": 28.4,
+        "sat_fat": 2.5,
+        "carbs": 56.5,
+        "sugars": 1.4,
+        "fibre": 5.4,
+        "sodium": 280
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-sides-corn-chips/wf1dzQrHTEyAMJCe6IPI5A",
+      "estimate_from": "fsanz-F010429",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-nachos",
+      "name": "Chicken Nachos (Mild Grilled)",
+      "category": "Nachos",
+      "serve": {
+        "label": "1 meal",
+        "grams": 500
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 4630,
+        "protein": 52.1,
+        "fat": 67.2,
+        "sat_fat": 20.2,
+        "carbs": 71.9,
+        "sugars": 5,
+        "fibre": 11.9,
+        "sodium": 1820
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-meals-mild-grilled-chicken-nachos/Gdb4_IqiRmybIVQgUGyFUg",
+      "estimate_from": "fsanz-F005528",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-soft-taco",
+      "name": "Chicken Soft Taco (Mild Grilled)",
+      "category": "Tacos",
+      "serve": {
+        "label": "1 taco",
+        "grams": 118
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 813,
+        "protein": 15.3,
+        "fat": 8.1,
+        "sat_fat": 4.1,
+        "carbs": 14.5,
+        "sugars": 1.8,
+        "fibre": 1.1,
+        "sodium": 455
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-meals-mild-grilled-chicken-soft-taco/TyrF6a--SHyWstjOzQEWqw",
+      "estimate_from": "usda-170764",
+      "serve_grams_estimated": false
+    }
+  ]
+}

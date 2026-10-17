@@ -1,0 +1,185 @@
+{
+  "slug": "subway-au",
+  "name": "Subway",
+  "aliases": [
+    "subway",
+    "sub",
+    "subs"
+  ],
+  "items": [
+    {
+      "slug": "chicken-teriyaki",
+      "name": "Chicken Teriyaki",
+      "category": "Subs",
+      "serve": {
+        "label": "6-inch sub",
+        "grams": 243
+      },
+      "extra_portions": [
+        {
+          "label": "Footlong",
+          "grams": 486
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1300,
+        "protein": 22.8,
+        "fat": 4.1,
+        "sat_fat": 0.9,
+        "carbs": 45.5,
+        "sugars": 10.7,
+        "fibre": 3.9,
+        "sodium": 709
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-chicken-teriyaki-6-white-sub-with-salad-no-cheese-or-dressing/kW7269v3TaezJjJ8K9bOsw",
+      "estimate_from": "usda-170314",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "italian-bmt",
+      "name": "Italian B.M.T.",
+      "category": "Subs",
+      "serve": {
+        "label": "6-inch sub",
+        "grams": 216
+      },
+      "extra_portions": [
+        {
+          "label": "Footlong",
+          "grams": 432
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1570,
+        "protein": 20.2,
+        "fat": 14.8,
+        "sat_fat": 5.3,
+        "carbs": 39.7,
+        "sugars": 5.7,
+        "fibre": 3,
+        "sodium": 1010
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-italian-bmt-6-white-sub-with-salad-no-cheese-or-dressing/Tff6NLMpRa2YNv_CD1ccgg",
+      "estimate_from": "usda-170315",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "veggie-delite-avo",
+      "name": "Veggie Delite with Avo",
+      "category": "Subs",
+      "serve": {
+        "label": "6-inch sub",
+        "grams": 193
+      },
+      "extra_portions": [
+        {
+          "label": "Footlong",
+          "grams": 386
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1130,
+        "protein": 9.5,
+        "fat": 7.6,
+        "sat_fat": 1,
+        "carbs": 41.4,
+        "sugars": 4.7,
+        "fibre": 3,
+        "sodium": 249
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-veggie-delite-with-avo-6-white-sub-with-salad-no-cheese-or-dressing/Vv8c_ceiRaKr2_Ex82pjlg",
+      "estimate_from": "fsanz-F007901",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "meatball-melt",
+      "name": "Meatball Melt Marinara",
+      "category": "Subs",
+      "serve": {
+        "label": "6-inch sub",
+        "grams": 297
+      },
+      "extra_portions": [
+        {
+          "label": "Footlong",
+          "grams": 594
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1920,
+        "protein": 22,
+        "fat": 19.4,
+        "sat_fat": 8.3,
+        "carbs": 48.3,
+        "sugars": 9.9,
+        "fibre": 4.4,
+        "sodium": 764
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-meatball-melt-marinara-6-white-sub-with-salad/C0k1OppdS86XnSgMbrDBKg",
+      "estimate_from": "usda-170708",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "turkey",
+      "name": "Turkey",
+      "category": "Subs",
+      "serve": {
+        "label": "6-inch sub",
+        "grams": 210
+      },
+      "extra_portions": [
+        {
+          "label": "Footlong",
+          "grams": 420
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1100,
+        "protein": 17.2,
+        "fat": 3.3,
+        "sat_fat": 0.7,
+        "carbs": 39.1,
+        "sugars": 5.6,
+        "fibre": 3.2,
+        "sodium": 548
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-turkey-6-white-sub-with-salad-no-cheese-or-dressing/Gn70IRq3QnGtjGca6X6uiw",
+      "estimate_from": "usda-170307",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-schnitzel",
+      "name": "Chicken Schnitzel",
+      "category": "Subs",
+      "serve": {
+        "label": "6-inch sub",
+        "grams": 263
+      },
+      "extra_portions": [
+        {
+          "label": "Footlong",
+          "grams": 526
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1810,
+        "protein": 29.2,
+        "fat": 13.8,
+        "sat_fat": 2.4,
+        "carbs": 46.5,
+        "sugars": 5.5,
+        "fibre": 3,
+        "sodium": 616
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-chicken-schnitzel-6-white-sub-with-salad-no-cheese-or-dressing/Hp7f9JSJSwWWk-qqOmJ50Q",
+      "estimate_from": "usda-170314",
+      "serve_grams_estimated": false
+    }
+  ]
+}

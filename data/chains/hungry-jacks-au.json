@@ -1,0 +1,151 @@
+{
+  "slug": "hungry-jacks-au",
+  "name": "Hungry Jack's",
+  "aliases": [
+    "hungry jacks",
+    "hungry jack",
+    "hj",
+    "hjs",
+    "burger king"
+  ],
+  "items": [
+    {
+      "slug": "whopper",
+      "name": "Whopper",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 270
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2750,
+        "protein": 28.3,
+        "fat": 39.3,
+        "sat_fat": 11.7,
+        "carbs": 47.9,
+        "sugars": 8,
+        "sodium": 837
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-whopper-burger/5NnJJQKHTw-6aT1KyECxQA",
+      "estimate_from": "usda-170727",
+      "serve_grams_estimated": true
+    },
+    {
+      "slug": "whopper-jr",
+      "name": "Whopper Jr",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 147
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1550,
+        "protein": 14.9,
+        "fat": 19.9,
+        "sat_fat": 5.4,
+        "carbs": 32.9,
+        "sugars": 4.6,
+        "sodium": 372
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-whopper-junior-burger/-a7OY1siRiiOOBQGhkj7xg",
+      "estimate_from": "usda-170328",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "cheeseburger",
+      "name": "Cheeseburger",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 121
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1320,
+        "protein": 16.3,
+        "fat": 14.4,
+        "sat_fat": 6.5,
+        "carbs": 30.4,
+        "sugars": 4.4,
+        "sodium": 614
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-cheeseburger/7k1KlIUkRtejs2nt6HXugQ",
+      "estimate_from": "usda-170329",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chips-medium",
+      "name": "Thick Cut Chips (medium)",
+      "category": "Sides",
+      "serve": {
+        "label": "1 medium serve",
+        "grams": 116
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1290,
+        "protein": 3.7,
+        "fat": 14.2,
+        "sat_fat": 1.9,
+        "carbs": 41.1,
+        "sugars": 0.3,
+        "sodium": 593
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-sides-thick-cut-chips-medium/InV88SOwRTmMIemsUssGyw",
+      "estimate_from": "usda-170327",
+      "serve_grams_estimated": true
+    },
+    {
+      "slug": "chicken-royale",
+      "name": "Chicken Royale",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 140
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1940,
+        "protein": 13.8,
+        "fat": 26.7,
+        "sat_fat": 2.7,
+        "carbs": 42,
+        "sugars": 3.3,
+        "sodium": 653
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-chicken-royale-burger/i89N6mn7TZiwZFyJ9qwAeQ",
+      "estimate_from": "usda-170331",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bacon-deluxe",
+      "name": "Bacon Deluxe",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 203
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2350,
+        "protein": 30,
+        "fat": 36,
+        "sat_fat": 14.6,
+        "carbs": 29.2,
+        "sugars": 3.3,
+        "sodium": 893
+      },
+      "values_source": "third_party",
+      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-bacon-deluxe-burger/J_XzOjn8QYS8-yNVszvq6g",
+      "estimate_from": "usda-170728",
+      "serve_grams_estimated": false
+    }
+  ]
+}
