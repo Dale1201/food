@@ -126,3 +126,14 @@ test('meal search dropdown closes when clicking elsewhere', async ({ page }) => 
   await page.getByRole('heading', { name: 'My day' }).click();
   await expect(page.getByTestId('meal-search-results')).toHaveCount(0);
 });
+
+test('day total splits protein into complete, incomplete and unknown', async ({ page }) => {
+  await page.goto('/');
+  await seed(page, {
+    breakfast: [item('a', 'usda-171287', 'Egg', 100), item('b', 'usda-168935', 'Rice', 100)].map((x) => ({ ...x, qty: 1 })),
+  });
+  await page.goto('/day');
+  const split = page.getByTestId('day-totals').getByTestId('protein-split');
+  await expect(split).toContainText('Complete');
+  await expect(split).toContainText('Incomplete');
+});

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { bestIndex, betterDirection } from '@/lib/compare';
 import { formatAmount, formatPct, formatUnit } from '@/lib/format';
 import { targetsFor } from '@/lib/nrv';
@@ -11,6 +11,7 @@ import { parseProfile } from '@/lib/profile';
 import { amountsFor } from '@/lib/serving';
 import { parseSavedList, useStore } from '@/lib/store';
 import type { FoodDetail } from '@/lib/types';
+import { proteinTypeText } from './ProteinType';
 
 const MACROS: NutrientKey[] = ['energy_kj', 'protein', 'carbs', 'fat', 'sat_fat', 'sugars', 'fibre', 'sodium'];
 
@@ -71,15 +72,33 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
             const t = targets[k];
             const showPct = !!t && t.kind !== 'limit';
             return (
-              <tr key={k} className="border-b border-line/60">
-                <td className="py-1.5">{def.name}</td>
-                {values.map((v, i) => (
-                  <td key={i} className={`py-1.5 pl-4 text-right tabular-nums ${best === i ? 'font-semibold text-accent' : ''}`}>
-                    {v === null ? <span className="text-muted">-</span> : `${formatAmount(v)} ${formatUnit(def.unit)}`}
-                    <span className="ml-2 inline-block w-10 text-xs font-normal text-muted">{showPct && v !== null ? formatPct(v / t!.amount) : ''}</span>
-                  </td>
-                ))}
-              </tr>
+              <Fragment key={k}>
+                <tr className="border-b border-line/60">
+                  <td className="py-1.5">{def.name}</td>
+                  {values.map((v, i) => (
+                    <td key={i} className={`py-1.5 pl-4 text-right tabular-nums ${best === i ? 'font-semibold text-accent' : ''}`}>
+                      {v === null ? <span className="text-muted">-</span> : `${formatAmount(v)} ${formatUnit(def.unit)}`}
+                      <span className="ml-2 inline-block w-10 text-xs font-normal text-muted">
+                        {showPct && v !== null ? formatPct(v / t!.amount) : ''}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+                {k === 'protein' && (
+                  <tr className="border-b border-line/60">
+                    <td className="py-1.5">Protein type</td>
+                    {foods.map((f) => (
+                      <td
+                        key={f.id}
+                        className={`py-1.5 pl-4 text-right ${f.proteinType === 'complete' ? 'text-accent' : f.proteinType ? 'text-warn' : 'text-muted'}`}
+                      >
+                        {proteinTypeText(f) ?? '-'}
+                        <span className="ml-2 inline-block w-10" />
+                      </td>
+                    ))}
+                  </tr>
+                )}
+              </Fragment>
             );
           })}
         </tbody>

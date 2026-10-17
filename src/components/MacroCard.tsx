@@ -21,11 +21,13 @@ export function MacroCard({
   qualities,
   warnings,
   missing = {},
+  proteinNote,
 }: {
   amounts: Partial<Record<NutrientKey, number>>;
   qualities: Partial<Record<NutrientKey, Quality>>;
   warnings: Warning[];
   missing?: Partial<Record<NutrientKey, number>>;
+  proteinNote?: React.ReactNode;
 }) {
   const p = amounts.protein ?? 0;
   const c = amounts.carbs ?? 0;
@@ -66,6 +68,7 @@ export function MacroCard({
             <dt className="text-xs text-muted">{label}</dt>
             <dd className="text-lg tabular-nums">
               {amounts[key] === undefined ? '-' : `${missing[key] ? '≥ ' : ''}${formatAmount(amounts[key]!)} ${NUTRIENT_BY_KEY[key].unit}`}
+              {key === 'protein' && proteinNote}
               {missing[key] ? (
                 <span className="block text-[11px] text-muted">
                   {missing[key]} item{missing[key]! > 1 ? 's' : ''} no data

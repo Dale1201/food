@@ -1,16 +1,10 @@
 import type { NutrientKey } from './nutrients';
-import { targetsFor } from './nrv';
-import { DEFAULT_PROFILE } from './profile';
+import { referenceTarget } from './nrv';
 import { kcal, MIN_KJ_FOR_DENSITY } from './serving';
 
 const POSITIVE: NutrientKey[] = ['protein', 'fibre', 'vit_a', 'vit_c', 'vit_e', 'calcium', 'iron', 'magnesium', 'potassium'];
 
-// Reference adult = mean of male and female 31-50 targets, so grades do not depend on the viewer.
-const REF = (() => {
-  const m = targetsFor({ ...DEFAULT_PROFILE, age: 40, sex: 'male' });
-  const f = targetsFor({ ...DEFAULT_PROFILE, age: 40, sex: 'female' });
-  return Object.fromEntries(POSITIVE.map((k) => [k, (m[k]!.amount + f[k]!.amount) / 2])) as Record<NutrientKey, number>;
-})();
+const REF = Object.fromEntries(POSITIVE.map((k) => [k, referenceTarget(k)!])) as Record<NutrientKey, number>;
 
 export type Grade = 'A' | 'B' | 'C' | 'D' | 'E';
 

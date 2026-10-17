@@ -11,6 +11,7 @@ import type { FoodDetail } from '@/lib/types';
 import { warningsFor } from '@/lib/warnings';
 import { AddToDay } from './AddToDay';
 import { MacroCard } from './MacroCard';
+import { ProteinType } from './ProteinType';
 import { MicroList } from './MicroList';
 import { buildMicroRows } from './micro-rows';
 import { ServingPicker } from './ServingPicker';
@@ -33,7 +34,7 @@ export function FoodView({ food }: { food: FoodDetail }) {
         <ServingPicker portions={food.portions} grams={grams} onChange={(portion, qty) => setSel({ portion, qty })} />
         <AddToDay food={food} portion={sel.portion} qty={sel.qty} />
       </div>
-      <MacroCard amounts={amounts} qualities={qualities} warnings={warnings} />
+      <MacroCard amounts={amounts} qualities={qualities} warnings={warnings} proteinNote={<ProteinType food={food} />} />
       <MicroList rows={rows} />
       {raw.length > 0 && (
         <details className="text-sm">

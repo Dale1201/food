@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { targetsFor } from './nrv';
+import { referenceTarget, targetsFor } from './nrv';
 import { MICRO_KEYS } from './nutrients';
 import { DEFAULT_PROFILE, type Profile } from './profile';
 
@@ -47,4 +47,10 @@ test('teen pregnancy and lactation use the 14-18 values', () => {
 
 test('chromium for girls 14-18 is 25', () => {
   expect(targetsFor(p({ sex: 'female', age: 15 })).chromium?.amount).toBe(25);
+});
+
+test('referenceTarget averages male and female 40 year old targets', () => {
+  expect(referenceTarget('iron')).toBe(13);
+  expect(referenceTarget('calcium')).toBe(1000);
+  expect(referenceTarget('sodium')).toBe(2000);
 });

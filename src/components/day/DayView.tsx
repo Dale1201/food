@@ -6,6 +6,7 @@ import {
   dayItemCount,
   deleteSavedMeal,
   emptyDay,
+  itemGrams,
   MEALS,
   parseDay,
   parseSavedMeals,
@@ -14,6 +15,8 @@ import {
   updateItem,
 } from '@/lib/day';
 import { useIsClient, useStore } from '@/lib/store';
+import { proteinSplit } from '@/lib/protein';
+import { scale } from '@/lib/serving';
 import { entriesFor, totalsFor } from '@/lib/totals';
 import { useFoodDetails } from '@/lib/useFoodDetails';
 import { toast } from '../Toaster';
@@ -31,6 +34,13 @@ export function DayView() {
   const confirmClear = confirmRequested && dayItemCount(day) > 0;
 
   const totals = totalsFor(entriesFor(all, getFood));
+  const protein = proteinSplit(
+    all.flatMap((i) => {
+      const f = getFood(i.foodId);
+      const per100 = f?.nutrients.find((n) => n.key === 'protein')?.per100;
+      return f && per100 !== undefined ? [{ protein: scale(per100, itemGrams(i)), type: f.proteinType }] : [];
+    }),
+  );
 
   return (
     <div className="space-y-8">
@@ -86,7 +96,7 @@ export function DayView() {
           />
         ))}
       </div>
-      {all.length > 0 && <DayTotals totals={totals} />}
+      {all.length > 0 && <DayTotals totals={totals} protein={protein} />}
       {saved.length > 0 && (
         <section>
           <h2 className="mb-2 text-sm font-medium text-muted">Saved meals</h2>

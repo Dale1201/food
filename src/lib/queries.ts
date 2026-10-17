@@ -1,12 +1,14 @@
 import 'server-only';
 import { getDb } from './db';
 import type { NutrientKey } from './nutrients';
+import type { ProteinType } from './protein';
 import { normalizeQuery, toFtsQuery } from './search';
 import { MIN_KJ_FOR_DENSITY } from './serving';
 import type { FoodDetail, FoodKind, FoodSummary, NutrientValue, Portion, Quality, Region } from './types';
 
 const SUMMARY_COLS = `
-  f.id, f.name, f.source, f.kind, f.region, f.chain, c.name AS chainName, f.grade,
+  f.id, f.name, f.source, f.kind, f.region, f.chain, c.name AS chainName, f.grade, f.nrf,
+  f.protein_type AS proteinType, f.protein_basis AS proteinBasis, f.weakest_aa AS weakestAa, f.amino_score AS aminoScore,
   p.label AS pLabel, p.grams AS pGrams,
   (SELECT per_100g FROM food_nutrients WHERE food_id = f.id AND key = 'energy_kj') AS energyKjPer100,
   (SELECT per_100g FROM food_nutrients WHERE food_id = f.id AND key = 'protein') AS proteinPer100`;
@@ -43,15 +45,15 @@ export function getFood(id: string): FoodDetail | null {
   const db = getDb();
   const r = db
     .prepare(
-      `SELECT ${SUMMARY_COLS}, f.category, f.source_url AS sourceUrl, f.nrf, f.estimate_ref AS estimateRefId,
+      `SELECT ${SUMMARY_COLS}, f.category, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
         (SELECT name FROM foods WHERE id = f.estimate_ref) AS estimateRefName
       FROM foods f ${SUMMARY_JOINS} WHERE f.id = ?`,
     )
     .get(id) as
-    | (SummaryRow & { category: string | null; sourceUrl: string | null; nrf: number | null; estimateRefId: string | null; estimateRefName: string | null })
+    | (SummaryRow & { category: string | null; sourceUrl: string | null; estimateRefId: string | null; estimateRefName: string | null })
     | undefined;
   if (!r) return null;
-  const { category, sourceUrl, nrf, estimateRefId, estimateRefName, ...summary } = r;
+  const { category, sourceUrl, estimateRefId, estimateRefName, ...summary } = r;
   const nutrients = db.prepare('SELECT key, per_100g AS per100, quality FROM food_nutrients WHERE food_id = ?').all(id) as NutrientValue[];
   const portions = (
     db.prepare('SELECT label, grams, is_default AS isDefault FROM portions WHERE food_id = ? ORDER BY sort').all(id) as (Omit<Portion, 'isDefault'> & {
@@ -62,7 +64,6 @@ export function getFood(id: string): FoodDetail | null {
     ...toSummary(summary),
     category,
     sourceUrl,
-    nrf,
     nutrients,
     portions,
     estimateRef: estimateRefId ? { id: estimateRefId, name: estimateRefName ?? estimateRefId } : null,
@@ -101,6 +102,9 @@ export interface FindOptions {
   kind?: FoodKind;
   region?: Region;
   limit?: number;
+  sort?: 'amount' | 'score';
+  minValue?: number;
+  proteinType?: ProteinType;
 }
 export interface FinderRow {
   food: FoodSummary;
@@ -119,9 +123,22 @@ export function findHigh(o: FindOptions): FinderRow[] {
       `SELECT ${SUMMARY_COLS}, ${value} AS value, n.quality AS quality
       FROM food_nutrients n JOIN foods f ON f.id = n.food_id ${SUMMARY_JOINS}
       LEFT JOIN food_nutrients e ON e.food_id = f.id AND e.key = 'energy_kj'
-      WHERE n.key = @key AND n.quality != 'estimated' AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region) AND value IS NOT NULL
-      ORDER BY value DESC LIMIT @limit`,
+      WHERE n.key = @key AND n.quality != 'estimated' AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region)
+        AND (@ptype IS NULL OR f.protein_type = @ptype)
+        AND value IS NOT NULL AND value >= @min ${o.sort === 'score' ? 'AND f.nrf IS NOT NULL' : ''}
+      ORDER BY ${o.sort === 'score' ? 'f.nrf DESC, value DESC' : 'value DESC'} LIMIT @limit`,
     )
-    .all({ key: o.key, kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? 50 }) as (SummaryRow & { value: number; quality: Quality })[];
+    .all({ key: o.key, kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? 50, min: o.minValue ?? 0, ptype: o.proteinType ?? null }) as (SummaryRow & { value: number; quality: Quality })[];
   return rows.map(({ value, quality, ...r }) => ({ food: toSummary(r), value, quality }));
+}
+
+export function findBestOverall(o: { kind?: FoodKind; region?: Region; limit?: number }): FinderRow[] {
+  const rows = getDb()
+    .prepare(
+      `SELECT ${SUMMARY_COLS} FROM foods f ${SUMMARY_JOINS}
+      WHERE f.nrf IS NOT NULL AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region)
+      ORDER BY f.nrf DESC LIMIT @limit`,
+    )
+    .all({ kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? 50 }) as SummaryRow[];
+  return rows.map((r) => ({ food: toSummary(r), value: r.nrf!, quality: 'measured' }));
 }

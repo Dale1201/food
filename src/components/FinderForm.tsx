@@ -4,7 +4,19 @@ import { NUTRIENTS } from '@/lib/nutrients';
 
 const field = 'rounded-md border border-line bg-surface px-3 py-2 text-sm';
 
-export function FinderForm({ nutrient, basis, kind, region }: { nutrient: string; basis: string; kind: string; region: string }) {
+export function FinderForm({
+  nutrient,
+  basis,
+  sort,
+  kind,
+  region,
+}: {
+  nutrient: string;
+  basis: string;
+  sort: 'amount' | 'score';
+  kind: string;
+  region: string;
+}) {
   const router = useRouter();
   const path = usePathname();
   const sp = useSearchParams();
@@ -14,20 +26,34 @@ export function FinderForm({ nutrient, basis, kind, region }: { nutrient: string
     else next.delete(k);
     router.replace(`${path}?${next}`);
   };
+  const overall = nutrient === 'overall';
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       <select aria-label="Nutrient" className={field} value={nutrient} onChange={(e) => set('n', e.target.value)}>
-        {NUTRIENTS.filter((n) => n.key !== 'energy_kj').map((n) => (
+        <option value="overall">Overall score (all nutrients)</option>
+        {NUTRIENTS.filter((n) => n.key !== 'energy_kj' && n.key !== 'retinol').flatMap((n) => [
           <option key={n.key} value={n.key}>
             {n.name}
-          </option>
-        ))}
+          </option>,
+          ...(n.key === 'protein'
+            ? [
+                <option key="protein_complete" value="protein_complete">
+                  Protein (complete)
+                </option>,
+                <option key="protein_incomplete" value="protein_incomplete">
+                  Protein (incomplete)
+                </option>,
+              ]
+            : []),
+        ])}
       </select>
-      <select aria-label="Basis" className={field} value={basis} onChange={(e) => set('b', e.target.value)}>
-        <option value="100kcal">per 100 kcal</option>
-        <option value="100g">per 100 g</option>
-        <option value="serve">per serve</option>
-      </select>
+      {!overall && (
+        <select aria-label="Basis" className={field} value={basis} onChange={(e) => set('b', e.target.value)}>
+          <option value="100kcal">per 100 kcal</option>
+          <option value="100g">per 100 g</option>
+          <option value="serve">per serve</option>
+        </select>
+      )}
       <select aria-label="Kind" className={field} value={kind} onChange={(e) => set('k', e.target.value)}>
         <option value="">All foods</option>
         <option value="ingredient">Ingredients</option>
@@ -39,6 +65,17 @@ export function FinderForm({ nutrient, basis, kind, region }: { nutrient: string
         <option value="us">US data</option>
         <option value="all">Both</option>
       </select>
+      {!overall && (
+        <fieldset className="flex items-center gap-1 rounded-md border border-line p-0.5 text-sm">
+          <legend className="sr-only">Sort by</legend>
+          {(['amount', 'score'] as const).map((s) => (
+            <label key={s} className={`cursor-pointer rounded px-3 py-1.5 ${sort === s ? 'bg-accent/15 text-accent' : 'text-muted hover:text-ink'}`}>
+              <input type="radio" name="sort" value={s} checked={sort === s} onChange={() => set('s', s === 'amount' ? '' : s)} className="sr-only" />
+              {s === 'amount' ? 'Amount' : 'Overall score'}
+            </label>
+          ))}
+        </fieldset>
+      )}
     </div>
   );
 }

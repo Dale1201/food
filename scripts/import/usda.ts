@@ -2,7 +2,7 @@ import type Database from 'better-sqlite3';
 import { parse } from 'csv-parse/sync';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { mapUsdaNutrients, toNum } from './maps';
+import { mapUsdaNutrients, toNum, usdaProfile } from './maps';
 import { statements } from './schema';
 
 const US_CHAINS: [slug: string, name: string, prefix: RegExp, aliases: string][] = [
@@ -23,7 +23,7 @@ const read = (dir: string, f: string): Record<string, string>[] => parse(readFil
 
 export function importUsda(db: Database.Database, rawDir: string): number {
   const dir = path.join(rawDir, 'usda');
-  const { insertFood, insertNutrient, insertPortion } = statements(db);
+  const { insertFood, insertNutrient, insertPortion, setAminoProfile } = statements(db);
   const insertChain = db.prepare('INSERT INTO chains (slug, name, region, aliases) VALUES (?, ?, ?, ?)');
   for (const [slug, name, , aliases] of US_CHAINS) insertChain.run(slug, name, 'us', aliases);
 
@@ -61,9 +61,10 @@ export function importUsda(db: Database.Database, rawDir: string): number {
       estimate_ref: null,
       source_url: `https://fdc.nal.usda.gov/food-details/${f.fdc_id}/nutrients`,
     });
-    for (const [k, v] of Object.entries(mapUsdaNutrients(nutrientsByFood.get(f.fdc_id) ?? new Map()))) {
-      insertNutrient(id, k, v, 'measured');
-    }
+    const raw = nutrientsByFood.get(f.fdc_id) ?? new Map<number, number>();
+    const mapped = mapUsdaNutrients(raw);
+    for (const [k, v] of Object.entries(mapped)) insertNutrient(id, k, v, 'measured');
+    setAminoProfile(id, usdaProfile(raw, mapped.protein ?? 0));
   }
 
   const portions = read(dir, 'food_portion.csv').sort((a, b) => Number(a.seq_num) - Number(b.seq_num));

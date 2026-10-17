@@ -1,4 +1,5 @@
 import type { NutrientKey } from './nutrients';
+import type { EaaGroup, ProteinBasis, ProteinType } from './protein';
 
 export type Quality = 'measured' | 'official' | 'reported' | 'estimated';
 export type FoodKind = 'ingredient' | 'dish' | 'fast_food';
@@ -26,6 +27,11 @@ export interface FoodSummary {
   chain: string | null;
   chainName: string | null;
   grade: string | null;
+  nrf: number | null;
+  proteinType: ProteinType | null;
+  proteinBasis: ProteinBasis | null;
+  weakestAa: EaaGroup | null;
+  aminoScore: number | null;
   defaultPortion: Portion | null;
   energyKjPer100: number | null;
   proteinPer100: number | null;
@@ -35,7 +41,6 @@ export interface FoodDetail extends FoodSummary {
   category: string | null;
   sourceUrl: string | null;
   estimateRef: { id: string; name: string } | null;
-  nrf: number | null;
   nutrients: NutrientValue[];
   portions: Portion[];
 }

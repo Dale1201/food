@@ -1,5 +1,6 @@
 import type Database from 'better-sqlite3';
 import type { NutrientKey } from '@/lib/nutrients';
+import { MIN_PROTEIN_FOR_TYPE, typicalProteinType } from '@/lib/protein';
 import { gradeCutoffs, gradeFor, nrf93 } from '@/lib/score';
 
 export function finalize(db: Database.Database): number {
@@ -14,6 +15,8 @@ export function finalize(db: Database.Database): number {
     v[r.key] = r.per_100g;
     values.set(r.food_id, v);
   }
+  classifyProtein(db);
+
   const scores = new Map<string, number | null>();
   for (const id of db.prepare('SELECT id FROM foods').pluck().all() as string[]) scores.set(id, nrf93(values.get(id) ?? {}));
   const cutoffs = gradeCutoffs([...scores.values()].filter((s): s is number => s !== null));
@@ -30,4 +33,25 @@ export function finalize(db: Database.Database): number {
     INSERT INTO foods_fts (foods_fts) VALUES ('optimize');
   `);
   return scores.size;
+}
+
+function classifyProtein(db: Database.Database) {
+  const setTypical = db.prepare("UPDATE foods SET protein_type = ?, protein_basis = 'food_type' WHERE id = ?");
+  const untyped = db.prepare("SELECT id, name, category FROM foods WHERE protein_type IS NULL AND source != 'chain'").all() as {
+    id: string;
+    name: string;
+    category: string | null;
+  }[];
+  for (const f of untyped) {
+    const type = typicalProteinType(f.category, f.name);
+    if (type) setTypical.run(type, f.id);
+  }
+  db.exec(`
+    UPDATE foods SET (protein_type, weakest_aa, amino_score, protein_basis) = (
+      SELECT r.protein_type, r.weakest_aa, r.amino_score, CASE WHEN r.protein_type IS NULL THEN NULL ELSE 'estimated' END
+      FROM foods r WHERE r.id = foods.estimate_ref
+    ) WHERE source = 'chain' AND estimate_ref IS NOT NULL;
+    UPDATE foods SET protein_type = NULL, protein_basis = NULL, weakest_aa = NULL, amino_score = NULL
+    WHERE coalesce((SELECT per_100g FROM food_nutrients WHERE food_id = foods.id AND key = 'protein'), 0) < ${MIN_PROTEIN_FOR_TYPE};
+  `);
 }

@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { NutrientKey } from '@/lib/nutrients';
 import { fsanzKind } from './kind';
 import { defaultMeasureIndex, isLiquidCategory } from './measures';
-import { AFCD_MAP, AUSNUT_MAP, mapFsanzRow, normalizeHeader, toNum } from './maps';
+import { AFCD_MAP, AUSNUT_MAP, fsanzProfile, mapFsanzRow, normalizeHeader, toNum } from './maps';
 import { statements } from './schema';
 import { headerRow, readSheet } from './xlsx';
 
@@ -19,7 +19,7 @@ interface Entry {
 // AFCD and AUSNUT share the Public Food Key; AFCD values win, AUSNUT fills gaps and adds its own foods.
 export function importFsanz(db: Database.Database, rawDir: string): number {
   const file = (f: string) => path.join(rawDir, f);
-  const { insertFood, insertNutrient, insertPortion } = statements(db);
+  const { insertFood, insertNutrient, insertPortion, setAminoProfile } = statements(db);
 
   const ausDetails = readSheet(file('ausnut/details.xlsx'), 'Food details');
   const categoryByCode = new Map<string, string>();
@@ -85,6 +85,7 @@ export function importFsanz(db: Database.Database, rawDir: string): number {
     });
     for (const [k, v] of Object.entries(e.values)) insertNutrient(id, k, v, 'measured');
     for (const [h, v] of Object.entries(e.raw)) insertNutrient(id, `raw:${h}`, v, 'measured');
+    setAminoProfile(id, fsanzProfile(e.raw, e.values.protein ?? 0));
   }
 
   const measures = readSheet(file('ausnut/measures.xlsx'), 'AUSNUT');

@@ -1,4 +1,5 @@
 import type { NutrientKey } from '@/lib/nutrients';
+import type { EaaGroup, EaaProfile } from '@/lib/protein';
 
 type FieldMap = Record<string, { key: NutrientKey; factor?: number }>;
 
@@ -113,4 +114,35 @@ export function mapUsdaNutrients(raw: Map<number, number>): Partial<Record<Nutri
   const lc = [1278, 1272, 1280].map((id) => raw.get(id)).filter((v): v is number => v !== undefined);
   if (lc.length) out.lc_omega3 = lc.reduce((a, b) => a + b, 0) * 1000;
   return out;
+}
+
+const EAA_SOURCES: Record<EaaGroup, { fsanz: string[]; usda: number[] }> = {
+  his: { fsanz: ['Histidine (mg)'], usda: [1221] },
+  ile: { fsanz: ['Isoleucine (mg)'], usda: [1212] },
+  leu: { fsanz: ['Leucine (mg)'], usda: [1213] },
+  lys: { fsanz: ['Lysine (mg)'], usda: [1214] },
+  saa: { fsanz: ['Methionine (mg)', 'Cystine plus cysteine (mg)'], usda: [1215, 1216] },
+  aaa: { fsanz: ['Phenylalanine (mg)', 'Tyrosine (mg)'], usda: [1217, 1218] },
+  thr: { fsanz: ['Threonine (mg)'], usda: [1211] },
+  trp: { fsanz: ['Tryptophan (mg)'], usda: [1210] },
+  val: { fsanz: ['Valine (mg)'], usda: [1219] },
+};
+
+function buildProfile(read: (src: { fsanz: string[]; usda: number[] }) => number[] | null, proteinG: number): EaaProfile | null {
+  if (!(proteinG > 0)) return null;
+  const out = {} as EaaProfile;
+  for (const [g, src] of Object.entries(EAA_SOURCES) as [EaaGroup, (typeof EAA_SOURCES)[EaaGroup]][]) {
+    const parts = read(src);
+    if (!parts) return null;
+    out[g] = parts.reduce((a, b) => a + b, 0) / proteinG;
+  }
+  return out;
+}
+
+export function fsanzProfile(raw: Record<string, number>, proteinG: number): EaaProfile | null {
+  return buildProfile((s) => (s.fsanz.every((h) => h in raw) ? s.fsanz.map((h) => raw[h]) : null), proteinG);
+}
+
+export function usdaProfile(raw: Map<number, number>, proteinG: number): EaaProfile | null {
+  return buildProfile((s) => (s.usda.every((id) => raw.has(id)) ? s.usda.map((id) => raw.get(id)! * 1000) : null), proteinG);
 }

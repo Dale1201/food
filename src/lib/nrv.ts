@@ -1,5 +1,5 @@
 import type { NutrientKey } from './nutrients';
-import type { Profile } from './profile';
+import { DEFAULT_PROFILE, type Profile } from './profile';
 
 export interface Target {
   amount: number;
@@ -79,4 +79,17 @@ export function targetsFor(p: Profile): Targets {
   }
   for (const [key, amount] of Object.entries(LIMITS) as [NutrientKey, number][]) out[key] = { amount, kind: 'limit' };
   return out;
+}
+
+const REFERENCE = (() => {
+  const m = targetsFor({ ...DEFAULT_PROFILE, age: 40, sex: 'male' });
+  const f = targetsFor({ ...DEFAULT_PROFILE, age: 40, sex: 'female' });
+  return { m, f };
+})();
+
+// Mean of male and female 31-50 targets: a viewer-independent "average adult".
+export function referenceTarget(key: NutrientKey): number | undefined {
+  const m = REFERENCE.m[key]?.amount;
+  const f = REFERENCE.f[key]?.amount;
+  return m === undefined || f === undefined ? undefined : (m + f) / 2;
 }

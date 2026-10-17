@@ -123,3 +123,47 @@ test('expanded US section resets for a new search; chips have full-name labels',
   await page.getByLabel('Search foods').fill('egg');
   await expect(page.getByRole('link', { name: 'Egg, chicken, whole, poached' })).toBeVisible();
 });
+
+test('finder can sort a nutrient by overall score', async ({ page }) => {
+  await page.goto('/finder?n=iron&b=serve');
+  await page.getByText('Overall score', { exact: true }).click();
+  await expect(page.getByRole('radio', { name: 'Overall score' })).toBeChecked();
+  await expect(page).toHaveURL(/s=score/);
+  const grades = await page.getByTestId('finder-grade').allInnerTexts();
+  expect(grades.length).toBeGreaterThan(5);
+  expect(grades).toEqual([...grades].sort());
+  await expect(page.getByText('at least 10% of an average adult')).toBeVisible();
+});
+
+test('finder lists the most nutrient-dense foods overall', async ({ page }) => {
+  await page.goto('/finder');
+  await page.getByLabel('Nutrient').selectOption('overall');
+  await expect(page.getByRole('heading', { name: 'Most nutrient-dense foods' })).toBeVisible();
+  await expect(page.getByLabel('Basis')).toHaveCount(0);
+  await expect(page.getByTestId('finder-grade').first()).toHaveText('A');
+});
+
+test('food page labels protein as complete or incomplete', async ({ page }) => {
+  await page.goto('/food/usda-168935');
+  await expect(page.getByTestId('protein-type')).toContainText('Incomplete');
+  await expect(page.getByTestId('protein-type')).toContainText('lysine');
+  await page.goto('/food/usda-171287');
+  await expect(page.getByTestId('protein-type')).toContainText('Complete');
+});
+
+test('compare shows protein type', async ({ page }) => {
+  await page.goto('/compare?ids=usda-168935,usda-171287');
+  await expect(page.getByRole('row', { name: /Protein type/ })).toContainText('Incomplete');
+  await expect(page.getByRole('row', { name: /Protein type/ })).toContainText('Complete');
+});
+
+test('finder has separate complete and incomplete protein options', async ({ page }) => {
+  await page.goto('/finder?b=100g&r=all');
+  await page.getByLabel('Nutrient').selectOption('protein_complete');
+  await expect(page.getByRole('heading', { name: 'Foods highest in complete protein' })).toBeVisible();
+  await expect(page.getByTestId('finder-results').getByText(/Incomplete/)).toHaveCount(0);
+  await expect(page.getByTestId('finder-results').getByText(/Complete/).first()).toBeVisible();
+  await page.getByLabel('Nutrient').selectOption('protein_incomplete');
+  await expect(page.getByRole('heading', { name: 'Foods highest in incomplete protein' })).toBeVisible();
+  await expect(page.getByTestId('finder-results').getByText(/low in/).first()).toBeVisible();
+});

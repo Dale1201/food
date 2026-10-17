@@ -4,7 +4,7 @@ import type { FoodSummary } from './types';
 
 let i = 0;
 const food = (name: string, o: Partial<FoodSummary> = {}): FoodSummary => ({
-  id: `f${++i}`, name, source: 'afcd', kind: 'ingredient', region: 'au', chain: null, chainName: null, grade: null,
+  id: `f${++i}`, name, source: 'afcd', kind: 'ingredient', region: 'au', chain: null, chainName: null, grade: null, nrf: null, proteinType: null, proteinBasis: null, weakestAa: null, aminoScore: null,
   defaultPortion: null, energyKjPer100: null, proteinPer100: null, ...o,
 });
 
