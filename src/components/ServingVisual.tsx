@@ -150,15 +150,23 @@ function Picture({ visual: v }: { visual: Visual }) {
   }
 }
 
+export function VisualContent({ visual }: { visual: Visual }) {
+  return (
+    <>
+      <figcaption className="text-sm font-medium">{describeVisual(visual)}</figcaption>
+      <div className="mt-4 flex flex-wrap items-end gap-3">
+        <Picture visual={visual} />
+      </div>
+    </>
+  );
+}
+
 export function ServingVisual({ food, grams }: { food: FoodDetail; grams: number }) {
   const visual = visualFor(food, grams);
   if (!visual) return null;
   return (
     <figure className="rounded-lg border border-line bg-surface p-5" data-testid="serving-visual">
-      <figcaption className="text-sm font-medium">{describeVisual(visual)}</figcaption>
-      <div className="mt-4 flex flex-wrap items-end gap-3">
-        <Picture visual={visual} />
-      </div>
+      <VisualContent visual={visual} />
     </figure>
   );
 }
