@@ -36,7 +36,8 @@ interface Rule {
   id: TipId;
   nutrient: NutrientKey;
   source: keyof typeof SOURCES;
-  tip: (c: Context) => { title: string; text: string } | null;
+  /** `nutrient` replaces the rule's own when the tip turns out to be about another. */
+  tip: (c: Context) => { title: string; text: string; nutrient?: NutrientKey } | null;
 }
 
 const MAX_TIPS = 3;
@@ -71,7 +72,7 @@ const VITAMIN_C_SOURCE = oneOf([
 ]);
 // Cooking ingredients, seasonings and infant food, which are not eaten as a serving with a meal.
 const NOT_A_SERVING =
-  /^(?!bread|pasta|noodle).*flour|starch|\b(soy|seed|almond) meal\b|cornmeal|breadcrumbs|gluten(?! free)|isolate|(protein|juice) concentrate|undiluted|powder|dehydrated|dry form|semolina|tapioca|arrowroot|bran, (crude|unprocessed)|wheat germ|seaweed|spirulina|\bpaste\b|pickle|chilli \(|peppers, (chili|hot|jalapeno|serrano|ancho)|garlic,|wasabi|lemon (peel|grass)|parsley|preserved|pie mix|relish|^tomato (products|sauce)|^(fungi|pepeao|radishes).*dried|for use in|\binfant\b|meat extender/i;
+  /^(?!bread|pasta|noodle|.*\bfrom\b.*flour).*flour|starch|\b(soy|seed|almond) meal\b|cornmeal|breadcrumbs|gluten(?! free)|isolate|(protein|juice) concentrate|undiluted|powder|dehydrated|dry form|semolina|tapioca|arrowroot|bran, (crude|unprocessed)|wheat germ|seaweed|spirulina|\bpaste\b|pickle|chilli \(|peppers, (chili|hot|jalapeno|serrano|ancho)|garlic,|wasabi|lemon (peel|grass)|parsley|preserved|pie mix|relish|^tomato (products|sauce)|^(fungi|pepeao|radishes).*dried|for use in|\binfant\b|meat extender/i;
 
 const shareOf = (key: NutrientKey, amount = 0) => amount / (referenceTarget(key) ?? Infinity);
 
@@ -142,6 +143,7 @@ const RULES: Rule[] = [
       if (!hasA && !hasK) return null;
       const vitamins = hasA && hasK ? 'vitamins A and K' : hasA ? 'vitamin A' : 'vitamin K';
       return {
+        nutrient: hasA ? 'vit_a' : 'vit_k',
         title: 'Eat it with some fat',
         text: `Fat helps you absorb the ${vitamins} in this, and it has little of its own. Olive oil, avocado or ${c.diet === 'vegan' ? 'nuts' : 'egg'} would do.`,
       };
@@ -197,11 +199,13 @@ export function tipsFor(food: TipFood, amounts: Amounts, profile: Profile): Tip[
   };
   const weights = priorityWeights(profile);
   const matches = RULES.flatMap((rule) => {
-    const copy = rule.tip(context);
-    return copy ? [{ rule, copy }] : [];
-  }).sort((a, b) => weights[b.rule.nutrient] - weights[a.rule.nutrient]);
+    const tip = rule.tip(context);
+    if (!tip) return [];
+    const { nutrient = rule.nutrient, ...copy } = tip;
+    return [{ rule, nutrient, copy }];
+  }).sort((a, b) => weights[b.nutrient] - weights[a.nutrient]);
   // One tip per nutrient comes first, then second tips on the same nutrient.
-  const isRepeat = ({ rule }: (typeof matches)[number], i: number) => matches.findIndex((m) => m.rule.nutrient === rule.nutrient) < i;
+  const isRepeat = ({ nutrient }: (typeof matches)[number], i: number) => matches.findIndex((m) => m.nutrient === nutrient) < i;
   return [...matches.filter((m, i) => !isRepeat(m, i)), ...matches.filter(isRepeat)]
     .slice(0, MAX_TIPS)
     .map(({ rule, copy }) => ({ id: rule.id, ...copy, source: SOURCES[rule.source] }));
