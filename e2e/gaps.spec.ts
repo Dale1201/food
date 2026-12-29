@@ -52,6 +52,41 @@ test('adding a suggestion replaces its row and leaves the rest where they were',
   expect(after.filter((_, i) => i !== 1)).toEqual(before.filter((_, i) => i !== 1));
 });
 
+test('two quick taps add one food, though touch clicks may not count taps', async ({ page }) => {
+  await openDay(page, { day: FAST_FOOD });
+  await page.getByTestId('gap-food').first().getByRole('button').evaluate(async (button) => {
+    (button as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 150));
+    (button as HTMLElement).click();
+  });
+  await expect(page.getByTestId('day-item')).toHaveCount(3);
+  await page.waitForTimeout(500);
+  await expect(page.getByTestId('day-item')).toHaveCount(3);
+  await page.getByTestId('gap-food').first().getByRole('button').click();
+  await expect(page.getByTestId('day-item')).toHaveCount(4);
+});
+
+test('a result that rests on missing data is marked as a minimum, like the amount it starts from', async ({ page }) => {
+  const day = { breakfast: [item('fsanz-F006143', 60), item('fsanz-F005634', 250)], lunch: [item('hungry-jacks-au-whopper', 270)], dinner: [item('usda-168462', 80)] };
+  await openDay(page, { day });
+  const partial = page.getByTestId('gap-food').getByRole('listitem').filter({ hasText: /≥ \d+% →/ });
+  await expect(partial.filter({ hasText: /to ≥ \d+%/ }).first()).toBeVisible();
+  for (const text of await partial.allTextContents()) expect(text).toMatch(/to (≥ \d+%|100%\+)/);
+});
+
+test('a suggestion opens at the serve it shows, listed for that food or not', async ({ page }) => {
+  await openDay(page, { day: FAST_FOOD });
+  for (const [name, grams] of [['Kale, fried', 72], ['Sardine, canned', 125]] as const) {
+    const row = page.getByTestId('gap-food').filter({ hasText: name });
+    await expect(row).toContainText(`(${grams} g)`);
+    const kcal = /(\d+) kcal/.exec((await row.textContent())!)![1];
+    await row.getByRole('link').click();
+    await expect(page.getByLabel('Serving', { exact: true }).locator('option:checked')).toContainText(`(${grams} g)`);
+    await expect(page.getByTestId('kcal')).toHaveText(kcal);
+    await page.goBack();
+  }
+});
+
 test('"Show others" swaps the whole list and comes back round', async ({ page }) => {
   await openDay(page, { day: FAST_FOOD });
   await expect(page.getByTestId('gap-food')).toHaveCount(5);
