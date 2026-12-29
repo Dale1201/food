@@ -39,7 +39,7 @@ export function FoodView({ food }: { food: FoodDetail }) {
       {raw.length > 0 && (
         <details className="text-sm">
           <summary className="cursor-pointer text-muted">Other components ({raw.length})</summary>
-          <ul className="mt-3 grid grid-cols-2 gap-x-10 gap-y-1">
+          <ul className="mt-3 grid gap-x-10 sm:grid-cols-2 gap-y-1">
             {raw.map((n) => (
               <li key={n.key} className="flex justify-between gap-4">
                 <span className="truncate">{n.key.slice(4)}</span>

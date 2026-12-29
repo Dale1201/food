@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   addItem,
   addSavedMeal,
@@ -15,13 +15,23 @@ import {
   updateItem,
 } from '@/lib/day';
 import { useIsClient, useStore } from '@/lib/store';
+import { getFood as queryFood } from '@/lib/queries';
 import { proteinSplit } from '@/lib/protein';
 import { scale } from '@/lib/serving';
 import { entriesFor, totalsFor } from '@/lib/totals';
-import { useFoodDetails } from '@/lib/useFoodDetails';
+import { useDb, type DbState } from '@/lib/useDb';
 import { toast } from '../Toaster';
+import { DbError, Loading } from '../WithDb';
 import { DayTotals } from './DayTotals';
 import { MealCard } from './MealCard';
+
+/** The getter returns undefined while the database loads, and null for a food that is no longer in it. */
+function useFoods(data: DbState, ids: string[]) {
+  const db = data.status === 'ready' ? data.db : null;
+  const key = [...new Set(ids)].sort().join(',');
+  const foods = useMemo(() => db && new Map(key.split(',').map((id) => [id, queryFood(db, id)])), [db, key]);
+  return (id: string) => foods?.get(id);
+}
 
 export function DayView() {
   const isClient = useIsClient();
@@ -29,7 +39,8 @@ export function DayView() {
   const [saved, setSaved] = useStore('savedMeals', parseSavedMeals);
   const [confirmRequested, setConfirmClear] = useState(false);
   const all = MEALS.flatMap((m) => day[m.id]);
-  const { get: getFood, failed, retry } = useFoodDetails(all.map((i) => i.foodId));
+  const data = useDb();
+  const getFood = useFoods(data, all.map((i) => i.foodId));
   if (!isClient) return null;
   const confirmClear = confirmRequested && dayItemCount(day) > 0;
 
@@ -63,14 +74,7 @@ export function DayView() {
             </button>
           ))}
       </header>
-      {failed && (
-        <p className="flex items-center gap-3 rounded-md border border-danger/40 bg-danger/10 px-4 py-2 text-sm">
-          Couldn&apos;t load food details, so totals are incomplete.
-          <button onClick={retry} className="font-medium text-danger underline">
-            Retry
-          </button>
-        </p>
-      )}
+      {data.status === 'failed' && <DbError message="Couldn't load food details, so there are no totals yet." retry={data.retry} />}
       {dayItemCount(day) === 0 && (
         <p className="text-muted">Add foods with + in search, &ldquo;Add to My day&rdquo; on a food page, or the search box in each meal below.</p>
       )}
@@ -96,7 +100,8 @@ export function DayView() {
           />
         ))}
       </div>
-      {all.length > 0 && <DayTotals totals={totals} protein={protein} />}
+      {all.length > 0 && data.status === 'loading' && <Loading />}
+      {all.length > 0 && data.status === 'ready' && <DayTotals totals={totals} protein={protein} />}
       {saved.length > 0 && (
         <section>
           <h2 className="mb-2 text-sm font-medium text-muted">Saved meals</h2>
@@ -107,7 +112,7 @@ export function DayView() {
                 <button
                   onClick={() => setSaved(deleteSavedMeal(saved, s.id))}
                   aria-label={`Delete saved meal ${s.name}`}
-                  className="grid size-6 place-items-center rounded-full text-muted hover:text-danger"
+                  className="grid size-10 place-items-center sm:size-6 rounded-full text-muted hover:text-danger"
                 >
                   ×
                 </button>

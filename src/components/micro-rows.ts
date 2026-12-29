@@ -48,3 +48,13 @@ export function microRowsFromAmounts(
 export function buildMicroRows(food: Pick<FoodDetail, 'nutrients'>, grams: number, profile: Profile): MicroRow[] {
   return microRowsFromAmounts(amountsFor(food.nutrients, grams), qualitiesOf(food.nutrients), profile);
 }
+
+const MICRO_GROUPS = [
+  { group: 'vitamin', title: 'Vitamins' },
+  { group: 'mineral', title: 'Minerals' },
+  { group: 'fatty_acid', title: 'Omega-3 fats' },
+] as const;
+
+export function groupMicroRows(rows: MicroRow[]) {
+  return MICRO_GROUPS.map((g) => ({ ...g, rows: rows.filter((r) => NUTRIENT_BY_KEY[r.key].group === g.group) }));
+}

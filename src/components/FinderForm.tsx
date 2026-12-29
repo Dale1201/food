@@ -28,8 +28,8 @@ export function FinderForm({
   };
   const overall = nutrient === 'overall';
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <select aria-label="Nutrient" className={field} value={nutrient} onChange={(e) => set('n', e.target.value)}>
+    <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+      <select aria-label="Nutrient" className={`${field} max-sm:col-span-2`} value={nutrient} onChange={(e) => set('n', e.target.value)}>
         <option value="overall">Overall score (all nutrients)</option>
         {NUTRIENTS.filter((n) => n.key !== 'energy_kj' && n.key !== 'retinol').flatMap((n) => [
           <option key={n.key} value={n.key}>
@@ -60,16 +60,16 @@ export function FinderForm({
         <option value="dish">Dishes</option>
         <option value="fast_food">Fast food</option>
       </select>
-      <select aria-label="Region" className={field} value={region} onChange={(e) => set('r', e.target.value)}>
+      <select aria-label="Region" className={`${field} ${overall ? '' : 'max-sm:col-span-2'}`} value={region} onChange={(e) => set('r', e.target.value)}>
         <option value="au">Australian data</option>
         <option value="us">US data</option>
         <option value="all">Both</option>
       </select>
       {!overall && (
-        <fieldset className="flex items-center gap-1 rounded-md border border-line p-0.5 text-sm">
+        <fieldset className="flex max-sm:col-span-2 min-h-11 items-center sm:min-h-0 gap-1 rounded-md border border-line p-0.5 text-sm">
           <legend className="sr-only">Sort by</legend>
           {(['amount', 'score'] as const).map((s) => (
-            <label key={s} className={`cursor-pointer rounded px-3 py-1.5 ${sort === s ? 'bg-accent/15 text-accent' : 'text-muted hover:text-ink'}`}>
+            <label key={s} className={`cursor-pointer rounded px-3 py-2 max-sm:flex-1 max-sm:text-center sm:py-1.5 ${sort === s ? 'bg-accent/15 text-accent' : 'text-muted hover:text-ink'}`}>
               <input type="radio" name="sort" value={s} checked={sort === s} onChange={() => set('s', s === 'amount' ? '' : s)} className="sr-only" />
               {s === 'amount' ? 'Amount' : 'Overall score'}
             </label>

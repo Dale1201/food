@@ -2,27 +2,29 @@
 
 :root {
   color-scheme: light dark;
-  --bg: #fbfbf9;
-  --surface: #ffffff;
-  --ink: #1b1d1f;
-  --muted: #6b7075;
-  --line: #e6e6e1;
-  --accent: #2f7a5b;
-  --warn: #b45309;
-  --danger: #b42318;
+  --bg: light-dark(#fbfbf9, #121416);
+  --surface: light-dark(#ffffff, #1a1d20);
+  --ink: light-dark(#1b1d1f, #e8e9ea);
+  --muted: light-dark(#6b7075, #9aa0a6);
+  --line: light-dark(#e6e6e1, #2b2f33);
+  --accent: light-dark(#2f7a5b, #5fbf94);
+  --warn: light-dark(#b45309, #f0a04b);
+  --danger: light-dark(#b42318, #f07167);
+
+  /* Capacitor sets --safe-area-inset-* on Android, where env() can report 0. */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --tab-bar: 0px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121416;
-    --surface: #1a1d20;
-    --ink: #e8e9ea;
-    --muted: #9aa0a6;
-    --line: #2b2f33;
-    --accent: #5fbf94;
-    --warn: #f0a04b;
-    --danger: #f07167;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -40,8 +42,26 @@
 body {
   background: var(--bg);
   color: var(--ink);
+  padding: 0 var(--safe-right) calc(var(--safe-bottom) + var(--tab-bar)) var(--safe-left);
 }
 
 input[type='search']::-webkit-search-cancel-button {
   appearance: none;
+}
+
+/* Phones: finger-sized controls, and 16px fields so focusing one does not zoom the page. */
+@media (width < 40rem) {
+  :root {
+    --tab-bar: 3.5rem;
+  }
+
+  input:not([type='radio']),
+  select {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  button {
+    min-height: 2.5rem;
+  }
 }

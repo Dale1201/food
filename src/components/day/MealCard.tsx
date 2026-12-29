@@ -33,8 +33,8 @@ export function MealCard({
   const pick = (f: FoodSummary) =>
     onAdd(newItem(f, f.defaultPortion ? { label: f.defaultPortion.label, grams: f.defaultPortion.grams } : { label: '100 g', grams: 100 }));
   return (
-    <section className="rounded-lg border border-line bg-surface px-5 py-4" data-testid={`meal-${name.toLowerCase()}`}>
-      <header className="flex items-baseline justify-between gap-4">
+    <section className="rounded-lg border border-line bg-surface p-4 sm:px-5" data-testid={`meal-${name.toLowerCase()}`}>
+      <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="font-medium">{name}</h2>
         {anyResolved && (
           <span className="text-sm tabular-nums text-muted" data-testid="meal-totals">
@@ -79,7 +79,7 @@ export function MealCard({
             </button>
           ) : (
             <form
-              className="flex gap-1"
+              className="flex gap-1 max-sm:w-full"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (saving.trim()) onSave(saving);
@@ -93,7 +93,7 @@ export function MealCard({
                 value={saving}
                 onChange={(e) => setSaving(e.target.value)}
                 onKeyDown={(e) => e.key === 'Escape' && setSaving(null)}
-                className="w-52 rounded-md border border-line bg-bg px-2 py-1.5 text-sm placeholder:text-muted"
+                className="min-w-0 rounded-md max-sm:flex-1 sm:w-52 border border-line bg-bg px-2 py-1.5 text-sm placeholder:text-muted"
               />
               <button type="submit" className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-bg">
                 Save

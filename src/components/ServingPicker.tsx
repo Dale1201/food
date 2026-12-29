@@ -17,8 +17,8 @@ export function ServingPicker({
   const [custom, setCustom] = useState('');
   const selected = custom && parseGrams(custom) !== null ? -1 : options.findIndex((p) => p.grams === grams);
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <label className="text-sm text-muted" htmlFor="serving">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 max-sm:w-full">
+      <label className="text-sm text-muted max-sm:w-full" htmlFor="serving">
         Serving
       </label>
       <select
@@ -32,7 +32,7 @@ export function ServingPicker({
             onChange({ label: p.label, grams: p.grams }, 1);
           }
         }}
-        className="rounded-md border border-line bg-surface px-3 py-2"
+        className="min-w-0 rounded-md border border-line bg-surface px-3 py-2 max-sm:flex-1"
       >
         {options.map((p, i) => (
           <option key={i} value={i}>

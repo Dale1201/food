@@ -25,9 +25,9 @@ export function Toaster() {
   }, []);
   if (!message) return null;
   return (
-    <div role="status" className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 rounded-full border border-line bg-surface px-5 py-2.5 text-sm shadow-lg">
+    <div role="status" className="fixed inset-x-4 bottom-[calc(var(--safe-bottom)+var(--tab-bar)+1rem)] z-50 mx-auto flex w-fit items-center gap-4 rounded-3xl border border-line bg-surface px-5 py-2.5 text-sm shadow-lg">
       <span>{message.text}</span>
-      <Link href="/day" className="text-accent hover:underline">
+      <Link href="/day" className="shrink-0 text-accent hover:underline">
         View My day
       </Link>
     </div>

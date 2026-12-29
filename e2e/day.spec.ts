@@ -31,7 +31,7 @@ test('quick add from search, edit quantity, totals update', async ({ page }) => 
 });
 
 test('add from food page with chosen meal and serving', async ({ page }) => {
-  await page.goto('/food/kfc-au-wicked-wings');
+  await page.goto('/food?id=kfc-au-wicked-wings');
   await page.getByLabel('Serving').selectOption({ label: '3 wings (114 g)' });
   await page.getByLabel('Meal').selectOption('dinner');
   await page.getByRole('button', { name: 'Add to My day' }).click();
@@ -91,7 +91,7 @@ test('failed detail load shows retry and recovers', async ({ page }) => {
   await page.goto('/');
   await seed(page, { breakfast: [item('a', 'kfc-au-wicked-wings', 'Wicked Wings', 1, { label: '1 wing', grams: 38 })] });
   let fail = true;
-  await page.route('**/api/foods**', (route) => (fail ? route.abort() : route.continue()));
+  await page.route('**/food.db', (route) => (fail ? route.abort() : route.continue()));
   await page.goto('/day');
   await expect(page.getByText("Couldn't load food details")).toBeVisible();
   fail = false;

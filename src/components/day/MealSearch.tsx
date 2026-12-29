@@ -1,26 +1,16 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
+import { searchFoods } from '@/lib/queries';
 import type { FoodSummary } from '@/lib/types';
+import { useDb } from '@/lib/useDb';
 
 export function MealSearch({ mealName, onPick }: { mealName: string; onPick: (food: FoodSummary) => void }) {
   const [q, setQ] = useState('');
-  const [results, setResults] = useState<{ q: string; foods: FoodSummary[] } | null>(null);
   const [open, setOpen] = useState(true);
-  useEffect(() => {
-    if (!q.trim()) return;
-    const ctrl = new AbortController();
-    const t = setTimeout(() => {
-      fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal })
-        .then((r) => r.json())
-        .then((foods: FoodSummary[]) => setResults({ q, foods: foods.slice(0, 8) }))
-        .catch(() => {});
-    }, 120);
-    return () => {
-      clearTimeout(t);
-      ctrl.abort();
-    };
-  }, [q]);
-  const shown = open && q.trim() && results?.q === q ? results.foods : null;
+  const data = useDb();
+  const query = useDeferredValue(q);
+  const foods = useMemo(() => (data.status === 'ready' && query.trim() ? searchFoods(data.db, query.slice(0, 100), 8) : null), [data, query]);
+  const shown = open && q.trim() ? foods : null;
   return (
     <div
       className="relative"
@@ -51,7 +41,7 @@ export function MealSearch({ mealName, onPick }: { mealName: string; onPick: (fo
                   onPick(f);
                   setQ('');
                 }}
-                className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-bg"
+                className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-bg max-sm:min-h-11"
               >
                 <span className="truncate">{f.name}</span>
                 <span className="shrink-0 text-xs text-muted">{f.chainName ?? f.defaultPortion?.label ?? '100 g'}</span>

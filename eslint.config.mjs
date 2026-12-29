@@ -13,8 +13,8 @@ const eslintConfig = defineConfig([
         "error",
         {
           selector:
-            "CallExpression:matches([callee.name='fetch'], [callee.property.name='fetch']):not([arguments.0.value=/^\\u002Fapi\\u002F/]):not([arguments.0.quasis.0.value.raw=/^\\u002Fapi\\u002F/])",
-          message: "The app makes no external network calls at runtime. Fetch a literal /api/... path, or import the data via scripts/fetch-data.ts.",
+            "CallExpression:matches([callee.name='fetch'], [callee.property.name='fetch']):not([arguments.0.value='/food.db'])",
+          message: "The app makes no external network calls at runtime. Query the bundled database through useDb, or add data via scripts/fetch-data.ts.",
         },
       ],
     },
@@ -38,6 +38,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "android/**",
     "next-env.d.ts",
     "scaffold-tmp/**",
     "test-results/**",

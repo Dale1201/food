@@ -8,6 +8,7 @@ import { targetsFor } from '@/lib/nrv';
 import { NUTRIENT_BY_KEY, type NutrientKey } from '@/lib/nutrients';
 import { orderMicros } from '@/lib/priority';
 import { parseProfile } from '@/lib/profile';
+import { compareHref, foodHref } from '@/lib/routes';
 import { amountsFor } from '@/lib/serving';
 import { parseSavedList, useStore } from '@/lib/store';
 import type { FoodDetail } from '@/lib/types';
@@ -27,9 +28,13 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
 
   const remove = (f: FoodDetail) => {
     setCompare(compare.filter((x) => x.id !== f.id));
-    const rest = foods.filter((x) => x.id !== f.id).map((x) => encodeURIComponent(x.id));
-    router.replace(rest.length ? `/compare?ids=${rest.join(',')}` : '/compare');
+    router.replace(compareHref(foods.filter((x) => x.id !== f.id).map((x) => x.id)));
   };
+
+  // Phones lay each row out as a grid with the nutrient name on its own line, which drops the implicit table roles.
+  const row = 'border-b max-sm:grid max-sm:grid-cols-(--foods) max-sm:gap-x-2 max-sm:py-2';
+  const nameCell = 'text-left font-normal max-sm:col-span-full max-sm:text-xs max-sm:text-muted sm:py-1.5';
+  const valueCell = 'text-right max-sm:min-w-0 sm:py-1.5 sm:pl-4';
 
   return (
     <div className="space-y-4">
@@ -44,18 +49,23 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
           </button>
         ))}
       </div>
-      <table className="w-full table-fixed text-sm">
-        <thead>
-          <tr className="border-b border-line text-left align-bottom">
-            <th className="w-48 py-2 font-normal text-muted">Nutrient</th>
+      <table
+        role="table"
+        className="w-full table-fixed text-sm max-sm:block"
+        style={{ '--foods': `repeat(${foods.length}, minmax(0, 1fr))` } as React.CSSProperties}
+      >
+        <thead role="rowgroup" className="max-sm:block">
+          <tr role="row" className={`${row} border-line text-left align-bottom`}>
+            <th role="columnheader" className="w-48 py-2 font-normal text-muted max-sm:sr-only">Nutrient</th>
             {foods.map((f, i) => (
-              <th key={f.id} className="py-2 pl-4 text-right font-medium">
-                <Link href={`/food/${f.id}`} className="line-clamp-2 hover:underline">
+              <th role="columnheader" key={f.id} className="text-right font-medium max-sm:min-w-0 sm:py-2 sm:pl-4">
+                <Link href={foodHref(f.id)} className="line-clamp-3 hyphens-auto break-words hover:underline max-sm:text-[11px] sm:line-clamp-2">
                   {f.name}
                 </Link>
                 <div className="mt-1 text-xs font-normal text-muted">
-                  {mode === 'serve' ? `${formatAmount(grams[i])} g` : '100 g'} ·{' '}
-                  <button className="hover:text-danger" onClick={() => remove(f)}>
+                  {mode === 'serve' ? `${formatAmount(grams[i])} g` : '100 g'}
+                  <span className="max-sm:hidden"> · </span>
+                  <button aria-label={`Remove ${f.name}`} className="hover:text-danger max-sm:block max-sm:w-full max-sm:text-right" onClick={() => remove(f)}>
                     remove
                   </button>
                 </div>
@@ -63,7 +73,7 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup" className="max-sm:block">
           {keys.map((k) => {
             const values = amounts.map((a) => a[k] ?? null);
             const dir = betterDirection(k);
@@ -73,27 +83,32 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
             const showPct = !!t && t.kind !== 'limit';
             return (
               <Fragment key={k}>
-                <tr className="border-b border-line/60">
-                  <td className="py-1.5">{def.name}</td>
+                <tr role="row" className={`${row} border-line/60`}>
+                  <th role="rowheader" scope="row" className={nameCell}>
+                    {def.name}
+                  </th>
                   {values.map((v, i) => (
-                    <td key={i} className={`py-1.5 pl-4 text-right tabular-nums ${best === i ? 'font-semibold text-accent' : ''}`}>
+                    <td role="cell" key={i} className={`${valueCell} tabular-nums ${best === i ? 'font-semibold text-accent' : ''}`}>
                       {v === null ? <span className="text-muted">-</span> : `${formatAmount(v)} ${formatUnit(def.unit)}`}
-                      <span className="ml-2 inline-block w-10 text-xs font-normal text-muted">
+                      <span className="text-xs font-normal text-muted max-sm:block sm:ml-2 sm:inline-block sm:w-10">
                         {showPct && v !== null ? formatPct(v / t!.amount) : ''}
                       </span>
                     </td>
                   ))}
                 </tr>
                 {k === 'protein' && (
-                  <tr className="border-b border-line/60">
-                    <td className="py-1.5">Protein type</td>
+                  <tr role="row" className={`${row} border-line/60`}>
+                    <th role="rowheader" scope="row" className={nameCell}>
+                      Protein type
+                    </th>
                     {foods.map((f) => (
                       <td
+                        role="cell"
                         key={f.id}
-                        className={`py-1.5 pl-4 text-right ${f.proteinType === 'complete' ? 'text-accent' : f.proteinType ? 'text-warn' : 'text-muted'}`}
+                        className={`${valueCell} max-sm:text-xs ${f.proteinType === 'complete' ? 'text-accent' : f.proteinType ? 'text-warn' : 'text-muted'}`}
                       >
                         {proteinTypeText(f) ?? '-'}
-                        <span className="ml-2 inline-block w-10" />
+                        <span className="ml-2 inline-block w-10 max-sm:hidden" />
                       </td>
                     ))}
                   </tr>

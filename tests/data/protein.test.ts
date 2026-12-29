@@ -1,7 +1,7 @@
 import Database from 'better-sqlite3';
 import { expect, test } from 'vitest';
 
-const db = new Database('data/food.db', { readonly: true, fileMustExist: true });
+const db = new Database('public/food.db', { readonly: true, fileMustExist: true });
 const p = (id: string) =>
   db.prepare('SELECT protein_type type, protein_basis basis, weakest_aa weakest, amino_score score FROM foods WHERE id = ?').get(id) as {
     type: string | null;

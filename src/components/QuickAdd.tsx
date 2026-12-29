@@ -17,7 +17,7 @@ export function QuickAdd({ food, className = '' }: { food: FoodSummary; classNam
       onClick={add}
       aria-label={`Add ${food.name} to My day`}
       title="Add to My day"
-      className={`grid size-6 shrink-0 place-items-center rounded-full text-muted hover:bg-accent/15 hover:text-accent ${className}`}
+      className={`grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-accent/15 hover:text-accent sm:size-6 ${className}`}
     >
       +
     </button>
