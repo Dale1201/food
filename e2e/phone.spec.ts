@@ -30,14 +30,36 @@ const PAGES: [name: string, url: string, ready: (page: Page) => ReturnType<Page[
 for (const [name, url, ready] of PAGES) {
   test(`${name} fits a 360px phone`, async ({ page }) => {
     await page.addInitScript(
-      (day) => localStorage.setItem('food:day', JSON.stringify(day)),
-      { breakfast: [item('a', 'kfc-au-wicked-wings', 'Wicked Wings')], dinner: [item('b', 'usda-168935', 'Rice, white, long-grain, regular, unenriched, cooked without salt')] },
+      ([day, goals]) => {
+        localStorage.setItem('food:day', JSON.stringify(day));
+        localStorage.setItem('food:goals', JSON.stringify(goals));
+      },
+      [
+        { breakfast: [item('a', 'kfc-au-wicked-wings', 'Wicked Wings')], dinner: [item('b', 'usda-168935', 'Rice, white, long-grain, regular, unenriched, cooked without salt')] },
+        { energy_kj: 41840, protein: 1000, carbs: 2000, fat: 10 },
+      ],
     );
     await page.goto(url);
     await expect(ready(page)).toBeVisible();
     await expectFits(page);
   });
 }
+
+test('goals sit above the meals and the energy estimate fits a 360px phone', async ({ page }) => {
+  await page.goto('/day');
+  await expectFits(page);
+  await page.getByRole('link', { name: 'Set goals in Profile' }).tap();
+  await expect(page.getByRole('heading', { name: 'Daily goals' })).toBeInViewport();
+  await page.getByLabel('Height (cm)').fill('180');
+  await page.getByLabel('Weight (kg)').fill('80');
+  await page.getByLabel('Activity').selectOption({ label: 'Very hard exercise or a physical job' });
+  await page.getByRole('button', { name: 'Use as energy goal' }).tap();
+  await expect(page.getByText('Energy goal set to 3,380 kcal')).toBeVisible();
+  await expectFits(page);
+  await page.getByRole('link', { name: 'My day', exact: true }).tap();
+  await expect(page.getByTestId('goal-energy_kj')).toBeInViewport();
+  await expectFits(page);
+});
 
 test('the tab bar moves between pages without reloading the app', async ({ page }) => {
   await page.goto('/');
