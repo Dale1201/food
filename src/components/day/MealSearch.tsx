@@ -1,8 +1,11 @@
 'use client';
+import Link from 'next/link';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { searchFoods } from '@/lib/queries';
+import { newFoodHref } from '@/lib/routes';
 import type { FoodSummary } from '@/lib/types';
 import { useDb } from '@/lib/useDb';
+import { Badge } from '../Badge';
 
 export function MealSearch({ mealName, onPick }: { mealName: string; onPick: (food: FoodSummary) => void }) {
   const [q, setQ] = useState('');
@@ -43,11 +46,17 @@ export function MealSearch({ mealName, onPick }: { mealName: string; onPick: (fo
                 }}
                 className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-bg max-sm:min-h-11"
               >
-                <span className="truncate">{f.name}</span>
+                <span className="min-w-0 flex-1 truncate">{f.name}</span>
+                {f.source === 'custom' && <Badge kind="custom" />}
                 <span className="shrink-0 text-xs text-muted">{f.chainName ?? f.defaultPortion?.label ?? '100 g'}</span>
               </button>
             </li>
           ))}
+          <li className="border-t border-line">
+            <Link prefetch={false} href={newFoodHref(q, mealName.toLowerCase())} className="flex items-center px-3 py-2 text-sm text-accent hover:bg-bg max-sm:min-h-11">
+              Add a food from its packet label
+            </Link>
+          </li>
         </ul>
       )}
     </div>

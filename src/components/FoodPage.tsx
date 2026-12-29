@@ -7,6 +7,7 @@ import { getFood } from '@/lib/queries';
 import { foodHref } from '@/lib/routes';
 import { forgetFoods } from '@/lib/store';
 import { Badge } from './Badge';
+import { CustomFoodNote } from './CustomFoodNote';
 import { FoodActions } from './FoodActions';
 import { FoodView } from './FoodView';
 import { NotFound } from './NotFound';
@@ -62,6 +63,7 @@ function Food({ db, id }: { db: Db; id: string }) {
               </a>
             </p>
           )}
+          {food.source === 'custom' && <CustomFoodNote id={food.id} />}
         </div>
         <FoodActions id={food.id} name={food.name} />
       </header>
