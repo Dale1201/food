@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
-export type StoreKey = 'profile' | 'favourites' | 'recents' | 'compare' | 'day' | 'savedMeals' | 'goals' | 'appearance';
+export type StoreKey = 'profile' | 'favourites' | 'recents' | 'compare' | 'day' | 'savedMeals' | 'goals' | 'customFoods' | 'appearance';
 export interface SavedFood {
   id: string;
   name: string;
@@ -39,13 +39,16 @@ export function readStore<T>(key: StoreKey, parse: (raw: unknown) => T): T {
   return parseJson(readRaw(key), parse);
 }
 
-export function writeStore(key: StoreKey, value: unknown): void {
+/** Returns false when storage is unavailable or full. */
+export function writeStore(key: StoreKey, value: unknown): boolean {
+  let saved = true;
   try {
     storage().setItem(storageKey(key), JSON.stringify(value));
   } catch {
-    // storage unavailable or full; nothing else to do for a local-only app
+    saved = false;
   }
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(EVENT));
+  return saved;
 }
 
 export function parseSavedList(raw: unknown): SavedFood[] {

@@ -1,3 +1,4 @@
+import { mergeResults, searchCustomFoods } from './custom-foods';
 import type { Db } from './db';
 import type { NutrientKey } from './nutrients';
 import type { ProteinType } from './protein';
@@ -36,10 +37,12 @@ export function searchFoods(db: Db, q: string, limit = 30): FoodSummary[] {
       LIMIT @limit`,
     { fts, norm, prefix: `${norm}%`, limit },
   );
-  return rows.map(toSummary);
+  return mergeResults<FoodSummary>(searchCustomFoods(db.custom ?? [], q), rows.map(toSummary), limit);
 }
 
 export function getFood(db: Db, id: string): FoodDetail | null {
+  const custom = db.custom?.find((f) => f.id === id);
+  if (custom) return custom;
   const [r] = db.all<SummaryRow & { category: string | null; density: number | null; sourceUrl: string | null; estimateRefId: string | null; estimateName: string | null; estimateUrl: string | null }>(
     `SELECT ${SUMMARY_COLS}, f.category, f.density, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
         f.estimate_name AS estimateName, f.estimate_url AS estimateUrl

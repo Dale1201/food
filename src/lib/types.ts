@@ -1,10 +1,10 @@
 import type { NutrientKey } from './nutrients';
 import type { EaaGroup, ProteinBasis, ProteinType } from './protein';
 
-export type Quality = 'measured' | 'official' | 'reported' | 'estimated';
+export type Quality = 'measured' | 'official' | 'label' | 'reported' | 'estimated';
 export type FoodKind = 'ingredient' | 'dish' | 'fast_food';
 export type Region = 'au' | 'us';
-export type FoodSource = 'afcd' | 'ausnut' | 'usda' | 'chain';
+export type FoodSource = 'afcd' | 'ausnut' | 'usda' | 'chain' | 'custom';
 
 export interface Portion {
   label: string;

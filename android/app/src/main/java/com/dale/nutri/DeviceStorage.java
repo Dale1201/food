@@ -21,8 +21,9 @@ final class DeviceStorage {
         return prefs.getString(key, null);
     }
 
+    /** Throws when the disk write fails, as localStorage does. */
     @JavascriptInterface
     public void setItem(String key, String value) {
-        prefs.edit().putString(key, value).commit();
+        if (!prefs.edit().putString(key, value).commit()) throw new IllegalStateException("Not saved");
     }
 }
