@@ -25,6 +25,7 @@ import { toast } from '../Toaster';
 import { DbError, Loading } from '../WithDb';
 import { DayGoals } from './DayGoals';
 import { DayTotals } from './DayTotals';
+import { FillGaps } from './FillGaps';
 import { MealCard } from './MealCard';
 
 /** The getter returns undefined while the database loads, and null for a food that is no longer in it. */
@@ -49,7 +50,8 @@ export function DayView() {
 
   const totals = totalsFor(entriesFor(all, getFood));
   // A food that is gone was still eaten, so here it counts as missing data.
-  const progress = goalProgress(goals, entriesFor(all, (id) => getFood(id) ?? undefined));
+  const eaten = entriesFor(all, (id) => getFood(id) ?? undefined);
+  const progress = goalProgress(goals, eaten);
   const protein = proteinSplit(
     all.flatMap((i) => {
       const f = getFood(i.foodId);
@@ -107,6 +109,7 @@ export function DayView() {
         ))}
       </div>
       {all.length > 0 && data.status === 'loading' && <Loading />}
+      {all.length > 0 && data.status === 'ready' && <FillGaps db={data.db} entries={eaten} eatenIds={new Set(all.map((i) => i.foodId))} goals={goals} />}
       {all.length > 0 && data.status === 'ready' && <DayTotals totals={totals} protein={protein} />}
       {saved.length > 0 && (
         <section>

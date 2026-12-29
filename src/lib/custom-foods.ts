@@ -93,6 +93,7 @@ export function toFoodDetail(food: CustomFood): FoodDetail {
     proteinBasis: null,
     weakestAa: null,
     aminoScore: null,
+    aminoProfile: null,
     defaultPortion: portion,
     energyKjPer100: amounts.energy_kj ?? null,
     proteinPer100: amounts.protein ?? null,
