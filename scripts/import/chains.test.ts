@@ -16,6 +16,8 @@ test.each([
   ['non-positive grams', { serve: { label: '1', grams: 0 } }],
   ['missing source_url', { source_url: '' }],
   ['bad values_source', { values_source: 'guess' }],
+  ['CalorieKing marked official', { source_url: 'https://www.calorieking.com/x' }],
+  ['missing serve_grams_estimated', { serve_grams_estimated: undefined }],
   ['missing energy', { per_serve: { protein: 3 } }],
 ])('rejects %s', (_, patch) => {
   expect(() => validateChainFile({ ...file, items: [{ ...item, ...patch }] }, 'f.json')).toThrow(/f\.json/);

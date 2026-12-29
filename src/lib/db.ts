@@ -4,6 +4,12 @@ import path from 'node:path';
 let db: Database.Database | undefined;
 
 export function getDb(): Database.Database {
-  db ??= new Database(process.env.FOOD_DB ?? path.join(process.cwd(), 'data', 'food.db'), { readonly: true, fileMustExist: true });
+  if (db) return db;
+  const file = process.env.FOOD_DB ?? path.join(process.cwd(), 'data', 'food.db');
+  try {
+    db = new Database(file, { readonly: true, fileMustExist: true });
+  } catch (cause) {
+    throw new Error(`Cannot open ${file}: run \`npm run fetch-data\` then \`npm run import\``, { cause });
+  }
   return db;
 }

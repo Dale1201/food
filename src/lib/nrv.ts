@@ -53,6 +53,7 @@ const NRV: Partial<Record<NutrientKey, Row>> = {
   lc_omega3: { kind: 'ai', m: [125, 160, 160, 160, 160], f: [85, 90, 90, 90, 90], preg: [110, 115, 115], lact: [140, 145, 145] },
 };
 
+// FSANZ %DI label reference values, except sodium (NHMRC suggested dietary target, 2017).
 const LIMITS: Partial<Record<NutrientKey, number>> = {
   energy_kj: 8700, fat: 70, sat_fat: 24, carbs: 310, sugars: 90, sodium: 2000,
 };
