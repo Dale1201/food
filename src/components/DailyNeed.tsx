@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { formatAmount, formatPct, formatUnit } from '@/lib/format';
+import { formatAmount, formatPct, formatUnit, inSentence } from '@/lib/format';
 import { needFor, needOptions, STANDARD_DRINK_G, uncheckedLimits, type Need, type PassedLimit, type Share } from '@/lib/need';
 import { NUTRIENT_BY_KEY, type NutrientKey } from '@/lib/nutrients';
 import type { Profile } from '@/lib/profile';
@@ -13,8 +13,8 @@ import { VisualContent } from './ServingVisual';
 
 type Qualities = Partial<Record<NutrientKey, Quality>>;
 
-const inSentence = (key: NutrientKey) => NUTRIENT_BY_KEY[key].name.replace(/^./, (c) => c.toLowerCase()).replace(/^vitamin /, 'vitamin\u00a0');
-const list = (keys: NutrientKey[]) => new Intl.ListFormat('en-AU').format(keys.map(inSentence));
+const nameOf = (key: NutrientKey) => inSentence(NUTRIENT_BY_KEY[key].name).replace(/^vitamin /, 'vitamin\u00a0');
+const list = (keys: NutrientKey[]) => new Intl.ListFormat('en-AU').format(keys.map(nameOf));
 const amountOf = (key: NutrientKey, v: number) => `${formatAmount(v)}\u00a0${formatUnit(NUTRIENT_BY_KEY[key].unit)}`;
 const weight = (grams: number) => (grams >= 5000 ? `${formatAmount(grams / 1000)}\u00a0kg` : `${formatAmount(grams)}\u00a0g`);
 const portion = ({ label, grams }: Share) => (label === `${grams} g` ? label : `${label} (${weight(grams)})`);
@@ -70,7 +70,7 @@ function OverLimit({ need, qualities }: { need: Extract<Need, { kind: 'over_limi
       </ul>
       {need.within && (
         <p className="mt-2">
-          Up to about {weight(need.within.grams)} stays within {need.limits.length > 1 ? 'these limits' : 'the limit'} and has {formatPct(need.within.fraction)} of your daily {inSentence(need.key)}.
+          Up to about {weight(need.within.grams)} stays within {need.limits.length > 1 ? 'these limits' : 'the limit'} and has {formatPct(need.within.fraction)} of your daily {nameOf(need.key)}.
         </p>
       )}
     </div>
@@ -90,7 +90,7 @@ function TooMuch({ need, qualities }: { need: Extract<Need, { kind: 'too_much' }
         {need.limits.length > 0 && <>It would also pass the limit for {list(need.limits.map((l) => l.key))}. </>}
         {need.serving && (
           <>
-            {portion(need.serving)} has {formatPct(need.serving.fraction)} of your daily {inSentence(need.key)}.
+            {portion(need.serving)} has {formatPct(need.serving.fraction)} of your daily {nameOf(need.key)}.
           </>
         )}
       </p>
@@ -129,7 +129,7 @@ export function DailyNeed({ food, profile, grams, onServe }: { food: FoodDetail;
       </div>
       <div className="space-y-3" aria-live="polite">
         <p>
-          <strong className="text-lg font-semibold tabular-nums">About {weight(need.grams)}</strong> of this has your daily {inSentence(need.key)}, {amountOf(need.key, need.target)}.
+          <strong className="text-lg font-semibold tabular-nums">About {weight(need.grams)}</strong> of this has your daily {nameOf(need.key)}, {amountOf(need.key, need.target)}.
           <QualityBadge quality={qualities[need.key]} />
           {need.kind !== 'too_much' && (
             <span className="block text-muted">
