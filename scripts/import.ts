@@ -1,5 +1,5 @@
 import Database from 'better-sqlite3';
-import { existsSync, renameSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { importChains } from './import/chains';
 import { finalize } from './import/finalize';
@@ -13,6 +13,7 @@ const TMP = path.join(process.cwd(), 'public', 'food.db.tmp');
 const OUT = path.join(process.cwd(), 'public', 'food.db');
 
 if (!existsSync(path.join(RAW, 'usda', 'food.csv'))) throw new Error('Raw data missing: run `npm run fetch-data` first');
+mkdirSync(path.dirname(OUT), { recursive: true });
 rmSync(TMP, { force: true });
 const db = new Database(TMP);
 db.pragma('journal_mode = OFF');
