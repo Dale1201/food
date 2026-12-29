@@ -56,6 +56,7 @@ const NOT_BORROWED = new Set(['energy_kj', 'trans_fat']);
 const MAX_DENSITY_RATIO = 2;
 
 // Borrowed values are scaled per unit of energy, so a lighter item does not inherit a denser food's nutrients.
+// Water has no energy: scaling the rest of the food leaves more or less room for it.
 export function estimateFromRef(ref: { key: string; per_100g: number }[], item: Record<string, number>): { key: string; per100: number }[] {
   const refKj = ref.find((r) => r.key === 'energy_kj')?.per_100g;
   if (!refKj) throw new Error('reference food has no energy value');
@@ -63,7 +64,9 @@ export function estimateFromRef(ref: { key: string; per_100g: number }[], item: 
   if (ratio > MAX_DENSITY_RATIO || ratio < 1 / MAX_DENSITY_RATIO) {
     throw new Error(`reference energy density differs too much (ratio ${ratio.toFixed(2)})`);
   }
-  return ref.filter((r) => !NOT_BORROWED.has(r.key) && !(r.key in item)).map((r) => ({ key: r.key, per100: r.per_100g * ratio }));
+  return ref
+    .filter((r) => !NOT_BORROWED.has(r.key) && !(r.key in item))
+    .map((r) => ({ key: r.key, per100: r.key === 'water' ? Math.max(0, 100 - (100 - r.per_100g) * ratio) : r.per_100g * ratio }));
 }
 
 export function importChains(db: Database.Database, chainsDir: string): number {

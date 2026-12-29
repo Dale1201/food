@@ -46,9 +46,12 @@ export const NUTRIENTS = [
   { key: 'molybdenum', name: 'Molybdenum', unit: 'ug', group: 'mineral' },
   { key: 'ala', name: 'Omega-3 ALA', unit: 'g', group: 'fatty_acid' },
   { key: 'lc_omega3', name: 'Omega-3 EPA+DHA+DPA', unit: 'mg', group: 'fatty_acid' },
+  { key: 'omega6', name: 'Omega-6 (linoleic acid)', unit: 'g', group: 'other' },
   { key: 'retinol', name: 'Preformed vitamin A (retinol)', unit: 'ug', group: 'other' },
   { key: 'cholesterol', name: 'Cholesterol', unit: 'mg', group: 'other' },
   { key: 'caffeine', name: 'Caffeine', unit: 'mg', group: 'other' },
+  { key: 'alcohol', name: 'Alcohol', unit: 'g', group: 'other' },
+  { key: 'water', name: 'Water', unit: 'g', group: 'other' },
 ] as const satisfies readonly NutrientDef[];
 
 export type NutrientKey = (typeof NUTRIENTS)[number]['key'];

@@ -48,6 +48,12 @@ describe('mapUsdaNutrients', () => {
     expect(AUSNUT_MAP['Preformed vitamin A (retinol) (ug)']).toEqual({ key: 'retinol' });
   });
 
+  test('maps alcohol and water, and prefers linoleic acid over undifferentiated 18:2', () => {
+    expect(mapUsdaNutrients(new Map([[1018, 10.6], [1051, 86.5], [1316, 0.4], [1269, 0.9]]))).toEqual({ alcohol: 10.6, water: 86.5, omega6: 0.4 });
+    expect(mapUsdaNutrients(new Map([[1269, 0.9]]))).toEqual({ omega6: 0.9 });
+    expect(mapUsdaNutrients(new Map([[1003, 10]]))).toEqual({ protein: 10 });
+  });
+
   test('prefers measured kJ and ALA c,c,c; carbs never negative', () => {
     const out = mapUsdaNutrients(new Map([[1062, 1100], [1008, 263], [1404, 0.3], [1270, 0.9], [1005, 1], [1079, 3]]));
     expect(out.energy_kj).toBe(1100);

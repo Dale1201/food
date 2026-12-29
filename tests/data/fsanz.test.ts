@@ -32,3 +32,12 @@ test('AUSNUT-only foods get a category', () => {
   const missing = db.prepare("SELECT count(*) c FROM foods WHERE source = 'ausnut' AND category IS NULL").get() as { c: number };
   expect(missing.c).toBe(0);
 });
+
+test('alcohol, water and omega-6 match the AFCD and AUSNUT sheets, and leave the raw extras', () => {
+  const values = (id: string) => ['alcohol', 'water', 'omega6'].map((k) => val(id, k));
+  expect(values('fsanz-F009571')).toEqual([11.2, 85.9, 0]);
+  expect(values('fsanz-F010809')).toEqual([0.2, 91, 0]);
+  expect(values('fsanz-F006189')).toEqual([0, 0, 56.38]);
+  const raw = db.prepare("SELECT count(*) FROM food_nutrients WHERE key IN ('raw:Alcohol (g)', 'raw:Moisture (water) (g)', 'raw:C18:2w6 (g)')").pluck().get();
+  expect(raw).toBe(0);
+});

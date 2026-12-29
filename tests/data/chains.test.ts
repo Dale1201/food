@@ -51,3 +51,18 @@ test('a portion can be marked default: McNuggets default to 6', () => {
 test('baby spinach default serve is not a single leaf', () => {
   expect(db.prepare("SELECT label FROM portions WHERE food_id = 'fsanz-F008749' AND is_default = 1").pluck().get()).not.toMatch(/leaf/);
 });
+
+test('borrowed alcohol, water and omega-6 are marked estimated', () => {
+  const qualities = db
+    .prepare("SELECT DISTINCT n.key, n.quality FROM food_nutrients n JOIN foods f ON f.id = n.food_id WHERE f.source = 'chain' AND n.key IN ('alcohol', 'water', 'omega6') ORDER BY n.key")
+    .raw()
+    .all();
+  expect(qualities).toEqual([['alcohol', 'estimated'], ['omega6', 'estimated'], ['water', 'estimated']]);
+});
+
+test('estimated water leaves room for the menu macros', () => {
+  const bad = db
+    .prepare("SELECT f.id, sum(n.per_100g) g FROM foods f JOIN food_nutrients n ON n.food_id = f.id WHERE f.source = 'chain' AND n.key IN ('water', 'protein', 'fat', 'carbs', 'fibre') GROUP BY f.id HAVING g NOT BETWEEN 85 AND 110")
+    .all();
+  expect(bad).toEqual([]);
+});
