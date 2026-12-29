@@ -43,4 +43,6 @@ export interface FoodDetail extends FoodSummary {
   estimateRef: { id: string | null; name: string; url: string | null } | null;
   nutrients: NutrientValue[];
   portions: Portion[];
+  /** Grams per mL as spooned or poured, air gaps included. */
+  density: number | null;
 }

@@ -3,13 +3,14 @@ import { parse } from 'csv-parse/sync';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { mapUsdaNutrients, toNum, usdaProfile } from './maps';
+import { usDensity } from './measures';
 import { statements } from './schema';
 
 const read = (dir: string, f: string): Record<string, string>[] => parse(readFileSync(path.join(dir, f)), { columns: true });
 
 export function importUsda(db: Database.Database, rawDir: string): number {
   const dir = path.join(rawDir, 'usda');
-  const { insertFood, insertNutrient, insertPortion, setAminoProfile } = statements(db);
+  const { insertFood, insertNutrient, insertPortion, setAminoProfile, setDensity } = statements(db);
 
   const categories = new Map(read(dir, 'food_category.csv').map((c) => [c.id, c.description]));
   const units = new Map(read(dir, 'measure_unit.csv').map((u) => [u.id, u.name]));
@@ -52,15 +53,19 @@ export function importUsda(db: Database.Database, rawDir: string): number {
 
   const portions = read(dir, 'food_portion.csv').sort((a, b) => Number(a.seq_num) - Number(b.seq_num));
   const seen = new Map<string, number>();
+  const measured = new Map<string, { amount: number; desc: string; grams: number }[]>();
   for (const p of portions) {
     const grams = toNum(p.gram_weight);
     if (grams === null || grams <= 0) continue;
     const unit = units.get(p.measure_unit_id);
     const desc = p.portion_description || [unit && unit !== 'undetermined' ? unit : '', p.modifier].filter(Boolean).join(' ');
-    const label = `${toNum(p.amount) ?? 1} ${desc}`.trim();
+    const amount = toNum(p.amount) ?? 1;
+    const label = `${amount} ${desc}`.trim();
+    measured.set(p.fdc_id, [...(measured.get(p.fdc_id) ?? []), { amount, desc, grams }]);
     const n = seen.get(p.fdc_id) ?? 0;
     insertPortion(`usda-${p.fdc_id}`, label, grams, n === 0, n);
     seen.set(p.fdc_id, n + 1);
   }
+  for (const [fdcId, list] of measured) setDensity(`usda-${fdcId}`, usDensity(list));
   return foods.length;
 }

@@ -19,6 +19,8 @@ const PAGES: [name: string, url: string, ready: (page: Page) => ReturnType<Page[
   ['food', '/food?id=kfc-au-wicked-wings', (p) => p.getByTestId('micros-mineral')],
   ['incomplete protein', '/food?id=usda-168935', (p) => p.getByTestId('protein-type')],
   ['chains', '/chains', (p) => p.getByRole('heading', { name: 'Fast food' })],
+  ['serving in cups', '/food?id=usda-171265', (p) => p.getByTestId('serving-visual')],
+  ['serving on a plate', '/food?id=usda-171477', (p) => p.getByText('dinner plate')],
   ['chain menu', '/chains?c=mcdonalds-au', (p) => p.getByRole('heading', { level: 1 })],
   ['finder', '/finder?n=protein_incomplete&b=serve&r=all', (p) => p.getByTestId('finder-results')],
   ['finder overall', '/finder?n=overall', (p) => p.getByTestId('finder-results')],

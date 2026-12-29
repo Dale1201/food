@@ -9,7 +9,7 @@ export function createSchema(db: Database.Database) {
       id TEXT PRIMARY KEY, source TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL,
       category TEXT, chain TEXT REFERENCES chains(slug), region TEXT NOT NULL,
       estimate_ref TEXT, estimate_name TEXT, estimate_url TEXT, source_url TEXT, nrf REAL, grade TEXT,
-      protein_type TEXT, protein_basis TEXT, weakest_aa TEXT, amino_score REAL
+      protein_type TEXT, protein_basis TEXT, weakest_aa TEXT, amino_score REAL, density REAL
     );
     CREATE TABLE food_nutrients (
       food_id TEXT NOT NULL REFERENCES foods(id), key TEXT NOT NULL, per_100g REAL NOT NULL, quality TEXT NOT NULL,
@@ -45,11 +45,13 @@ export function statements(db: Database.Database) {
   const nutrient = db.prepare('INSERT INTO food_nutrients (food_id, key, per_100g, quality) VALUES (?, ?, ?, ?)');
   const portion = db.prepare('INSERT INTO portions (food_id, label, grams, is_default, sort) VALUES (?, ?, ?, ?, ?)');
   const protein = db.prepare("UPDATE foods SET protein_type = ?, protein_basis = 'amino_acids', weakest_aa = ?, amino_score = ? WHERE id = ?");
+  const density = db.prepare('UPDATE foods SET density = ? WHERE id = ?');
   return {
     insertFood: (f: FoodRow) => food.run(f),
     insertNutrient: (foodId: string, key: string, per100: number, quality: Quality) => nutrient.run(foodId, key, per100, quality),
     insertPortion: (foodId: string, label: string, grams: number, isDefault: boolean, sort: number) =>
       portion.run(foodId, label, grams, isDefault ? 1 : 0, sort),
+    setDensity: (foodId: string, gramsPerMl: number | null) => density.run(gramsPerMl, foodId),
     setAminoProfile: (foodId: string, profile: EaaProfile | null) => {
       if (!profile) return;
       const s = aminoScore(profile);

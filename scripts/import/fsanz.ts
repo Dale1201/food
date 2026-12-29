@@ -2,7 +2,7 @@ import type Database from 'better-sqlite3';
 import path from 'node:path';
 import type { NutrientKey } from '@/lib/nutrients';
 import { fsanzKind } from './kind';
-import { defaultMeasureIndex, isLiquidCategory } from './measures';
+import { agreedDensity, defaultMeasureIndex, isLiquidCategory } from './measures';
 import { AFCD_MAP, AUSNUT_MAP, fsanzProfile, mapFsanzRow, normalizeHeader, toNum } from './maps';
 import { statements } from './schema';
 import { headerRow, readSheet } from './xlsx';
@@ -19,7 +19,7 @@ interface Entry {
 // AFCD and AUSNUT share the Public Food Key; AFCD values win, AUSNUT fills gaps and adds its own foods.
 export function importFsanz(db: Database.Database, rawDir: string): number {
   const file = (f: string) => path.join(rawDir, f);
-  const { insertFood, insertNutrient, insertPortion, setAminoProfile } = statements(db);
+  const { insertFood, insertNutrient, insertPortion, setAminoProfile, setDensity } = statements(db);
 
   const ausDetails = readSheet(file('ausnut/details.xlsx'), 'Food details');
   const categoryByCode = new Map<string, string>();
@@ -90,11 +90,16 @@ export function importFsanz(db: Database.Database, rawDir: string): number {
 
   const measures = readSheet(file('ausnut/measures.xlsx'), 'AUSNUT');
   const byFood = new Map<string, { label: string; grams: number; d1: string }[]>();
+  const densities = new Map<string, number[]>();
   for (const r of measures.slice(headerRow(measures, 'Survey ID') + 1)) {
     const key = String(r[1] ?? '');
     const grams = toNum(r[9]);
     const d1 = String(r[5] ?? '').trim();
-    if (!entries.has(key) || grams === null || grams <= 0 || d1 === 'density') continue;
+    if (!entries.has(key) || grams === null || grams <= 0) continue;
+    if (d1 === 'density') {
+      densities.set(key, [...(densities.get(key) ?? []), grams]);
+      continue;
+    }
     const label = [r[4], r[5], r[6], r[7]]
       .filter((x) => x != null && String(x).trim() !== '')
       .map((x) => String(x).trim())
@@ -109,5 +114,6 @@ export function importFsanz(db: Database.Database, rawDir: string): number {
     const preferred = defaultMeasureIndex(list, isLiquidCategory(category));
     list.forEach((m, i) => insertPortion(`fsanz-${key}`, m.label, m.grams, i === preferred, i));
   }
+  for (const [key, list] of densities) setDensity(`fsanz-${key}`, agreedDensity(list));
   return entries.size;
 }
