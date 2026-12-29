@@ -1,0 +1,17 @@
+const link = 'underline hover:text-ink';
+
+export function DataSources() {
+  return (
+    <section className="max-w-prose space-y-2 text-xs leading-relaxed text-muted" data-testid="data-sources">
+      <h2 className="text-sm font-medium">Food data</h2>
+      <p>
+        Australian foods: Australian Food Composition Database Release 3 and AUSNUT 2023, © Food Standards Australia New Zealand, used under{' '}
+        <a className={link} href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+          CC BY 4.0
+        </a>
+        . Some values are converted, combined or left out. FSANZ does not endorse this app.
+      </p>
+      <p>US foods: USDA FoodData Central, SR Legacy (2018). Australian fast food menus: each item links to its source.</p>
+    </section>
+  );
+}

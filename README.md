@@ -13,6 +13,11 @@ npm run dev          # http://localhost:3000
 
 ## Android app
 
+On an Android phone, download [Nutri.apk](https://github.com/Dale1201/food/releases/latest/download/Nutri.apk), open it, and allow the install.
+Every push to `master` publishes a new release, which installs over the previous one and keeps your data.
+
+### Build it yourself
+
 The app in `android/` wraps the same build with Capacitor and needs no connection or server.
 Building it needs JDK 21 and the Android SDK.
 
@@ -21,8 +26,21 @@ npm run android:apk        # prints the path of the signed APK
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 ```
 
-Without a cable, copy the APK to the phone, open it, and allow the install.
 Your profile, favourites and "My day" stay on the phone and survive updates.
 The first build creates a signing key in `~/.config/nutri-android/`.
 Back that folder up: an installed app can only be updated by an APK signed with the same key.
-The APK contains the food data, so check the FSANZ copyright page before sharing it.
+
+### Signing on GitHub
+
+The `Android` workflow signs with two repository secrets, which hold the same key:
+
+```bash
+base64 < ~/.config/nutri-android/release.p12 | gh secret set ANDROID_KEYSTORE
+sed -n 's/^storePassword=//p' ~/.config/nutri-android/keystore.properties | gh secret set ANDROID_KEYSTORE_PASSWORD
+```
+
+## Food data
+
+Australian foods come from the Australian Food Composition Database Release 3 and AUSNUT 2023, © Food Standards Australia New Zealand, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Some values are converted, combined or left out, and FSANZ does not endorse this app.
+US foods come from USDA FoodData Central, SR Legacy (2018).

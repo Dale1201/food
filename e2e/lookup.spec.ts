@@ -224,3 +224,9 @@ test('appearance choice overrides the device and survives a reload', async ({ br
   await expect.poll(background).toBe(light);
   await page.close();
 });
+
+test('the FSANZ licence credit is on the Profile page', async ({ page }) => {
+  await page.goto('/profile');
+  await expect(page.getByTestId('data-sources')).toContainText('© Food Standards Australia New Zealand');
+  await expect(page.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
+});
