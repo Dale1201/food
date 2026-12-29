@@ -26,7 +26,7 @@ npm run android:apk        # prints the path of the signed APK
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 ```
 
-Your profile, favourites and "My day" stay on the phone and survive updates.
+Your profile, goals, favourites and "My day" stay on the phone and survive updates.
 The first build creates a signing key in `~/.config/nutri-android/`.
 Back that folder up: an installed app can only be updated by an APK signed with the same key.
 
