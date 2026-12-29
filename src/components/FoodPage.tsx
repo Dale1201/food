@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { Db } from '@/lib/db';
 import { getFood } from '@/lib/queries';
 import { foodHref } from '@/lib/routes';
+import { parseSavedList, readStore, writeStore } from '@/lib/store';
 import { Badge } from './Badge';
 import { FoodActions } from './FoodActions';
 import { FoodView } from './FoodView';
@@ -16,9 +17,19 @@ export function FoodPage() {
   return <WithDb>{(db) => <Food key={id} db={db} id={id} />}</WithDb>;
 }
 
+function MissingFood({ id }: { id: string }) {
+  useEffect(() => {
+    for (const key of ['favourites', 'recents', 'compare'] as const) {
+      const saved = readStore(key, parseSavedList);
+      if (saved.some((f) => f.id === id)) writeStore(key, saved.filter((f) => f.id !== id));
+    }
+  }, [id]);
+  return <NotFound message="That food does not exist." href="/" link="Back to search" />;
+}
+
 function Food({ db, id }: { db: Db; id: string }) {
   const food = useMemo(() => getFood(db, id), [db, id]);
-  if (!food) return <NotFound message="That food does not exist." href="/" link="Back to search" />;
+  if (!food) return <MissingFood id={id} />;
   return (
     <article className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">

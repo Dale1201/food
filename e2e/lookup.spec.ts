@@ -245,3 +245,18 @@ test('finder hides the region choice for fast food and ignores a US filter', asy
   await expect(page.getByLabel('Region')).toHaveCount(0);
   await expect(page.getByTestId('finder-results').getByText('KFC').first()).toBeVisible();
 });
+
+test('opening a saved food that no longer exists clears it from the saved lists', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    const saved = JSON.stringify([{ id: 'usda-170320', name: 'Gone burger' }, { id: 'kfc-au-wicked-wings', name: 'Wicked Wings' }]);
+    for (const key of ['favourites', 'recents', 'compare']) localStorage.setItem(`food:${key}`, saved);
+  });
+  await page.reload();
+  await page.getByRole('link', { name: 'Gone burger' }).first().click();
+  await expect(page.getByText('That food does not exist.')).toBeVisible();
+  await page.getByRole('link', { name: 'Back to search' }).click();
+  await expect(page.getByRole('link', { name: 'Wicked Wings' })).toHaveCount(2);
+  await expect(page.getByRole('link', { name: 'Gone burger' })).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('food:compare'))).not.toContain('Gone burger');
+});
