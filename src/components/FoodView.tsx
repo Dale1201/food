@@ -7,10 +7,12 @@ import { amountsFor, scale } from '@/lib/serving';
 import { useStore } from '@/lib/store';
 import { qualitiesOf } from '@/lib/totals';
 import type { ItemPortion } from '@/lib/day';
+import type { Db } from '@/lib/db';
 import type { FoodDetail } from '@/lib/types';
 import { warningsFor } from '@/lib/warnings';
 import { AddToDay } from './AddToDay';
 import { MacroCard } from './MacroCard';
+import { ProteinPairing } from './ProteinPairing';
 import { ProteinType } from './ProteinType';
 import { MicroList } from './MicroList';
 import { buildMicroRows } from './micro-rows';
@@ -18,7 +20,7 @@ import { OtherNutrients } from './OtherNutrients';
 import { ServingPicker } from './ServingPicker';
 import { ServingVisual } from './ServingVisual';
 
-export function FoodView({ food }: { food: FoodDetail }) {
+export function FoodView({ db, food }: { db: Db; food: FoodDetail }) {
   const [profile] = useStore('profile', parseProfile);
   const [sel, setSel] = useState<{ portion: ItemPortion; qty: number }>(() => {
     const p = food.portions.find((x) => x.isDefault);
@@ -38,6 +40,7 @@ export function FoodView({ food }: { food: FoodDetail }) {
       </div>
       <ServingVisual food={food} grams={grams} />
       <MacroCard amounts={amounts} qualities={qualities} warnings={warnings} proteinNote={<ProteinType food={food} />} />
+      <ProteinPairing db={db} food={food} grams={grams} diet={profile.diet} />
       <MicroList rows={rows} />
       <OtherNutrients amounts={amounts} qualities={qualities} missing={{}} />
       {raw.length > 0 && (

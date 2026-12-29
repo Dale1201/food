@@ -1,5 +1,5 @@
 import type { NutrientKey } from './nutrients';
-import type { EaaGroup, ProteinBasis, ProteinType } from './protein';
+import type { EaaGroup, EaaProfile, ProteinBasis, ProteinType } from './protein';
 
 export type Quality = 'measured' | 'official' | 'reported' | 'estimated';
 export type FoodKind = 'ingredient' | 'dish' | 'fast_food';
@@ -39,6 +39,8 @@ export interface FoodSummary {
 
 export interface FoodDetail extends FoodSummary {
   category: string | null;
+  /** Measured essential amino acids, mg per g of protein. */
+  aminoProfile: EaaProfile | null;
   sourceUrl: string | null;
   estimateRef: { id: string | null; name: string; url: string | null } | null;
   nutrients: NutrientValue[];

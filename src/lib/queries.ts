@@ -1,6 +1,7 @@
 import type { Db } from './db';
 import type { NutrientKey } from './nutrients';
-import type { ProteinType } from './protein';
+import { PAIRING_PARTNERS, type PairingPartner } from './pairing';
+import { parseEaaProfile, type ProteinType } from './protein';
 import { normalizeQuery, toFtsQuery } from './search';
 import { MIN_KJ_FOR_DENSITY } from './serving';
 import type { FoodDetail, FoodKind, FoodSummary, NutrientValue, Portion, Quality, Region } from './types';
@@ -40,14 +41,14 @@ export function searchFoods(db: Db, q: string, limit = 30): FoodSummary[] {
 }
 
 export function getFood(db: Db, id: string): FoodDetail | null {
-  const [r] = db.all<SummaryRow & { category: string | null; density: number | null; sourceUrl: string | null; estimateRefId: string | null; estimateName: string | null; estimateUrl: string | null }>(
-    `SELECT ${SUMMARY_COLS}, f.category, f.density, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
+  const [r] = db.all<SummaryRow & { category: string | null; aminoProfile: string | null; density: number | null; sourceUrl: string | null; estimateRefId: string | null; estimateName: string | null; estimateUrl: string | null }>(
+    `SELECT ${SUMMARY_COLS}, f.category, f.amino_profile AS aminoProfile, f.density, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
         f.estimate_name AS estimateName, f.estimate_url AS estimateUrl
       FROM foods f ${SUMMARY_JOINS} WHERE f.id = ?`,
     [id],
   );
   if (!r) return null;
-  const { category, density, sourceUrl, estimateRefId, estimateName, estimateUrl, ...summary } = r;
+  const { category, aminoProfile, density, sourceUrl, estimateRefId, estimateName, estimateUrl, ...summary } = r;
   const nutrients = db.all<NutrientValue>('SELECT key, per_100g AS per100, quality FROM food_nutrients WHERE food_id = ?', [id]);
   const portions = db
     .all<Omit<Portion, 'isDefault'> & { isDefault: number }>('SELECT label, grams, is_default AS isDefault FROM portions WHERE food_id = ? ORDER BY sort', [id])
@@ -55,6 +56,7 @@ export function getFood(db: Db, id: string): FoodDetail | null {
   return {
     ...toSummary(summary),
     category,
+    aminoProfile: parseEaaProfile(aminoProfile),
     density,
     sourceUrl,
     nutrients,
@@ -65,6 +67,22 @@ export function getFood(db: Db, id: string): FoodDetail | null {
 
 export function getFoods(db: Db, ids: string[]): FoodDetail[] {
   return ids.map((id) => getFood(db, id)).filter((f): f is FoodDetail => f !== null);
+}
+
+export function getPairingPartners(db: Db): PairingPartner[] {
+  const ids = PAIRING_PARTNERS.map((p) => p.id);
+  const rows = db.all<{ id: string; stored: string | null; proteinPer100: number }>(
+    `SELECT f.id, f.amino_profile AS stored, n.per_100g AS proteinPer100
+      FROM foods f JOIN food_nutrients n ON n.food_id = f.id AND n.key = 'protein'
+      WHERE f.id IN (${ids.map(() => '?').join(',')})`,
+    ids,
+  );
+  const found = new Map(rows.map((r) => [r.id, r]));
+  return PAIRING_PARTNERS.flatMap((p) => {
+    const row = found.get(p.id);
+    const profile = parseEaaProfile(row?.stored ?? null);
+    return row && profile ? [{ ...p, profile, proteinPer100: row.proteinPer100 }] : [];
+  });
 }
 
 export function listChains(db: Db) {

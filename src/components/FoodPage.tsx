@@ -65,7 +65,7 @@ function Food({ db, id }: { db: Db; id: string }) {
         </div>
         <FoodActions id={food.id} name={food.name} />
       </header>
-      <FoodView food={food} />
+      <FoodView db={db} food={food} />
     </article>
   );
 }
