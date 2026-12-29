@@ -18,7 +18,7 @@ export default function PhotoCreditsPage() {
           Back to Profile
         </Link>
       </header>
-      <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3" data-testid="photo-credits">
+      <ul className="-mx-2 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3" data-testid="photo-credits">
         {types.map((type) => {
           const { file, author, licence } = PHOTO_CREDITS[type];
           return (
