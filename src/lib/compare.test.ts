@@ -17,3 +17,9 @@ test('direction: fat and carbs are neutral, sodium lower, iron higher', () => {
   expect(betterDirection('sodium')).toBe('lower');
   expect(betterDirection('iron')).toBe('higher');
 });
+
+test('direction: less alcohol is better, water and omega-6 are neutral', () => {
+  expect(betterDirection('alcohol')).toBe('lower');
+  expect(betterDirection('water')).toBeNull();
+  expect(betterDirection('omega6')).toBeNull();
+});

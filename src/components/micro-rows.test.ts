@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { buildMicroRows, groupMicroRows, microRowsFromAmounts } from './micro-rows';
+import { buildMicroRows, groupMicroRows, microRowsFromAmounts, otherRows } from './micro-rows';
 import { DEFAULT_PROFILE } from '@/lib/profile';
 import type { FoodDetail } from '@/lib/types';
 
@@ -48,4 +48,13 @@ test('groups split vitamins, minerals and omega-3 without losing rows or order',
   expect(groups.map((g) => [g.title, g.rows.length])).toEqual([['Vitamins', 13], ['Minerals', 12], ['Omega-3 fats', 2]]);
   expect(groups[0].rows[0].key).toBe('vit_a');
   expect(groups[1].rows.slice(0, 2).map((r) => r.key)).toEqual(['iron', 'calcium']);
+});
+
+test('other nutrients keep zero, missing, partial and estimated values apart', () => {
+  const rows = otherRows({ amounts: { alcohol: 0, water: 80 }, qualities: { alcohol: 'measured', water: 'estimated' }, missing: { water: 1 } });
+  expect(rows.map((r) => r.name)).toEqual(['Trans fat', 'Added sugars', 'Omega-6 (linoleic acid)', 'Cholesterol', 'Caffeine', 'Alcohol', 'Water']);
+  const by = Object.fromEntries(rows.map((r) => [r.key, r]));
+  expect(by.alcohol).toMatchObject({ amount: 0, quality: 'measured', missingCount: 0 });
+  expect(by.water).toMatchObject({ amount: 80, quality: 'estimated', missingCount: 1 });
+  expect(by.caffeine).toMatchObject({ amount: null, quality: null, missingCount: 0 });
 });

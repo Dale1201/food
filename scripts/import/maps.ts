@@ -24,6 +24,7 @@ const SHARED: FieldMap = {
   'Sodium (Na) (mg)': { key: 'sodium' },
   'Cholesterol (mg)': { key: 'cholesterol' },
   'Caffeine (mg)': { key: 'caffeine' },
+  'Alcohol (g)': { key: 'alcohol' },
   'Vitamin A retinol equivalents (ug)': { key: 'vit_a' },
   'Thiamin (B1) (mg)': { key: 'thiamin' },
   'Riboflavin (B2) (mg)': { key: 'riboflavin' },
@@ -46,6 +47,7 @@ const SHARED: FieldMap = {
 
 export const AFCD_MAP: FieldMap = {
   ...SHARED,
+  'Moisture (water) (g)': { key: 'water' },
   'Retinol (preformed vitamin A) (ug)': { key: 'retinol' },
   'Energy with dietary fibre, equated (kJ)': { key: 'energy_kj' },
   'Fat, total (g)': { key: 'fat' },
@@ -59,11 +61,13 @@ export const AFCD_MAP: FieldMap = {
   'Chromium (Cr) (ug)': { key: 'chromium' },
   'Molybdenum (Mo) (ug)': { key: 'molybdenum' },
   'C18:3w3 (g)': { key: 'ala' },
+  'C18:2w6 (g)': { key: 'omega6' },
   'Total long chain omega 3 fatty acids, equated (mg)': { key: 'lc_omega3' },
 };
 
 export const AUSNUT_MAP: FieldMap = {
   ...SHARED,
+  'Moisture (g)': { key: 'water' },
   'Preformed vitamin A (retinol) (ug)': { key: 'retinol' },
   'Energy with dietary fibre (kJ)': { key: 'energy_kj' },
   'Total fat (g)': { key: 'fat' },
@@ -71,6 +75,7 @@ export const AUSNUT_MAP: FieldMap = {
   'Total trans fatty acids (mg)': { key: 'trans_fat', factor: 0.001 },
   'Dietary fibre (g)': { key: 'fibre' },
   'Alpha linolenic acid (g)': { key: 'ala' },
+  'Linoleic acid (g)': { key: 'omega6' },
   'Total long chain omega 3 fatty acids (mg)': { key: 'lc_omega3' },
 };
 
@@ -94,7 +99,7 @@ const USDA_DIRECT: Record<number, NutrientKey> = {
   1166: 'riboflavin', 1167: 'niacin', 1170: 'pantothenic', 1175: 'vit_b6', 1176: 'biotin', 1178: 'vit_b12',
   1190: 'folate', 1162: 'vit_c', 1114: 'vit_d', 1109: 'vit_e', 1185: 'vit_k', 1087: 'calcium', 1089: 'iron',
   1090: 'magnesium', 1091: 'phosphorus', 1092: 'potassium', 1095: 'zinc', 1100: 'iodine', 1103: 'selenium',
-  1098: 'copper', 1101: 'manganese', 1096: 'chromium', 1102: 'molybdenum',
+  1098: 'copper', 1101: 'manganese', 1096: 'chromium', 1102: 'molybdenum', 1018: 'alcohol', 1051: 'water',
 };
 
 export function mapUsdaNutrients(raw: Map<number, number>): Partial<Record<NutrientKey, number>> {
@@ -111,6 +116,8 @@ export function mapUsdaNutrients(raw: Map<number, number>): Partial<Record<Nutri
   if (carbDiff !== undefined) out.carbs = Math.max(0, carbDiff - (raw.get(1079) ?? 0));
   const ala = raw.get(1404) ?? raw.get(1270);
   if (ala !== undefined) out.ala = ala;
+  const omega6 = raw.get(1316) ?? raw.get(1269);
+  if (omega6 !== undefined) out.omega6 = omega6;
   const lc = [1278, 1272, 1280].map((id) => raw.get(id)).filter((v): v is number => v !== undefined);
   if (lc.length) out.lc_omega3 = lc.reduce((a, b) => a + b, 0) * 1000;
   return out;

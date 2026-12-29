@@ -17,13 +17,15 @@ const PAGES: [name: string, url: string, ready: (page: Page) => ReturnType<Page[
   ['home', '/', (p) => p.getByLabel('Search foods')],
   ['search', '/?q=egg', (p) => p.getByTestId('section-ingredients')],
   ['food', '/food?id=kfc-au-wicked-wings', (p) => p.getByTestId('micros-mineral')],
+  ['food with alcohol', '/food?id=fsanz-F009571', (p) => p.getByTestId('other-nutrients')],
   ['incomplete protein', '/food?id=usda-168935', (p) => p.getByTestId('protein-type')],
   ['chains', '/chains', (p) => p.getByRole('heading', { name: 'Fast food' })],
   ['chain menu', '/chains?c=mcdonalds-au', (p) => p.getByRole('heading', { level: 1 })],
   ['finder', '/finder?n=protein_incomplete&b=serve&r=all', (p) => p.getByTestId('finder-results')],
+  ['finder water', '/finder?n=water&b=100g', (p) => p.getByTestId('finder-results')],
   ['finder overall', '/finder?n=overall', (p) => p.getByTestId('finder-results')],
   ['compare four', '/compare?ids=kfc-au-wicked-wings,mcdonalds-au-cheeseburger,fsanz-F008761,usda-168935', (p) => p.getByRole('row', { name: /Protein type/ })],
-  ['day', '/day', (p) => p.getByTestId('micros-mineral')],
+  ['day', '/day', (p) => p.getByTestId('other-nutrients')],
   ['profile', '/profile', (p) => p.getByTestId('profile-order')],
 ];
 
@@ -52,4 +54,11 @@ test('the tab bar moves between pages without reloading the app', async ({ page 
 test('opening the app does not focus the search field', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByLabel('Search foods')).not.toBeFocused();
+});
+
+test('opened "Other components" fits a 360px phone', async ({ page }) => {
+  await page.goto('/food?id=fsanz-F009571');
+  await page.getByText(/^Other components/).tap();
+  await expect(page.getByText('Ash (g)', { exact: true })).toBeVisible();
+  await expectFits(page);
 });

@@ -28,3 +28,9 @@ test('raw egg keeps its measured values and default portion', () => {
 test('7,793 SR Legacy foods minus 312 fast foods', () => {
   expect((db.prepare("SELECT count(*) c FROM foods WHERE source = 'usda'").get() as { c: number }).c).toBe(7793 - 312);
 });
+
+test('red wine, egg and soybean oil keep their alcohol, water and omega-6', () => {
+  expect(['alcohol', 'water'].map((k) => val('usda-173190', k))).toEqual([10.6, 86.49]);
+  expect(val('usda-171287', 'water')).toBe(76.15);
+  expect(val('usda-171411', 'omega6')).toBe(50.418);
+});

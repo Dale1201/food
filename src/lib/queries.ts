@@ -111,7 +111,7 @@ export function findHigh(db: Db, o: FindOptions): FinderRow[] {
       LEFT JOIN food_nutrients e ON e.food_id = f.id AND e.key = 'energy_kj'
       WHERE n.key = @key AND n.quality != 'estimated' AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region)
         AND (@ptype IS NULL OR f.protein_type = @ptype)
-        AND value IS NOT NULL AND value >= @min ${o.sort === 'score' ? 'AND f.nrf IS NOT NULL' : ''}
+        AND value > 0 AND value >= @min ${o.sort === 'score' ? 'AND f.nrf IS NOT NULL' : ''}
       ORDER BY ${o.sort === 'score' ? 'f.nrf DESC, value DESC' : 'value DESC'} LIMIT @limit`,
     { key: o.key, kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? 50, min: o.minValue ?? 0, ptype: o.proteinType ?? null },
   );

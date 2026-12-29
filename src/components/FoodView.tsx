@@ -14,6 +14,7 @@ import { MacroCard } from './MacroCard';
 import { ProteinType } from './ProteinType';
 import { MicroList } from './MicroList';
 import { buildMicroRows } from './micro-rows';
+import { OtherNutrients } from './OtherNutrients';
 import { ServingPicker } from './ServingPicker';
 
 export function FoodView({ food }: { food: FoodDetail }) {
@@ -36,14 +37,15 @@ export function FoodView({ food }: { food: FoodDetail }) {
       </div>
       <MacroCard amounts={amounts} qualities={qualities} warnings={warnings} proteinNote={<ProteinType food={food} />} />
       <MicroList rows={rows} />
+      <OtherNutrients amounts={amounts} qualities={qualities} missing={{}} />
       {raw.length > 0 && (
         <details className="text-sm">
           <summary className="cursor-pointer text-muted">Other components ({raw.length})</summary>
-          <ul className="mt-3 grid gap-x-10 sm:grid-cols-2 gap-y-1">
+          <ul className="mt-3 grid grid-cols-1 gap-x-10 sm:grid-cols-2 gap-y-1">
             {raw.map((n) => (
               <li key={n.key} className="flex justify-between gap-4">
-                <span className="truncate">{n.key.slice(4)}</span>
-                <span className="tabular-nums text-muted">{formatAmount(scale(n.per100, grams))}</span>
+                <span className="min-w-0">{n.key.slice(4)}</span>
+                <span className="shrink-0 tabular-nums text-muted">{formatAmount(scale(n.per100, grams))}</span>
               </li>
             ))}
           </ul>

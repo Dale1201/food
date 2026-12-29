@@ -1,7 +1,7 @@
 import type { NutrientKey } from './nutrients';
 
-const LOWER_IS_BETTER = new Set<NutrientKey>(['energy_kj', 'sat_fat', 'trans_fat', 'sugars', 'added_sugars', 'sodium', 'cholesterol']);
-const NEUTRAL = new Set<NutrientKey>(['fat', 'carbs', 'caffeine']);
+const LOWER_IS_BETTER = new Set<NutrientKey>(['energy_kj', 'sat_fat', 'trans_fat', 'sugars', 'added_sugars', 'sodium', 'cholesterol', 'alcohol']);
+const NEUTRAL = new Set<NutrientKey>(['fat', 'carbs', 'caffeine', 'omega6', 'water']);
 
 export function betterDirection(key: NutrientKey): 'higher' | 'lower' | null {
   if (NEUTRAL.has(key)) return null;

@@ -270,3 +270,28 @@ test('compare forgets saved foods that no longer exist', async ({ page }) => {
   await expect(page.getByRole('columnheader', { name: /Wicked Wings/ })).toBeVisible();
   await expect(page.getByRole('navigation').getByRole('link', { name: /Compare/ })).toHaveText('Compare (1)');
 });
+
+test('food page shows other nutrients: scaled, estimated, or no data', async ({ page }) => {
+  const row = (name: string) => page.getByTestId('other-nutrients').getByRole('listitem').filter({ hasText: name });
+  await page.goto('/food?id=fsanz-F009571');
+  await expect(page.getByTestId('other-nutrients').getByRole('listitem')).toHaveCount(7);
+  await page.getByLabel('Custom grams').fill('200');
+  await expect(row('Alcohol')).toHaveText('Alcohol22 g');
+  await expect(row('Water')).toHaveText('Water172 g');
+  await expect(row('Caffeine')).toHaveText('Caffeine0 mg');
+  await expect(page.getByText(/^Moisture/)).toHaveCount(0);
+  await page.goto('/food?id=kfc-au-wicked-wings');
+  await expect(row('Water')).toContainText('estimated');
+  await expect(row('Trans fat')).toHaveText('Trans fatno data');
+});
+
+test('finder lists only foods that contain the nutrient', async ({ page }) => {
+  await page.goto('/finder?b=100g&k=dish');
+  await page.getByLabel('Nutrient').selectOption('Alcohol');
+  await expect(page.getByRole('heading', { name: 'Foods highest in alcohol' })).toBeVisible();
+  await expect(page.getByTestId('finder-results')).not.toContainText(/(^|\D)0 g/);
+  await page.getByText('Overall score', { exact: true }).click();
+  await expect(page.getByText('Foods containing alcohol, best overall grade first.')).toBeVisible();
+  await page.getByLabel('Nutrient').selectOption('Omega-6 (linoleic acid)');
+  await expect(page.getByRole('heading', { name: 'Foods highest in omega-6 (linoleic acid)' })).toBeVisible();
+});

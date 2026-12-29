@@ -1,22 +1,13 @@
-import { formatAmount, formatPct, formatUnit } from '@/lib/format';
-import { Badge } from './Badge';
+import { formatPct } from '@/lib/format';
 import { groupMicroRows, type MicroRow } from './micro-rows';
+import { NutrientAmount } from './NutrientAmount';
 import { NutrientBar } from './NutrientBar';
-
-const items = (n: number) => `${n} item${n > 1 ? 's' : ''}`;
 
 function Row({ row: r }: { row: MicroRow }) {
   return (
     <li className="text-sm">
       <div className="mb-1 flex items-baseline gap-2">
-        <span className="flex min-w-0 flex-1 items-center gap-1.5">
-          <span className="min-w-0">{r.name}</span>
-          {r.quality && r.quality !== 'measured' && <Badge kind={r.quality} />}
-        </span>
-        <span className="shrink-0 text-right tabular-nums text-muted" title={r.missingCount ? `${items(r.missingCount)} without data` : undefined}>
-          {r.amount === null ? 'no data' : `${r.missingCount ? '≥ ' : ''}${formatAmount(r.amount)} ${formatUnit(r.unit)}`}
-          {r.missingCount > 0 && <span className="block text-[11px]">{items(r.missingCount)} no data</span>}
-        </span>
+        <NutrientAmount row={r} />
         <span className={`w-12 shrink-0 text-right tabular-nums ${r.overUl ? 'text-danger' : ''}`}>{r.fraction === null ? '-' : formatPct(r.fraction)}</span>
       </div>
       <NutrientBar fraction={r.fraction} tone={r.overUl ? 'danger' : 'accent'} />

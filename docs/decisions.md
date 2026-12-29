@@ -20,6 +20,10 @@ Agreed with the user, and not visible from the code alone.
 - Missing is not zero. Show an absent value as "-" or "no data", never as 0, and keep it out of "best" highlighting. Mark a sum with missing parts "≥".
 - Badge every value that is not `measured`: `official`, `reported` (third party) or `estimated`.
 - List vitamins, minerals and omega-3 fats separately, each with the most important for the viewer's profile first and values with no data last.
+- Show trans fat, added sugars, omega-6, cholesterol, caffeine, alcohol and water under "Other nutrients", always in that order and without a % of target.
+- Estimated values for fast food scale with energy, except water.
+  Water takes up what the scaled food leaves, because a lighter item holds more of it.
+- The "High in" list leaves out foods that contain none of the chosen nutrient.
 - Density grades use a fixed reference adult, so they do not change with the viewer's profile.
 
 ## Search ranking

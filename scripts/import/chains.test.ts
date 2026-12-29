@@ -37,6 +37,16 @@ test('estimates scale reference values by energy density and skip present keys, 
   expect(estimateFromRef(ref, { energy_kj: 500, fibre: 1 })).toEqual([{ key: 'iron', per100: 1 }]);
 });
 
+test('an estimate for a lighter item has more water, not less', () => {
+  const ref = [
+    { key: 'energy_kj', per_100g: 1000 },
+    { key: 'water', per_100g: 60 },
+    { key: 'omega6', per_100g: 4 },
+  ];
+  expect(estimateFromRef(ref, { energy_kj: 500 })).toEqual([{ key: 'water', per100: 80 }, { key: 'omega6', per100: 2 }]);
+  expect(estimateFromRef([ref[0], { key: 'water', per_100g: 4 }], { energy_kj: 1100 })).toEqual([{ key: 'water', per100: 0 }]);
+});
+
 test('estimates refuse a reference with a wildly different energy density', () => {
   const ref = [{ key: 'energy_kj', per_100g: 1000 }, { key: 'iron', per_100g: 2 }];
   expect(() => estimateFromRef(ref, { energy_kj: 300 })).toThrow(/energy density/);

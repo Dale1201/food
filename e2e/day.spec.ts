@@ -137,3 +137,12 @@ test('day total splits protein into complete, incomplete and unknown', async ({ 
   await expect(split).toContainText('Complete');
   await expect(split).toContainText('Incomplete');
 });
+
+test('day total sums other nutrients and marks partial and estimated ones', async ({ page }) => {
+  await page.goto('/');
+  await seed(page, { dinner: [item('a', 'fsanz-F009571', 'Wine, red'), item('b', 'kfc-au-wicked-wings', 'Wicked Wings')] });
+  await page.goto('/day');
+  const row = (name: string) => page.getByTestId('other-nutrients').getByRole('listitem').filter({ hasText: name });
+  await expect(row('Alcohol')).toHaveText('Alcohol≥ 11 g1 item no data');
+  await expect(row('Water')).toHaveText('Waterestimated124 g');
+});
