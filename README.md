@@ -44,3 +44,10 @@ sed -n 's/^storePassword=//p' ~/.config/nutri-android/keystore.properties | gh s
 Australian foods come from the Australian Food Composition Database Release 3 and AUSNUT 2023, © Food Standards Australia New Zealand, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Some values are converted, combined or left out, and FSANZ does not endorse this app.
 US foods come from USDA FoodData Central, SR Legacy (2018).
+
+## Food photos
+
+`public/photos/` holds one small example photo per type of food, all from Wikimedia Commons under a public domain, CC0 or CC BY licence.
+`src/lib/photo-credits.ts` records the source, author and licence of each, and the app shows them under Profile, Photo credits.
+`src/lib/photo.ts` decides which foods get which photo.
+After adding or changing a credit, run `npx tsx scripts/photos.ts` to make the missing files.
