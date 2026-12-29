@@ -4,15 +4,15 @@ test('search -> food page -> change serve rescales, estimated badges visible', a
   await page.goto('/');
   await page.getByLabel('Search foods').fill('wicked wings');
   await page.getByTestId('results').getByRole('link', { name: /Wicked Wings/ }).first().click();
-  await expect(page).toHaveURL(/\/food\/kfc-au-wicked-wings/);
+  await expect(page).toHaveURL(/\/food\?id=kfc-au-wicked-wings/);
   await expect(page.getByTestId('kcal')).toHaveText('131');
   await page.getByLabel('Serving').selectOption({ label: '3 wings (114 g)' });
   await expect(page.getByTestId('kcal')).toHaveText('393');
-  await expect(page.getByTestId('micros').getByText('estimated').first()).toBeVisible();
+  await expect(page.getByTestId('micros-vitamin').getByText('estimated').first()).toBeVisible();
 });
 
 test('invalid custom grams are ignored, valid ones apply', async ({ page }) => {
-  await page.goto('/food/kfc-au-wicked-wings');
+  await page.goto('/food?id=kfc-au-wicked-wings');
   await page.getByLabel('Custom grams').fill('abc');
   await expect(page.getByTestId('kcal')).toHaveText('131');
   await expect(page.getByText('NaN')).toHaveCount(0);
@@ -26,20 +26,20 @@ test('profile change reorders micros on the food page', async ({ page }) => {
   await page.getByLabel('Age', { exact: true }).fill('30');
   await page.getByLabel('Age', { exact: true }).blur();
   await expect(page.getByTestId('profile-order').locator('li').first()).toContainText('Iron');
-  await page.goto('/food/fsanz-F008761');
-  await expect(page.getByTestId('micros').locator('li').first()).toContainText('Iron');
+  await page.goto('/food?id=fsanz-F008761');
+  await expect(page.getByTestId('micros-mineral').locator('li').first()).toContainText('Iron');
 });
 
 test('corrupt stored profile falls back to defaults', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => localStorage.setItem('food:profile', '{broken'));
-  await page.goto('/food/fsanz-F008761');
-  await expect(page.getByTestId('micros').locator('li')).toHaveCount(12);
+  await page.goto('/food?id=fsanz-F008761');
+  await expect(page.getByTestId('micros-vitamin').locator('li')).toHaveCount(13);
 });
 
 test('compare three foods', async ({ page }) => {
   for (const id of ['kfc-au-wicked-wings', 'mcdonalds-au-cheeseburger', 'fsanz-F008761']) {
-    await page.goto(`/food/${id}`);
+    await page.goto(`/food?id=${id}`);
     await page.getByRole('button', { name: '+ Compare' }).click();
     await expect(page.getByRole('button', { name: '✓ In compare' })).toBeVisible();
   }
@@ -49,7 +49,7 @@ test('compare three foods', async ({ page }) => {
 });
 
 test('favourite shows on the home page', async ({ page }) => {
-  await page.goto('/food/kfc-au-wicked-wings');
+  await page.goto('/food?id=kfc-au-wicked-wings');
   await page.getByRole('button', { name: '☆ Favourite' }).click();
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Favourites' })).toBeVisible();
@@ -68,7 +68,7 @@ test('punctuation-only search shows no results, no error', async ({ page }) => {
 });
 
 test('unknown food shows not found', async ({ page }) => {
-  await page.goto('/food/nope');
+  await page.goto('/food?id=nope');
   await expect(page.getByText('That food does not exist.')).toBeVisible();
 });
 
@@ -87,7 +87,7 @@ test('clearing the age keeps the previous age', async ({ page }) => {
 
 test('removing from compare never re-adds a food', async ({ page }) => {
   await page.goto('/compare?ids=kfc-au-wicked-wings,fsanz-F008761');
-  await page.getByRole('button', { name: 'remove' }).first().click();
+  await page.getByRole('button', { name: /^Remove / }).first().click();
   await expect(page.getByRole('link', { name: 'Compare' })).toHaveText('Compare');
 });
 
@@ -144,10 +144,10 @@ test('finder lists the most nutrient-dense foods overall', async ({ page }) => {
 });
 
 test('food page labels protein as complete or incomplete', async ({ page }) => {
-  await page.goto('/food/usda-168935');
+  await page.goto('/food?id=usda-168935');
   await expect(page.getByTestId('protein-type')).toContainText('Incomplete');
   await expect(page.getByTestId('protein-type')).toContainText('lysine');
-  await page.goto('/food/usda-171287');
+  await page.goto('/food?id=usda-171287');
   await expect(page.getByTestId('protein-type')).toContainText('Complete');
 });
 
@@ -166,4 +166,61 @@ test('finder has separate complete and incomplete protein options', async ({ pag
   await page.getByLabel('Nutrient').selectOption('protein_incomplete');
   await expect(page.getByRole('heading', { name: 'Foods highest in incomplete protein' })).toBeVisible();
   await expect(page.getByTestId('finder-results').getByText(/low in/).first()).toBeVisible();
+});
+
+test('food page lists vitamins, minerals and omega-3 fats separately', async ({ page }) => {
+  await page.goto('/food?id=fsanz-F008761');
+  const vitamins = page.getByTestId('micros-vitamin');
+  const minerals = page.getByTestId('micros-mineral');
+  await expect(page.getByRole('heading', { name: 'Vitamins' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Minerals' })).toBeVisible();
+  await expect(vitamins.locator('li')).toHaveCount(13);
+  await expect(minerals.locator('li')).toHaveCount(12);
+  await expect(page.getByTestId('micros-fatty_acid').locator('li')).toHaveCount(2);
+  await expect(vitamins).toContainText('Vitamin C');
+  await expect(vitamins).not.toContainText('Iron');
+  await expect(minerals).toContainText('Iron');
+  await expect(minerals).not.toContainText('Vitamin');
+});
+
+test('going back from a food returns to the same search, and Search clears it', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Search foods').fill('egg');
+  await page.getByRole('link', { name: 'Egg, chicken, whole, poached', exact: true }).click();
+  await expect(page).toHaveURL(/\/food\?id=/);
+  await page.goBack();
+  await expect(page.getByLabel('Search foods')).toHaveValue('egg');
+  await expect(page.getByTestId('results').getByRole('link', { name: 'Egg, chicken, whole, poached', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Search', exact: true }).click();
+  await expect(page.getByLabel('Search foods')).toHaveValue('');
+});
+
+test('a failed database load can be retried', async ({ page }) => {
+  let fail = true;
+  await page.route('**/food.db', (route) => (fail ? route.fulfill({ status: 500 }) : route.continue()));
+  await page.goto('/food?id=kfc-au-wicked-wings');
+  await expect(page.getByText("Couldn't load the food data.")).toBeVisible();
+  fail = false;
+  await page.getByRole('button', { name: 'Retry' }).click();
+  await expect(page.getByTestId('kcal')).toHaveText('131');
+});
+
+test('unknown menu shows not found', async ({ page }) => {
+  await page.goto('/chains?c=nope');
+  await expect(page.getByText('That menu does not exist.')).toBeVisible();
+});
+
+test('appearance choice overrides the device and survives a reload', async ({ browser }) => {
+  const page = await browser.newPage({ colorScheme: 'light' });
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.goto('/profile');
+  const light = await background();
+  await page.getByLabel('Appearance').selectOption('dark');
+  await expect.poll(background).not.toBe(light);
+  await page.reload();
+  await expect(page.getByLabel('Appearance')).toHaveValue('dark');
+  expect(await background()).not.toBe(light);
+  await page.getByLabel('Appearance').selectOption('system');
+  await expect.poll(background).toBe(light);
+  await page.close();
 });

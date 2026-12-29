@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { GRAMS_PORTION, itemGrams, MAX_QTY, parseQty, type DayItem, type ItemPortion } from '@/lib/day';
 import { formatAmount } from '@/lib/format';
+import { foodHref } from '@/lib/routes';
 import { kcal, scale } from '@/lib/serving';
 import type { FoodDetail } from '@/lib/types';
 
@@ -30,7 +31,7 @@ export function ItemRow({
   const unique = options.filter((o, i) => options.findIndex((x) => portionKey(x) === portionKey(o)) === i);
   const kj = food?.nutrients.find((n) => n.key === 'energy_kj')?.per100;
   const remove = (
-    <button onClick={onRemove} aria-label={`Remove ${item.name}`} className="grid size-7 place-items-center rounded-full text-muted hover:bg-danger/10 hover:text-danger">
+    <button onClick={onRemove} aria-label={`Remove ${item.name}`} className="-mr-3 grid size-10 shrink-0 sm:mr-0 place-items-center sm:order-last sm:size-7 rounded-full text-muted hover:bg-danger/10 hover:text-danger">
       ×
     </button>
   );
@@ -45,10 +46,11 @@ export function ItemRow({
     );
   }
   return (
-    <li className="flex items-center gap-3 py-2 text-sm" data-testid="day-item">
-      <Link href={`/food/${item.foodId}`} className="min-w-0 flex-1 truncate hover:underline">
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-1.5 py-2 text-sm sm:flex-nowrap" data-testid="day-item">
+      <Link href={foodHref(item.foodId)} className="line-clamp-2 min-w-0 flex-1 basis-3/4 hover:underline sm:block sm:basis-0 sm:truncate">
         {item.name}
       </Link>
+      {remove}
       <input
         aria-label={`Quantity of ${item.name}`}
         inputMode="decimal"
@@ -65,7 +67,7 @@ export function ItemRow({
           const portion = unique.find((o) => portionKey(o) === e.target.value)!;
           onChange({ portion, qty: portion.label === 'g' ? Math.min(MAX_QTY, Math.max(1, Math.round(itemGrams(item)))) : 1 });
         }}
-        className="w-48 rounded-md border border-line bg-bg px-2 py-1"
+        className="min-w-0 flex-1 rounded-md border border-line bg-bg px-2 py-1 sm:w-48 sm:flex-none"
       >
         {unique.map((o) => (
           <option key={portionKey(o)} value={portionKey(o)}>
@@ -73,10 +75,9 @@ export function ItemRow({
           </option>
         ))}
       </select>
-      <span className="w-20 text-right tabular-nums text-muted" data-testid="item-kcal">
+      <span className="w-20 shrink-0 text-right tabular-nums text-muted" data-testid="item-kcal">
         {kj === undefined ? (food === undefined ? '…' : '-') : `${formatAmount(kcal(scale(kj, itemGrams(item))))} kcal`}
       </span>
-      {remove}
     </li>
   );
 }

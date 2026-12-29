@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { formatAmount } from '@/lib/format';
+import { foodHref } from '@/lib/routes';
 import { kcal, scale } from '@/lib/serving';
 import type { FoodSummary } from '@/lib/types';
 import { Badge } from './Badge';
@@ -10,18 +11,22 @@ export function FoodRow({ food, action, card = false }: { food: FoodSummary; act
   const e = food.energyKjPer100;
   const pr = food.proteinPer100;
   return (
-    <div className={`flex items-center gap-2 ${card ? 'rounded-lg border border-line bg-surface pl-1 hover:border-accent' : 'rounded-md hover:bg-surface'}`}>
-      <Link href={`/food/${food.id}`} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2">
-        <span className="min-w-0 flex-1 truncate">{food.name}</span>
-        {food.chainName ? (
-          <Badge kind={food.source === 'chain' ? 'chain' : 'usda'} label={food.chainName} />
-        ) : (
-          <Badge kind={food.source} />
-        )}
-        <span className="w-52 shrink-0 text-right text-sm tabular-nums text-muted">
-          {e != null ? `${formatAmount(kcal(scale(e, p.grams)))} kcal` : '-'}
-          {pr != null && ` · ${formatAmount(scale(pr, p.grams))} g protein`}
-          <span className="block truncate text-xs">per {p.label}</span>
+    <div className={`flex items-center gap-2 ${card ? 'rounded-lg border border-line bg-surface pl-1 hover:border-accent' : 'hover:bg-surface sm:rounded-md'}`}>
+      <Link href={foodHref(food.id)} className={`flex min-w-0 flex-1 items-center gap-3 py-2 sm:px-3 ${card ? 'px-3' : ''}`}>
+        <span className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+          <span className="line-clamp-2 min-w-0 sm:block sm:flex-1 sm:truncate">{food.name}</span>
+          <span className="flex min-w-0 items-center gap-2 sm:contents">
+            {food.chainName ? (
+              <Badge kind={food.source === 'chain' ? 'chain' : 'usda'} label={food.chainName} />
+            ) : (
+              <Badge kind={food.source} />
+            )}
+            <span className="min-w-0 text-xs tabular-nums text-muted sm:w-52 sm:shrink-0 sm:text-right sm:text-sm">
+              {e != null ? `${formatAmount(kcal(scale(e, p.grams)))} kcal` : '-'}
+              {pr != null && ` · ${formatAmount(scale(pr, p.grams))} g protein`}
+              <span className="block truncate text-xs">per {p.label}</span>
+            </span>
+          </span>
         </span>
         <span className="w-6 shrink-0 text-center text-sm font-semibold text-muted" title="Nutrient density grade">
           {food.grade ?? '-'}

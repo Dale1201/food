@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { buildMicroRows, microRowsFromAmounts } from './micro-rows';
+import { buildMicroRows, groupMicroRows, microRowsFromAmounts } from './micro-rows';
 import { DEFAULT_PROFILE } from '@/lib/profile';
 import type { FoodDetail } from '@/lib/types';
 
@@ -40,4 +40,12 @@ test('microRowsFromAmounts carries missing counts', () => {
   const rows = microRowsFromAmounts({ iron: 9 }, { iron: 'measured' }, { ...DEFAULT_PROFILE, sex: 'female' }, { iron: 2 });
   expect(rows[0]).toMatchObject({ key: 'iron', amount: 9, fraction: 0.5, missingCount: 2 });
   expect(rows.find((r) => r.key === 'zinc')!.missingCount).toBe(0);
+});
+
+test('groups split vitamins, minerals and omega-3 without losing rows or order', () => {
+  const rows = buildMicroRows(food, 100, { ...DEFAULT_PROFILE, sex: 'female' });
+  const groups = groupMicroRows(rows);
+  expect(groups.map((g) => [g.title, g.rows.length])).toEqual([['Vitamins', 13], ['Minerals', 12], ['Omega-3 fats', 2]]);
+  expect(groups[0].rows[0].key).toBe('vit_a');
+  expect(groups[1].rows.slice(0, 2).map((r) => r.key)).toEqual(['iron', 'calcium']);
 });

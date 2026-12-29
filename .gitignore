@@ -41,9 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 # app data
-/data/raw/
-/data/food.db
-/data/food.db.tmp
+/data/raw
+/public/food.db
+/public/food.db.tmp
 /test-results/
 /playwright-report/
 /.superpowers/

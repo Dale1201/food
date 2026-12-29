@@ -4,14 +4,19 @@ Agreed with the user, and not visible from the code alone.
 
 ## Scope
 
-- The main use is quick lookup, on desktop, for one local user with no accounts.
+- The main use is quick lookup, on an Android phone or on desktop, for one user with no accounts.
+- The phone app and the desktop site are the same static build.
+  Both query `food.db` on the device, so there is no server and the app works offline.
+- Each device keeps its own profile, favourites, compare list and "My day". Nothing syncs between them.
+- The APK contains the food data, so sharing it counts as publishing the data: check the FSANZ copyright page first.
 - "My day" is one working day. Dated history was declined.
-- Out of scope: recipe-per-serve splitting, barcode scanning, device sync, mobile/PWA.
+- Out of scope: recipe-per-serve splitting, barcode scanning, device sync.
 
 ## Showing nutrient values
 
 - Missing is not zero. Show an absent value as "-" or "no data", never as 0, and keep it out of "best" highlighting. Mark a sum with missing parts "≥".
 - Badge every value that is not `measured`: `official`, `reported` (third party) or `estimated`.
+- List vitamins, minerals and omega-3 fats separately, each with the most important for the viewer's profile first and values with no data last.
 - Density grades use a fixed reference adult, so they do not change with the viewer's profile.
 
 ## Search ranking

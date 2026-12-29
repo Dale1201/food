@@ -1,5 +1,6 @@
 'use client';
 import { formatAmount, formatUnit } from '@/lib/format';
+import { APPEARANCES, parseAppearance, type Appearance } from '@/lib/appearance';
 import { targetsFor } from '@/lib/nrv';
 import { NUTRIENT_BY_KEY } from '@/lib/nutrients';
 import { orderMicros } from '@/lib/priority';
@@ -9,8 +10,11 @@ import { useStore } from '@/lib/store';
 
 const field = 'mt-1 block w-full rounded-md border border-line bg-surface px-3 py-2';
 
+const APPEARANCE_LABEL: Record<Appearance, string> = { system: 'Match device', light: 'Light', dark: 'Dark' };
+
 export function ProfileForm() {
   const [profile, setProfile] = useStore('profile', parseProfile);
+  const [appearance, setAppearance] = useStore('appearance', parseAppearance);
   const update = (patch: Partial<Profile>) => setProfile(parseProfile({ ...profile, ...patch }));
   const targets = targetsFor(profile);
   const [ageDraft, setAgeDraft] = useState<string | null>(null);
@@ -20,7 +24,7 @@ export function ProfileForm() {
     setAgeDraft(null);
   };
   return (
-    <div className="grid grid-cols-[18rem_1fr] gap-12">
+    <div className="grid gap-10 md:grid-cols-[18rem_1fr] md:gap-12">
       <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
         <label className="block">
           <span className="text-sm text-muted">Age</span>
@@ -66,14 +70,24 @@ export function ProfileForm() {
             <option value="vegan">Vegan</option>
           </select>
         </label>
+        <label className="block">
+          <span className="text-sm text-muted">Appearance</span>
+          <select aria-label="Appearance" value={appearance} onChange={(e) => setAppearance(parseAppearance(e.target.value))} className={field}>
+            {APPEARANCES.map((a) => (
+              <option key={a} value={a}>
+                {APPEARANCE_LABEL[a]}
+              </option>
+            ))}
+          </select>
+        </label>
         <p className="pt-2 text-xs leading-relaxed text-muted">
-          Saved on this computer only. Daily targets are the NHMRC Nutrient Reference Values for Australia and New Zealand. Order reflects how commonly people
+          Saved on this device only. Daily targets are the NHMRC Nutrient Reference Values for Australia and New Zealand. Order reflects how commonly people
           like you fall short.
         </p>
       </form>
       <section>
         <h2 className="mb-3 text-sm font-medium text-muted">Your vitamin and mineral order, with daily targets</h2>
-        <ol className="columns-2 gap-10 text-sm" data-testid="profile-order">
+        <ol className="gap-10 lg:columns-2 text-sm" data-testid="profile-order">
           {orderMicros(profile).map((k, i) => (
             <li key={k} className="flex break-inside-avoid justify-between gap-4 py-1">
               <span>

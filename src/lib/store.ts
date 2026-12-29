@@ -1,11 +1,20 @@
 'use client';
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
-export type StoreKey = 'profile' | 'favourites' | 'recents' | 'compare' | 'day' | 'savedMeals';
+export type StoreKey = 'profile' | 'favourites' | 'recents' | 'compare' | 'day' | 'savedMeals' | 'appearance';
 export interface SavedFood {
   id: string;
   name: string;
 }
+
+declare global {
+  interface Window {
+    /** Set by the Android app (DeviceStorage.java), which saves to disk immediately. */
+    NutriStorage?: Pick<Storage, 'getItem' | 'setItem'>;
+  }
+}
+
+const storage = () => globalThis.window?.NutriStorage ?? localStorage;
 
 const EVENT = 'food-store';
 const storageKey = (key: StoreKey) => `food:${key}`;
@@ -20,7 +29,7 @@ function parseJson<T>(raw: string | null, parse: (raw: unknown) => T): T {
 
 function readRaw(key: StoreKey): string | null {
   try {
-    return localStorage.getItem(storageKey(key));
+    return storage().getItem(storageKey(key));
   } catch {
     return null;
   }
@@ -32,7 +41,7 @@ export function readStore<T>(key: StoreKey, parse: (raw: unknown) => T): T {
 
 export function writeStore(key: StoreKey, value: unknown): void {
   try {
-    localStorage.setItem(storageKey(key), JSON.stringify(value));
+    storage().setItem(storageKey(key), JSON.stringify(value));
   } catch {
     // storage unavailable or full; nothing else to do for a local-only app
   }

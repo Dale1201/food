@@ -35,8 +35,8 @@ export function MacroCard({
   const total = p * 17 + c * 17 + f * 37;
   const split = total > 0 ? [p * 17, c * 17, f * 37].map((e) => (e / total) * 100) : null;
   return (
-    <section className="rounded-lg border border-line bg-surface p-5">
-      <div className="flex items-baseline gap-2">
+    <section className="rounded-lg border border-line bg-surface p-4 sm:p-5">
+      <div className="flex flex-wrap items-baseline gap-x-2">
         <span className="text-3xl font-semibold tabular-nums" data-testid="kcal">
           {amounts.energy_kj === undefined ? '-' : `${missing.energy_kj ? '≥ ' : ''}${formatAmount(kcal(amounts.energy_kj))}`}
         </span>
@@ -62,7 +62,7 @@ export function MacroCard({
           </div>
         </div>
       )}
-      <dl className="mt-5 grid grid-cols-4 gap-x-6 gap-y-4">
+      <dl className="mt-5 grid grid-cols-3 gap-x-4 sm:grid-cols-4 sm:gap-x-6 gap-y-4">
         {CELLS.map(([label, key]) => (
           <div key={key}>
             <dt className="text-xs text-muted">{label}</dt>

@@ -1,39 +1,46 @@
-'use client';
-import { useState } from 'react';
 import { formatAmount, formatPct, formatUnit } from '@/lib/format';
 import { Badge } from './Badge';
-import type { MicroRow } from './micro-rows';
+import { groupMicroRows, type MicroRow } from './micro-rows';
 import { NutrientBar } from './NutrientBar';
 
-const TOP = 12;
+const items = (n: number) => `${n} item${n > 1 ? 's' : ''}`;
+
+function Row({ row: r }: { row: MicroRow }) {
+  return (
+    <li className="text-sm">
+      <div className="mb-1 flex items-baseline gap-2">
+        <span className="flex min-w-0 flex-1 items-center gap-1.5">
+          <span className="min-w-0">{r.name}</span>
+          {r.quality && r.quality !== 'measured' && <Badge kind={r.quality} />}
+        </span>
+        <span className="shrink-0 text-right tabular-nums text-muted" title={r.missingCount ? `${items(r.missingCount)} without data` : undefined}>
+          {r.amount === null ? 'no data' : `${r.missingCount ? '≥ ' : ''}${formatAmount(r.amount)} ${formatUnit(r.unit)}`}
+          {r.missingCount > 0 && <span className="block text-[11px]">{items(r.missingCount)} no data</span>}
+        </span>
+        <span className={`w-12 shrink-0 text-right tabular-nums ${r.overUl ? 'text-danger' : ''}`}>{r.fraction === null ? '-' : formatPct(r.fraction)}</span>
+      </div>
+      <NutrientBar fraction={r.fraction} tone={r.overUl ? 'danger' : 'accent'} />
+    </li>
+  );
+}
 
 export function MicroList({ rows }: { rows: MicroRow[] }) {
-  const [all, setAll] = useState(false);
-  const shown = all ? rows : rows.slice(0, TOP);
   return (
-    <section>
-      <h2 className="mb-3 text-sm font-medium text-muted">Vitamins and minerals, most important for you first (% of your daily target)</h2>
-      <ul className="space-y-2.5" data-testid="micros">
-        {shown.map((r) => (
-          <li key={r.key} className="grid grid-cols-[13rem_1fr_7rem_3.5rem] items-center gap-4 text-sm">
-            <span className="flex min-w-0 items-center gap-1.5">
-              <span className="truncate">{r.name}</span>
-              {r.quality && r.quality !== 'measured' && <Badge kind={r.quality} />}
-            </span>
-            <NutrientBar fraction={r.fraction} tone={r.overUl ? 'danger' : 'accent'} />
-            <span className="text-right tabular-nums text-muted" title={r.missingCount ? `${r.missingCount} item${r.missingCount > 1 ? 's' : ''} without data` : undefined}>
-              {r.amount === null ? 'no data' : `${r.missingCount ? '≥ ' : ''}${formatAmount(r.amount)} ${formatUnit(r.unit)}`}
-              {r.missingCount > 0 && <span className="block text-[11px]">{r.missingCount} item{r.missingCount > 1 ? 's' : ''} no data</span>}
-            </span>
-            <span className={`text-right tabular-nums ${r.overUl ? 'text-danger' : ''}`}>{r.fraction === null ? '-' : formatPct(r.fraction)}</span>
-          </li>
+    <div>
+      <p className="mb-4 text-sm text-muted">% of your daily target, most important for you first</p>
+      {/* Vitamins fill the first column; minerals and omega-3 share the second. */}
+      <div className="grid gap-x-12 gap-y-8 md:grid-cols-2 md:grid-rows-[auto_1fr] md:*:first:row-span-2">
+        {groupMicroRows(rows).map(({ group, title, rows }) => (
+          <section key={group}>
+            <h2 className="mb-3 font-medium">{title}</h2>
+            <ul className="space-y-3" data-testid={`micros-${group}`}>
+              {rows.map((r) => (
+                <Row key={r.key} row={r} />
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
-      {rows.length > TOP && (
-        <button onClick={() => setAll(!all)} className="mt-4 text-sm text-accent hover:underline">
-          {all ? 'Show fewer' : `Show all ${rows.length}`}
-        </button>
-      )}
-    </section>
+      </div>
+    </div>
   );
 }

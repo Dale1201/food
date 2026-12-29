@@ -14,12 +14,12 @@ export function AddToDay({ food, portion, qty }: { food: { id: string; name: str
     toast(`Added ${food.name} (${amount}) to ${MEALS.find((m) => m.id === meal)!.name}`);
   };
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 max-sm:w-full">
       <select
         aria-label="Meal"
         value={meal}
         onChange={(e) => setChosen(e.target.value as MealId)}
-        className="rounded-md border border-line bg-surface px-3 py-2 text-sm"
+        className="rounded-md border border-line bg-surface px-3 py-2 text-sm max-sm:min-w-0 max-sm:flex-1"
       >
         {MEALS.map((m) => (
           <option key={m.id} value={m.id}>
@@ -27,7 +27,7 @@ export function AddToDay({ food, portion, qty }: { food: { id: string; name: str
           </option>
         ))}
       </select>
-      <button onClick={add} className="whitespace-nowrap rounded-md bg-accent px-3 py-2 text-sm font-medium text-bg hover:opacity-90">
+      <button onClick={add} className="whitespace-nowrap rounded-md bg-accent px-3 py-2 text-sm max-sm:min-h-11 max-sm:flex-1 font-medium text-bg hover:opacity-90">
         Add to My day
       </button>
     </div>

@@ -1,0 +1,8 @@
+{
+  "appId": "com.dale.nutri",
+  "appName": "Nutri",
+  "webDir": "out",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover" }
+  }
+}

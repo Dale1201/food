@@ -1,12 +1,15 @@
+import { Suspense } from 'react';
 import { ProfileBanner } from '@/components/ProfileBanner';
 import { SavedLists } from '@/components/SavedLists';
-import { SearchBox } from '@/components/SearchBox';
+import { SearchBox, SearchInput } from '@/components/SearchBox';
 
 export default function Home() {
   return (
     <div className="space-y-6">
       <ProfileBanner />
-      <SearchBox />
+      <Suspense fallback={<SearchInput value="" />}>
+        <SearchBox />
+      </Suspense>
       <SavedLists />
     </div>
   );

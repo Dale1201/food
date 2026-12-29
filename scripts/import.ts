@@ -9,8 +9,8 @@ import { importUsda } from './import/usda';
 
 const DATA = path.join(process.cwd(), 'data');
 const RAW = path.join(DATA, 'raw');
-const TMP = path.join(DATA, 'food.db.tmp');
-const OUT = path.join(DATA, 'food.db');
+const TMP = path.join(process.cwd(), 'public', 'food.db.tmp');
+const OUT = path.join(process.cwd(), 'public', 'food.db');
 
 if (!existsSync(path.join(RAW, 'usda', 'food.csv'))) throw new Error('Raw data missing: run `npm run fetch-data` first');
 rmSync(TMP, { force: true });

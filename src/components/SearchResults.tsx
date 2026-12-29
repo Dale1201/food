@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { formatAmount } from '@/lib/format';
 import { groupResults, type Entry, type Family, type Section } from '@/lib/group';
+import { foodHref } from '@/lib/routes';
 import { kcal } from '@/lib/serving';
 import { FoodRow } from './FoodRow';
 import { QuickAdd } from './QuickAdd';
@@ -19,20 +20,20 @@ function FamilyCard({ family }: { family: Family }) {
       </div>
       <div className="mt-2 space-y-1.5">
         {family.rows.map((row, i) => (
-          <div key={i} className="flex items-start gap-3">
+          <div key={i} className="flex flex-col gap-1 sm:flex-row sm:items-start sm:gap-3">
             {labelled && <span className="w-24 shrink-0 truncate pt-1 text-xs text-muted">{row.label ?? 'other'}</span>}
             <div className="flex flex-wrap gap-1.5">
               {row.chips.map(({ food, label }) => (
                 <span key={food.id} className="inline-flex items-center rounded-full border border-line pl-3 text-sm hover:border-accent">
                   <Link
-                    href={`/food/${food.id}`}
+                    href={foodHref(food.id)}
                     aria-label={food.name}
-                    className="py-0.5"
+                    className="py-2.5 leading-5 sm:py-0.5"
                     title={food.energyKjPer100 != null ? `${food.name} · ${formatAmount(kcal(food.energyKjPer100))} kcal per 100 g` : food.name}
                   >
                     {label}
                   </Link>
-                  <QuickAdd food={food} className="ml-1 mr-0.5 size-5" />
+                  <QuickAdd food={food} className="sm:ml-1 sm:mr-0.5" />
                 </span>
               ))}
             </div>
