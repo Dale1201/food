@@ -130,6 +130,36 @@ test('an empty list says which condition to loosen, and one press fixes it', asy
   await expect(page).toHaveURL(/c=protein-min-5$/);
 });
 
+test('a suggestion keeps an amount committed by the same press', async ({ page }) => {
+  await page.goto('/finder?n=iron&b=100g&k=ingredient&c=protein-min-5+water-min-101');
+  const remove = page.getByRole('button', { name: 'Remove "at least 101 g water"' });
+  await expect(remove).toBeVisible();
+  await amount(page, 1).fill('6');
+  await remove.evaluate((button) => {
+    (document.activeElement as HTMLElement).blur();
+    (button as HTMLElement).click();
+  });
+  await expect(page).toHaveURL(/c=protein-min-6$/);
+  await expect(amount(page, 1)).toHaveValue('6');
+});
+
+test('removing a condition while its amount is being typed leaves the next one as it was', async ({ page }) => {
+  await page.goto('/finder?n=iron&b=100g&c=protein-min-5+sodium-max-60');
+  await amount(page, 1).fill('7');
+  const seen = await page.getByRole('button', { name: /^Remove condition 1/ }).evaluate(async (button) => {
+    (document.activeElement as HTMLElement).blur();
+    (button as HTMLElement).click();
+    const states: string[] = [];
+    for (let i = 0; i < 30; i++) {
+      await new Promise(requestAnimationFrame);
+      states.push([...document.querySelectorAll<HTMLElement>('[data-testid="finder-conditions"] li')].map((li) => `${li.querySelector('select')!.value} ${li.querySelector('input')!.value}`).join());
+    }
+    return states;
+  });
+  expect(seen.at(-1)).toBe('sodium 60');
+  expect(seen).not.toContain('sodium 7');
+});
+
 test('four long conditions fit a 360px phone with finger-sized controls', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   for (const url of [
