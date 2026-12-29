@@ -53,3 +53,10 @@ test('opening the app does not focus the search field', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByLabel('Search foods')).not.toBeFocused();
 });
+
+test('opened "Other components" fits a 360px phone', async ({ page }) => {
+  await page.goto('/food?id=fsanz-F009571');
+  await page.getByText(/^Other components/).tap();
+  await expect(page.getByText('Ash (g)', { exact: true })).toBeVisible();
+  await expectFits(page);
+});
