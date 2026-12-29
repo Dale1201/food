@@ -95,7 +95,7 @@ export function FillGaps({ db, entries, eatenIds, goals }: { db: Db; entries: To
   if (!Object.keys(eaten).length) return null;
 
   const suggest = (skip: string[]) =>
-    suggestFoods({ eaten, gaps, targets: targetsFor(profile), goals }, candidates.filter((c) => !skip.includes(c.id)), eatenIds, shown);
+    suggestFoods({ eaten, gaps, targets: targetsFor(profile), goals }, candidates.filter((c) => !skip.includes(c.id) || eatenIds.has(c.id)), eatenIds, shown);
   const fresh = suggest(skipped);
   const foods = fresh.length ? fresh : suggest([]);
   const ids = foods.map((s) => s.food.id);

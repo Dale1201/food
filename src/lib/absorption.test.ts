@@ -93,3 +93,17 @@ test('ingredients and infant foods get no tips', () => {
   expect(ids('Herbs (dried) and spices', 'Thyme, dried', { iron: 1.5 })).toEqual([]);
   expect(ids('Infant cereals', 'Infant cereal, rice', { iron: 5, vit_c: 40 })).toEqual([]);
 });
+
+test('a tip about vitamin K alone is ranked by vitamin K, not vitamin A', () => {
+  const kale = ['Leaf vegetables', 'Kale, fresh, raw'] as const;
+  const amounts = { vit_k: 60, fat: 0.4, vit_c: 40 };
+  // Vitamin C matters more than vitamin K for this profile, and less than vitamin A.
+  expect(ids(...kale, { ...amounts, vit_a: 0 })).toEqual(['vitamin-c-helps-iron', 'add-fat']);
+  expect(ids(...kale, { ...amounts, vit_a: 900 })).toEqual(['add-fat', 'vitamin-c-helps-iron']);
+});
+
+test('bread made from flour is a serving, and flour is not', () => {
+  expect(ids('English-style muffins', 'Muffin, English style, from white flour, toasted', { iron: 1.4 })).toEqual(['add-vitamin-c']);
+  expect(ids('Breads, and bread rolls, white', 'Bagel, from white flour, commercial', { iron: 1.4 })).toEqual(['add-vitamin-c']);
+  expect(ids('Grains (other than rice) and grain fractions', 'Flour, wheat, wholemeal', { iron: 1.4 })).toEqual([]);
+});
