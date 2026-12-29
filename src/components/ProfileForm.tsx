@@ -7,6 +7,7 @@ import { orderMicros } from '@/lib/priority';
 import { useState } from 'react';
 import { parseAgeInput, parseProfile, type Profile } from '@/lib/profile';
 import { useStore } from '@/lib/store';
+import { GoalsForm } from './GoalsForm';
 
 const field = 'mt-1 block w-full rounded-md border border-line bg-surface px-3 py-2';
 
@@ -85,22 +86,25 @@ export function ProfileForm() {
           like you fall short.
         </p>
       </form>
-      <section>
-        <h2 className="mb-3 text-sm font-medium text-muted">Your vitamin and mineral order, with daily targets</h2>
-        <ol className="gap-10 lg:columns-2 text-sm" data-testid="profile-order">
-          {orderMicros(profile).map((k, i) => (
-            <li key={k} className="flex break-inside-avoid justify-between gap-4 py-1">
-              <span>
-                <span className="mr-2 inline-block w-5 text-right tabular-nums text-muted">{i + 1}</span>
-                {NUTRIENT_BY_KEY[k].name}
-              </span>
-              <span className="tabular-nums text-muted">
-                {formatAmount(targets[k]!.amount)} {formatUnit(NUTRIENT_BY_KEY[k].unit)}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <div className="min-w-0 space-y-10">
+        <GoalsForm profile={profile} />
+        <section>
+          <h2 className="mb-3 text-sm font-medium text-muted">Your vitamin and mineral order, with daily targets</h2>
+          <ol className="gap-10 lg:columns-2 text-sm" data-testid="profile-order">
+            {orderMicros(profile).map((k, i) => (
+              <li key={k} className="flex break-inside-avoid justify-between gap-4 py-1">
+                <span>
+                  <span className="mr-2 inline-block w-5 text-right tabular-nums text-muted">{i + 1}</span>
+                  {NUTRIENT_BY_KEY[k].name}
+                </span>
+                <span className="tabular-nums text-muted">
+                  {formatAmount(targets[k]!.amount)} {formatUnit(NUTRIENT_BY_KEY[k].unit)}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </div>
   );
 }
