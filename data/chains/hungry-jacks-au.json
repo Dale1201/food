@@ -61,45 +61,54 @@
       "category": "Burgers",
       "serve": {
         "label": "1 burger",
-        "grams": 121
+        "grams": 119
       },
       "extra_portions": [],
       "per_serve": {
-        "energy_kj": 1320,
-        "protein": 16.3,
-        "fat": 14.4,
-        "sat_fat": 6.5,
-        "carbs": 30.4,
-        "sugars": 4.4,
-        "sodium": 614
+        "energy_kj": 1347,
+        "protein": 15.8,
+        "fat": 16,
+        "sat_fat": 6.9,
+        "carbs": 31.4,
+        "sugars": 7.5,
+        "sodium": 619
       },
-      "values_source": "third_party",
-      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-cheeseburger/7k1KlIUkRtejs2nt6HXugQ",
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Whopper-Beef-Nutritionals.pdf",
       "estimate_from": "usda-170329",
       "serve_grams_estimated": false
     },
     {
       "slug": "chips-medium",
-      "name": "Thick Cut Chips (medium)",
+      "name": "Chips",
       "category": "Sides",
       "serve": {
         "label": "1 medium serve",
-        "grams": 116
+        "grams": 108
       },
-      "extra_portions": [],
+      "extra_portions": [
+        {
+          "label": "1 small serve",
+          "grams": 89
+        },
+        {
+          "label": "1 large serve",
+          "grams": 155
+        }
+      ],
       "per_serve": {
-        "energy_kj": 1290,
-        "protein": 3.7,
-        "fat": 14.2,
-        "sat_fat": 1.9,
+        "energy_kj": 1289,
+        "protein": 3.8,
+        "fat": 14.3,
+        "sat_fat": 2,
         "carbs": 41.1,
         "sugars": 0.3,
         "sodium": 593
       },
-      "values_source": "third_party",
-      "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-sides-thick-cut-chips-medium/InV88SOwRTmMIemsUssGyw",
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Sides-Snacks-Nutritionals_v2.pdf",
       "estimate_from": "usda-170327",
-      "serve_grams_estimated": true
+      "serve_grams_estimated": false
     },
     {
       "slug": "chicken-royale",
@@ -145,6 +154,1067 @@
       "values_source": "third_party",
       "source_url": "https://www.calorieking.com/au/en/foods/f/calories-in-burgers-sandwiches-bacon-deluxe-burger/J_XzOjn8QYS8-yNVszvq6g",
       "estimate_from": "usda-170728",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "hamburger",
+      "name": "Hamburger",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 108
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1192,
+        "protein": 13.5,
+        "fat": 13.1,
+        "sat_fat": 4.9,
+        "carbs": 30.9,
+        "sugars": 7.2,
+        "sodium": 460
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Whopper-Beef-Nutritionals.pdf",
+      "estimate_from": "usda-170328",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "double-cheeseburger",
+      "name": "Double Cheeseburger",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 165
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1978,
+        "protein": 26.4,
+        "fat": 28,
+        "sat_fat": 13,
+        "carbs": 31.8,
+        "sugars": 7.8,
+        "sodium": 802
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Whopper-Beef-Nutritionals.pdf",
+      "estimate_from": "usda-170374",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "triple-cheeseburger",
+      "name": "Triple Cheeseburger",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 210
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2609,
+        "protein": 37,
+        "fat": 40,
+        "sat_fat": 19.1,
+        "carbs": 32.2,
+        "sugars": 8.1,
+        "sodium": 986
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Whopper-Beef-Nutritionals.pdf",
+      "estimate_from": "usda-170374",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grill-masters-angus-bacon-cheese",
+      "name": "Grill Masters Angus Bacon & Cheese",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 282
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3390,
+        "protein": 50.8,
+        "fat": 54.5,
+        "sat_fat": 26.7,
+        "carbs": 31.3,
+        "sugars": 7.6,
+        "sodium": 1242
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Grill-Masters-Nutritionals.pdf",
+      "estimate_from": "fsanz-F004349",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grilled-chicken-classic",
+      "name": "Grilled Chicken Classic",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 164
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1465,
+        "protein": 22.4,
+        "fat": 17,
+        "sat_fat": 2.1,
+        "carbs": 29.8,
+        "sugars": 5.8,
+        "sodium": 661
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Chicken-Burgers-Nutritionals.pdf",
+      "estimate_from": "fsanz-F002537",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grilled-chicken-classic-cheese-bacon",
+      "name": "Grilled Chicken Classic Cheese & Bacon",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 195
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1748,
+        "protein": 28,
+        "fat": 21.7,
+        "sat_fat": 4.7,
+        "carbs": 30.5,
+        "sugars": 6.3,
+        "sodium": 1036
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Chicken-Burgers-Nutritionals.pdf",
+      "estimate_from": "fsanz-F002535",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grilled-chicken-spicy",
+      "name": "Grilled Chicken Spicy",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 164
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1388,
+        "protein": 22.4,
+        "fat": 14.5,
+        "sat_fat": 1.9,
+        "carbs": 30.5,
+        "sugars": 6.6,
+        "sodium": 723
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Chicken-Burgers-Nutritionals.pdf",
+      "estimate_from": "fsanz-F002537",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "jacks-fried-chicken-spicy",
+      "name": "Jack's Fried Chicken Spicy",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 264
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3025,
+        "protein": 36.1,
+        "fat": 38.9,
+        "sat_fat": 7.1,
+        "carbs": 61.2,
+        "sugars": 7,
+        "sodium": 1351
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Chicken-Burgers-Nutritionals.pdf",
+      "estimate_from": "fsanz-F002544",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "jacks-fried-chicken-spicy-cheese-bacon",
+      "name": "Jack's Fried Chicken Spicy Cheese & Bacon",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 295
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3307,
+        "protein": 41.6,
+        "fat": 43.6,
+        "sat_fat": 9.8,
+        "carbs": 61.9,
+        "sugars": 7.5,
+        "sodium": 1726
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Chicken-Burgers-Nutritionals.pdf",
+      "estimate_from": "fsanz-F002540",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-tenders-3",
+      "name": "Chicken Tenders (3 pack)",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 pack (3 tenders)",
+        "grams": 175
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2393,
+        "protein": 23.7,
+        "fat": 39,
+        "sat_fat": 3.3,
+        "carbs": 31.7,
+        "sugars": 1.5,
+        "sodium": 1816
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Sides-Snacks-Nutritionals_v2.pdf",
+      "estimate_from": "usda-170731",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-tenders-5",
+      "name": "Chicken Tenders (5 pack)",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 pack (5 tenders)",
+        "grams": 275
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3633,
+        "protein": 39.2,
+        "fat": 56,
+        "sat_fat": 4.7,
+        "carbs": 51.9,
+        "sugars": 1.9,
+        "sodium": 2835
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Sides-Snacks-Nutritionals_v2.pdf",
+      "estimate_from": "usda-170731",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "jacks-brekky-roll",
+      "name": "Jack's Brekky Roll",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 roll",
+        "grams": 235
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2477,
+        "protein": 34.7,
+        "fat": 36.9,
+        "sat_fat": 15.7,
+        "carbs": 35.9,
+        "sugars": 8.4,
+        "sodium": 1083
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "fsanz-F010495",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "sausage-brekky-wrap",
+      "name": "Sausage Brekky Wrap",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 wrap",
+        "grams": 189
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1856,
+        "protein": 27.9,
+        "fat": 24.1,
+        "sat_fat": 10.4,
+        "carbs": 28.2,
+        "sugars": 2.6,
+        "sodium": 774
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "fsanz-F001879",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "big-bbq-brekky-wrap",
+      "name": "Big BBQ Brekky Wrap",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 wrap",
+        "grams": 252
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2601,
+        "protein": 27.7,
+        "fat": 35.3,
+        "sat_fat": 12.5,
+        "carbs": 48,
+        "sugars": 6.4,
+        "sodium": 1016
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "fsanz-F001879",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "cheese-toastie",
+      "name": "Cheese Toastie",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 toastie",
+        "grams": 93
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1108,
+        "protein": 11.3,
+        "fat": 11.1,
+        "sat_fat": 6.7,
+        "carbs": 35.1,
+        "sugars": 1.6,
+        "sodium": 418
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "fsanz-F007889",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "ham-cheese-toastie",
+      "name": "Ham & Cheese Toastie",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 toastie",
+        "grams": 118
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1222,
+        "protein": 15.5,
+        "fat": 12.1,
+        "sat_fat": 7,
+        "carbs": 35.9,
+        "sugars": 2.3,
+        "sodium": 688
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "fsanz-F007895",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "ham-cheese-tomato-toastie",
+      "name": "Ham, Cheese & Tomato Toastie",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 toastie",
+        "grams": 146
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1242,
+        "protein": 15.5,
+        "fat": 12.1,
+        "sat_fat": 7,
+        "carbs": 36.7,
+        "sugars": 3,
+        "sodium": 689
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "fsanz-F010975",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "turkish-sausage-egg",
+      "name": "Turkish Bread Sausage & Egg",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 roll",
+        "grams": 200
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2045,
+        "protein": 26.6,
+        "fat": 25.9,
+        "sat_fat": 12,
+        "carbs": 36.4,
+        "sugars": 5,
+        "sodium": 798
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "usda-172034",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "turkish-double-sausage-egg",
+      "name": "Turkish Bread Double Sausage & Egg",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 roll",
+        "grams": 254
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2703,
+        "protein": 39,
+        "fat": 37.8,
+        "sat_fat": 17.4,
+        "carbs": 37.1,
+        "sugars": 5.5,
+        "sodium": 1090
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "usda-172034",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "hash-brown",
+      "name": "Hash Brown",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 hash brown",
+        "grams": 58
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 685,
+        "protein": 1.4,
+        "fat": 11,
+        "sat_fat": 1.3,
+        "carbs": 15.2,
+        "sugars": 0.3,
+        "sodium": 244
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "fsanz-F007292",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "french-toast-fingers-4",
+      "name": "French Toast Fingers (4 pack)",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 pack (4 fingers)",
+        "grams": 119
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1852,
+        "protein": 1.9,
+        "fat": 15.4,
+        "sat_fat": 2.3,
+        "carbs": 74.4,
+        "sugars": 40.9,
+        "sodium": 414
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "usda-172077",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "french-toast-fingers-6",
+      "name": "French Toast Fingers (6 pack)",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 pack (6 fingers)",
+        "grams": 166
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2584,
+        "protein": 2.7,
+        "fat": 22.9,
+        "sat_fat": 3.3,
+        "carbs": 101,
+        "sugars": 50,
+        "sodium": 613
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-10-November-2026-Final-Breakfast-Nutritionals.pdf",
+      "estimate_from": "usda-172077",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "soft-serve-cone",
+      "name": "Soft Serve Cone",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 cone",
+        "grams": 141
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1281,
+        "protein": 8.4,
+        "fat": 9.1,
+        "sat_fat": 6.1,
+        "carbs": 46.9,
+        "sugars": 25.3,
+        "sodium": 178
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "fsanz-F004424",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chocolate-sundae-small",
+      "name": "Chocolate Sundae (small)",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 small sundae",
+        "grams": 204
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1574,
+        "protein": 9.6,
+        "fat": 13.4,
+        "sat_fat": 9.5,
+        "carbs": 53.7,
+        "sugars": 52.9,
+        "sodium": 238
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "usda-173276",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chocolate-sundae-large",
+      "name": "Chocolate Sundae (large)",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 large sundae",
+        "grams": 297
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2227,
+        "protein": 14.2,
+        "fat": 19.7,
+        "sat_fat": 13.7,
+        "carbs": 73.9,
+        "sugars": 73.2,
+        "sodium": 340
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "usda-173276",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "caramel-sundae-small",
+      "name": "Caramel Sundae (small)",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 small sundae",
+        "grams": 204
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1632,
+        "protein": 9.5,
+        "fat": 14,
+        "sat_fat": 10,
+        "carbs": 56.2,
+        "sugars": 53.6,
+        "sodium": 232
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "usda-173275",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "caramel-sundae-large",
+      "name": "Caramel Sundae (large)",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 large sundae",
+        "grams": 297
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2285,
+        "protein": 14.1,
+        "fat": 20.2,
+        "sat_fat": 14.2,
+        "carbs": 76.5,
+        "sugars": 73.9,
+        "sodium": 334
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "usda-173275",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "strawberry-sundae-small",
+      "name": "Strawberry Sundae (small)",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 small sundae",
+        "grams": 204
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1445,
+        "protein": 9,
+        "fat": 12.1,
+        "sat_fat": 8.2,
+        "carbs": 50.5,
+        "sugars": 50,
+        "sodium": 198
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "usda-172036",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "strawberry-sundae-large",
+      "name": "Strawberry Sundae (large)",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 large sundae",
+        "grams": 297
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2097,
+        "protein": 13.5,
+        "fat": 18.4,
+        "sat_fat": 12.4,
+        "carbs": 70.8,
+        "sugars": 70.3,
+        "sodium": 300
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "usda-172036",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "storm-oreo",
+      "name": "Storm Oreo",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 tub",
+        "grams": 247
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1758,
+        "protein": 12.2,
+        "fat": 16.8,
+        "sat_fat": 11.2,
+        "carbs": 54.8,
+        "sugars": 54,
+        "sodium": 284
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "fsanz-F004479",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "storm-flake",
+      "name": "Storm Flake",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 tub",
+        "grams": 265
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2166,
+        "protein": 13.6,
+        "fat": 22.4,
+        "sat_fat": 14.9,
+        "carbs": 65,
+        "sugars": 64.8,
+        "sodium": 287
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "usda-173324",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "storm-biscoff",
+      "name": "Storm Biscoff",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 tub",
+        "grams": 285
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2606,
+        "protein": 13.8,
+        "fat": 27.7,
+        "sat_fat": 14.3,
+        "carbs": 79.2,
+        "sugars": 67.1,
+        "sodium": 400
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "fsanz-F004479",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "sticky-date-pudding-ice-cream",
+      "name": "Sticky Date Pudding with Ice Cream",
+      "category": "Desserts",
+      "serve": {
+        "label": "1 serve",
+        "grams": 120
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1382,
+        "protein": 5.1,
+        "fat": 15.6,
+        "sat_fat": 5.6,
+        "carbs": 41.9,
+        "sugars": 30.6,
+        "sodium": 236
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Desserts-Nutritionals.pdf",
+      "estimate_from": "fsanz-F007528",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chocolate-shake",
+      "name": "Chocolate Shake",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 medium shake",
+        "grams": 275
+      },
+      "extra_portions": [
+        {
+          "label": "1 small shake",
+          "grams": 209
+        },
+        {
+          "label": "1 large shake",
+          "grams": 368
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1575,
+        "protein": 10.8,
+        "fat": 8.5,
+        "sat_fat": 5.5,
+        "carbs": 63.6,
+        "sugars": 58.9,
+        "sodium": 267
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Cold-Drinks-Nutritionals.pdf",
+      "estimate_from": "usda-170883",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "strawberry-shake",
+      "name": "Strawberry Shake",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 medium shake",
+        "grams": 275
+      },
+      "extra_portions": [
+        {
+          "label": "1 small shake",
+          "grams": 209
+        },
+        {
+          "label": "1 large shake",
+          "grams": 368
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1499,
+        "protein": 10.8,
+        "fat": 8.5,
+        "sat_fat": 5.3,
+        "carbs": 60.1,
+        "sugars": 55.7,
+        "sodium": 205
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Cold-Drinks-Nutritionals.pdf",
+      "estimate_from": "usda-175102",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "caramel-shake",
+      "name": "Caramel Shake",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 medium shake",
+        "grams": 275
+      },
+      "extra_portions": [
+        {
+          "label": "1 small shake",
+          "grams": 209
+        },
+        {
+          "label": "1 large shake",
+          "grams": 368
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1532,
+        "protein": 10.8,
+        "fat": 8.5,
+        "sat_fat": 5.3,
+        "carbs": 62,
+        "sugars": 57.4,
+        "sodium": 268
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Cold-Drinks-Nutritionals.pdf",
+      "estimate_from": "fsanz-F010124",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "vanilla-shake",
+      "name": "Vanilla Shake",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 medium shake",
+        "grams": 294
+      },
+      "extra_portions": [
+        {
+          "label": "1 small shake",
+          "grams": 221
+        },
+        {
+          "label": "1 large shake",
+          "grams": 391
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1415,
+        "protein": 12.4,
+        "fat": 9.8,
+        "sat_fat": 6.2,
+        "carbs": 50,
+        "sugars": 45,
+        "sodium": 236
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Cold-Drinks-Nutritionals.pdf",
+      "estimate_from": "usda-170884",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "coke",
+      "name": "Coke",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 medium cup",
+        "grams": 434
+      },
+      "extra_portions": [
+        {
+          "label": "1 small cup",
+          "grams": 340
+        },
+        {
+          "label": "1 large cup",
+          "grams": 623
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 782,
+        "protein": 0,
+        "fat": 0,
+        "sat_fat": 0,
+        "carbs": 46.1,
+        "sugars": 46.1,
+        "sodium": 44
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Cold-Drinks-Nutritionals.pdf",
+      "estimate_from": "fsanz-F008402",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "sprite",
+      "name": "Sprite",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 medium cup",
+        "grams": 434
+      },
+      "extra_portions": [
+        {
+          "label": "1 small cup",
+          "grams": 340
+        },
+        {
+          "label": "1 large cup",
+          "grams": 630
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 764,
+        "protein": 0,
+        "fat": 0,
+        "sat_fat": 0,
+        "carbs": 43.9,
+        "sugars": 43.9,
+        "sodium": 65
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Cold-Drinks-Nutritionals.pdf",
+      "estimate_from": "fsanz-F008438",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "fanta-orange",
+      "name": "Fanta Orange",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 medium cup",
+        "grams": 434
+      },
+      "extra_portions": [
+        {
+          "label": "1 small cup",
+          "grams": 340
+        },
+        {
+          "label": "1 large cup",
+          "grams": 623
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 977,
+        "protein": 0,
+        "fat": 0,
+        "sat_fat": 0,
+        "carbs": 58.6,
+        "sugars": 58.2,
+        "sodium": 66
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Cold-Drinks-Nutritionals.pdf",
+      "estimate_from": "fsanz-F008438",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "orange-fruit-drink",
+      "name": "Orange Fruit Drink",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 medium cup",
+        "grams": 434
+      },
+      "extra_portions": [
+        {
+          "label": "1 small cup",
+          "grams": 340
+        },
+        {
+          "label": "1 large cup",
+          "grams": 630
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 886,
+        "protein": 0,
+        "fat": 0,
+        "sat_fat": 0,
+        "carbs": 50.4,
+        "sugars": 47.8,
+        "sodium": 34
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-8-December-2026-Final-Cold-Drinks-Nutritionals.pdf",
+      "estimate_from": "fsanz-F004114",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "cappuccino-medium",
+      "name": "Cappuccino (medium)",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 medium cup",
+        "grams": 318
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1043,
+        "protein": 12.4,
+        "fat": 9.6,
+        "sat_fat": 6.3,
+        "carbs": 28.4,
+        "sugars": 12.3,
+        "sodium": 116
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-26-September-2026-Final-Jack-s-Cafe-Nutritionals.pdf",
+      "estimate_from": "fsanz-F003045",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chai-latte-medium",
+      "name": "Chai Latte (medium)",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 medium cup",
+        "grams": 375
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1496,
+        "protein": 11.6,
+        "fat": 11.5,
+        "sat_fat": 7.8,
+        "carbs": 51.1,
+        "sugars": 42.1,
+        "sodium": 215
+      },
+      "values_source": "official",
+      "source_url": "https://www.hungryjacks.com.au/Upload/HJ/Media/Media/Nutritional-Guide-26-September-2026-Final-Jack-s-Cafe-Nutritionals.pdf",
+      "estimate_from": "fsanz-F002396",
       "serve_grams_estimated": false
     }
   ]

@@ -1,21 +1,22 @@
 'use client';
-import { useState } from 'react';
 import { GRAMS_PORTION, type ItemPortion } from '@/lib/day';
 import { parseGrams } from '@/lib/serving';
 import type { Portion } from '@/lib/types';
 
-export function ServingPicker({
-  portions,
-  grams,
-  onChange,
-}: {
-  portions: Portion[];
-  grams: number;
-  onChange: (portion: ItemPortion, qty: number) => void;
-}) {
+export interface Serving {
+  portion: ItemPortion;
+  qty: number;
+  /** Text in the grams field; empty when a listed portion is picked. */
+  typed: string;
+}
+
+export const servingOf = (p: ItemPortion): Serving => ({ portion: { label: p.label, grams: p.grams }, qty: 1, typed: '' });
+export const servingOfGrams = (grams: number): Serving => ({ portion: GRAMS_PORTION, qty: grams, typed: String(grams) });
+
+export function ServingPicker({ portions, serving, onChange }: { portions: Portion[]; serving: Serving; onChange: (serving: Serving) => void }) {
   const options = [...portions, ...(portions.some((p) => p.grams === 100) ? [] : [{ label: '100 g', grams: 100, isDefault: false }])];
-  const [custom, setCustom] = useState('');
-  const selected = custom && parseGrams(custom) !== null ? -1 : options.findIndex((p) => p.grams === grams);
+  const grams = serving.portion.grams * serving.qty;
+  const selected = parseGrams(serving.typed) !== null ? -1 : options.findIndex((p) => p.grams === grams);
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 max-sm:w-full">
       <label className="text-sm text-muted max-sm:w-full" htmlFor="serving">
@@ -27,10 +28,7 @@ export function ServingPicker({
         value={selected >= 0 ? String(selected) : 'custom'}
         onChange={(e) => {
           const p = options[Number(e.target.value)];
-          if (p) {
-            setCustom('');
-            onChange({ label: p.label, grams: p.grams }, 1);
-          }
+          if (p) onChange(servingOf(p));
         }}
         className="min-w-0 rounded-md border border-line bg-surface px-3 py-2 max-sm:flex-1"
       >
@@ -46,11 +44,10 @@ export function ServingPicker({
         aria-label="Custom grams"
         inputMode="decimal"
         placeholder="grams"
-        value={custom}
+        value={serving.typed}
         onChange={(e) => {
-          setCustom(e.target.value);
           const g = parseGrams(e.target.value);
-          if (g !== null) onChange(GRAMS_PORTION, g);
+          onChange({ ...(g === null ? serving : servingOfGrams(g)), typed: e.target.value });
         }}
         className="w-24 rounded-md border border-line bg-surface px-3 py-2 placeholder:text-muted"
       />

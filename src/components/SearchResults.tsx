@@ -10,7 +10,7 @@ import { FoodRow } from './FoodRow';
 import { PhotoThumb } from './PhotoThumb';
 import { QuickAdd } from './QuickAdd';
 
-const VISIBLE: Record<Section['key'], number> = { ingredients: 8, dishes: 5, fast_food: 5, us: 0 };
+const VISIBLE: Record<Section['key'], number> = { custom: 5, ingredients: 8, dishes: 5, fast_food: 5, us: 0 };
 
 function FamilyCard({ family }: { family: Family }) {
   const labelled = family.rows.some((r) => r.label);

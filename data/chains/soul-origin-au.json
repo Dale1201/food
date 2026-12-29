@@ -1,0 +1,1437 @@
+{
+  "slug": "soul-origin-au",
+  "name": "Soul Origin",
+  "aliases": [
+    "soulorigin",
+    "soul origins"
+  ],
+  "items": [
+    {
+      "slug": "beetroot-salad",
+      "name": "Beetroot Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 270
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 180
+        },
+        {
+          "label": "1 large salad",
+          "grams": 360
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1200,
+        "protein": 9.7,
+        "fat": 16,
+        "sat_fat": 3.1,
+        "carbs": 21,
+        "sugars": 20.6,
+        "sodium": 417
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F010656",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "beef-noodle-salad",
+      "name": "Beef Noodle Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 345
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 230
+        },
+        {
+          "label": "1 large salad",
+          "grams": 460
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1880,
+        "protein": 30.1,
+        "fat": 5.4,
+        "sat_fat": 0.9,
+        "carbs": 66.4,
+        "sugars": 17.2,
+        "sodium": 1060
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007791",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bocconcini-salad",
+      "name": "Bocconcini Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 270
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 180
+        },
+        {
+          "label": "1 large salad",
+          "grams": 360
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1340,
+        "protein": 22.6,
+        "fat": 22.1,
+        "sat_fat": 9.9,
+        "carbs": 6.9,
+        "sugars": 2.8,
+        "sodium": 1160
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007737",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-avocado-salad",
+      "name": "Chicken Avocado Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 270
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 180
+        },
+        {
+          "label": "1 large salad",
+          "grams": 360
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 767,
+        "protein": 23.4,
+        "fat": 6.2,
+        "sat_fat": 1.1,
+        "carbs": 6.4,
+        "sugars": 2.5,
+        "sodium": 1220
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007764",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-caesar-salad",
+      "name": "Chicken Caesar Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 280
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 185
+        },
+        {
+          "label": "1 large salad",
+          "grams": 365
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1300,
+        "protein": 35.4,
+        "fat": 11.9,
+        "sat_fat": 5.2,
+        "carbs": 14,
+        "sugars": 3.1,
+        "sodium": 1560
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007740",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-chorizo-salad",
+      "name": "Chicken Chorizo Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 270
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 180
+        },
+        {
+          "label": "1 large salad",
+          "grams": 360
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 992,
+        "protein": 24.7,
+        "fat": 11.8,
+        "sat_fat": 2.9,
+        "carbs": 6.7,
+        "sugars": 2.4,
+        "sodium": 1550
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007764",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-pesto-pasta-salad",
+      "name": "Chicken Pesto Pasta Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 320
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 285
+        },
+        {
+          "label": "1 large salad",
+          "grams": 410
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 2350,
+        "protein": 24.4,
+        "fat": 24.5,
+        "sat_fat": 4.1,
+        "carbs": 61.2,
+        "sugars": 5,
+        "sodium": 1190
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007795",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-schnitzel-salad",
+      "name": "Chicken Schnitzel Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 270
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 180
+        },
+        {
+          "label": "1 large salad",
+          "grams": 360
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1710,
+        "protein": 17.6,
+        "fat": 27.8,
+        "sat_fat": 5.5,
+        "carbs": 22.2,
+        "sugars": 2.5,
+        "sodium": 794
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007762",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "crumbed-chicken-pasta-salad",
+      "name": "Crumbed Chicken Pasta Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 340
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 300
+        },
+        {
+          "label": "1 large salad",
+          "grams": 430
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 3440,
+        "protein": 19.6,
+        "fat": 50.6,
+        "sat_fat": 7,
+        "carbs": 71.1,
+        "sugars": 7.4,
+        "sodium": 1060
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007795",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "falafel-salad",
+      "name": "Falafel Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 390
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 260
+        },
+        {
+          "label": "1 large salad",
+          "grams": 520
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 2580,
+        "protein": 16.3,
+        "fat": 27.9,
+        "sat_fat": 3.6,
+        "carbs": 70.6,
+        "sugars": 14.4,
+        "sodium": 1180
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F003804",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "greek-salad",
+      "name": "Greek Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 270
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 180
+        },
+        {
+          "label": "1 large salad",
+          "grams": 360
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 531,
+        "protein": 4.1,
+        "fat": 8.2,
+        "sat_fat": 2.4,
+        "carbs": 7.3,
+        "sugars": 6,
+        "sodium": 498
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007781",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grilled-chicken-steamed-veg",
+      "name": "Grilled Chicken & Steamed Veg Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 270
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 180
+        },
+        {
+          "label": "1 large salad",
+          "grams": 360
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 570,
+        "protein": 15,
+        "fat": 3.6,
+        "sat_fat": 0.4,
+        "carbs": 8.2,
+        "sugars": 6.1,
+        "sodium": 982
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007764",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grilled-chicken-noodle-salad",
+      "name": "Grilled Chicken Noodle Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 345
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 230
+        },
+        {
+          "label": "1 large salad",
+          "grams": 460
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 1850,
+        "protein": 27.9,
+        "fat": 9.9,
+        "sat_fat": 1.1,
+        "carbs": 57.4,
+        "sugars": 10.6,
+        "sodium": 1850
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007791",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "haloumi-salad",
+      "name": "Haloumi Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 315
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 237
+        },
+        {
+          "label": "1 large salad",
+          "grams": 384
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 2200,
+        "protein": 22,
+        "fat": 30.9,
+        "sat_fat": 10.6,
+        "carbs": 35.6,
+        "sugars": 5.8,
+        "sodium": 1220
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007761",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "marinated-beef-salad",
+      "name": "Marinated Beef Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 270
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 180
+        },
+        {
+          "label": "1 large salad",
+          "grams": 360
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 801,
+        "protein": 19.8,
+        "fat": 2.5,
+        "sat_fat": 0.7,
+        "carbs": 20.4,
+        "sugars": 17.3,
+        "sodium": 846
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007756",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "pomegranate-quinoa-salad",
+      "name": "Pomegranate & Quinoa Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 390
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 260
+        },
+        {
+          "label": "1 large salad",
+          "grams": 520
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 2520,
+        "protein": 14.8,
+        "fat": 21.6,
+        "sat_fat": 2.2,
+        "carbs": 80.5,
+        "sugars": 11.3,
+        "sodium": 912
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007747",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "tuscan-veg-pasta-salad",
+      "name": "Tuscan Veg Pasta Salad",
+      "category": "Salads",
+      "serve": {
+        "label": "1 regular salad",
+        "grams": 335
+      },
+      "extra_portions": [
+        {
+          "label": "1 small salad",
+          "grams": 275
+        },
+        {
+          "label": "1 large salad",
+          "grams": 420
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 2670,
+        "protein": 13.2,
+        "fat": 38.4,
+        "sat_fat": 4.2,
+        "carbs": 60.1,
+        "sugars": 7.9,
+        "sodium": 1010
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007795",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "blt-schnitzel-baguette",
+      "name": "BLT Schnitzel Baguette",
+      "category": "Baguettes",
+      "serve": {
+        "label": "1 baguette",
+        "grams": 313
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3420,
+        "protein": 28.7,
+        "fat": 38.9,
+        "sat_fat": 7.7,
+        "carbs": 85.6,
+        "sugars": 8.8,
+        "sodium": 1490
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002540",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-schnitzel-baguette",
+      "name": "Chicken Schnitzel Baguette",
+      "category": "Baguettes",
+      "serve": {
+        "label": "1 baguette",
+        "grams": 299
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3150,
+        "protein": 24.3,
+        "fat": 34.2,
+        "sat_fat": 5.4,
+        "carbs": 84.9,
+        "sugars": 8.5,
+        "sodium": 1180
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002544",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grilled-chicken-baguette",
+      "name": "Grilled Chicken Baguette",
+      "category": "Baguettes",
+      "serve": {
+        "label": "1 baguette",
+        "grams": 297
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2460,
+        "protein": 28.6,
+        "fat": 18.7,
+        "sat_fat": 2,
+        "carbs": 73,
+        "sugars": 8.5,
+        "sodium": 1630
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002561",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "pesto-veggie-baguette",
+      "name": "Pesto Veggie Baguette",
+      "category": "Baguettes",
+      "serve": {
+        "label": "1 baguette",
+        "grams": 320
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2470,
+        "protein": 19.7,
+        "fat": 23.2,
+        "sat_fat": 4.2,
+        "carbs": 74.1,
+        "sugars": 10.6,
+        "sodium": 914
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F010162",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-avocado-panini",
+      "name": "Chicken Avocado Panini",
+      "category": "Paninis",
+      "serve": {
+        "label": "1 panini",
+        "grams": 312
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2630,
+        "protein": 30.4,
+        "fat": 31.7,
+        "sat_fat": 6.4,
+        "carbs": 53.7,
+        "sugars": 3.9,
+        "sodium": 1680
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002561",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-schnitzel-panini",
+      "name": "Chicken Schnitzel Panini",
+      "category": "Paninis",
+      "serve": {
+        "label": "1 panini",
+        "grams": 302
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2880,
+        "protein": 19.7,
+        "fat": 39.2,
+        "sat_fat": 5.8,
+        "carbs": 63.8,
+        "sugars": 4.6,
+        "sodium": 1010
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002544",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chorizo-panini",
+      "name": "Chorizo Panini",
+      "category": "Paninis",
+      "serve": {
+        "label": "1 panini",
+        "grams": 316
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2980,
+        "protein": 28,
+        "fat": 42.1,
+        "sat_fat": 11,
+        "carbs": 53.7,
+        "sugars": 4.6,
+        "sodium": 1830
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F010979",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grilled-chicken-panini",
+      "name": "Grilled Chicken Panini",
+      "category": "Paninis",
+      "serve": {
+        "label": "1 panini",
+        "grams": 300
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2110,
+        "protein": 24,
+        "fat": 23.7,
+        "sat_fat": 2.5,
+        "carbs": 51.9,
+        "sugars": 4.6,
+        "sodium": 1470
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002561",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "mortadella-pesto-panini",
+      "name": "Mortadella Pesto Panini",
+      "category": "Paninis",
+      "serve": {
+        "label": "1 panini",
+        "grams": 261
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2740,
+        "protein": 28.3,
+        "fat": 37.5,
+        "sat_fat": 12.9,
+        "carbs": 52.1,
+        "sugars": 2.8,
+        "sodium": 1600
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F007894",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "salami-classico-panini",
+      "name": "Salami Classico Panini",
+      "category": "Paninis",
+      "serve": {
+        "label": "1 panini",
+        "grams": 226
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2310,
+        "protein": 14.9,
+        "fat": 29.4,
+        "sat_fat": 6.1,
+        "carbs": 56.3,
+        "sugars": 5,
+        "sodium": 1870
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F010979",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-avocado-wrap",
+      "name": "Chicken Avocado Wrap",
+      "category": "Wraps",
+      "serve": {
+        "label": "1 wrap",
+        "grams": 258
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2090,
+        "protein": 24.7,
+        "fat": 26.9,
+        "sat_fat": 7.1,
+        "carbs": 37.2,
+        "sugars": 2.2,
+        "sodium": 1190
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002563",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-schnitzel-wrap",
+      "name": "Chicken Schnitzel Wrap",
+      "category": "Wraps",
+      "serve": {
+        "label": "1 wrap",
+        "grams": 233
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2160,
+        "protein": 15,
+        "fat": 30,
+        "sat_fat": 6.3,
+        "carbs": 45.1,
+        "sugars": 2.6,
+        "sodium": 633
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002564",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grilled-chicken-wrap",
+      "name": "Grilled Chicken Wrap",
+      "category": "Wraps",
+      "serve": {
+        "label": "1 wrap",
+        "grams": 233
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1610,
+        "protein": 18.5,
+        "fat": 17.6,
+        "sat_fat": 3.6,
+        "carbs": 35.6,
+        "sugars": 2.7,
+        "sodium": 999
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002563",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "falafel-wrap",
+      "name": "Falafel Wrap",
+      "category": "Wraps",
+      "serve": {
+        "label": "1 wrap",
+        "grams": 250
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2010,
+        "protein": 15,
+        "fat": 18.6,
+        "sat_fat": 4.8,
+        "carbs": 61.2,
+        "sugars": 3.5,
+        "sodium": 952
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F004804",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "crunchy-chicken-cheese-bun",
+      "name": "Crunchy Chicken & Cheese Bun",
+      "category": "Buns",
+      "serve": {
+        "label": "1 bun",
+        "grams": 231
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2490,
+        "protein": 26.2,
+        "fat": 27.8,
+        "sat_fat": 7.3,
+        "carbs": 58.5,
+        "sugars": 10.2,
+        "sodium": 966
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002543",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "spicy-crunchy-chicken-bun",
+      "name": "Spicy Crunchy Chicken Bun",
+      "category": "Buns",
+      "serve": {
+        "label": "1 bun",
+        "grams": 220
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2210,
+        "protein": 22.1,
+        "fat": 21,
+        "sat_fat": 3.8,
+        "carbs": 60.9,
+        "sugars": 12.6,
+        "sodium": 973
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002544",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bbq-steak-bun",
+      "name": "BBQ Steak Bun",
+      "category": "Buns",
+      "serve": {
+        "label": "1 bun",
+        "grams": 210
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2060,
+        "protein": 30.5,
+        "fat": 16.2,
+        "sat_fat": 3.7,
+        "carbs": 53.9,
+        "sugars": 14.7,
+        "sodium": 799
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F010497",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "avocado-cheese-tomato-soy-linseed",
+      "name": "Avocado, Cheese & Tomato on Soy Linseed",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 serve",
+        "grams": 222
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1790,
+        "protein": 18.2,
+        "fat": 19.8,
+        "sat_fat": 8,
+        "carbs": 40.3,
+        "sugars": 2.1,
+        "sodium": 791
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F010162",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "ham-cheese-tomato-soy-linseed",
+      "name": "Ham, Cheese & Tomato on Soy Linseed",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 serve",
+        "grams": 220
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1700,
+        "protein": 24,
+        "fat": 15.1,
+        "sat_fat": 7.6,
+        "carbs": 41.3,
+        "sugars": 2.9,
+        "sodium": 1190
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F010975",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bacon-egg-roll",
+      "name": "Bacon & Egg Roll",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 roll",
+        "grams": 146
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1640,
+        "protein": 16.3,
+        "fat": 15.8,
+        "sat_fat": 5.3,
+        "carbs": 45.3,
+        "sugars": 8.6,
+        "sodium": 617
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F000170",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bacon-egg-wrap",
+      "name": "Bacon & Egg Wrap",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 wrap",
+        "grams": 160
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1820,
+        "protein": 19.9,
+        "fat": 22.1,
+        "sat_fat": 9.5,
+        "carbs": 37.5,
+        "sugars": 6,
+        "sodium": 903
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F001879",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "ham-benedict",
+      "name": "Ham Benedict",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 serve",
+        "grams": 191
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1580,
+        "protein": 19.3,
+        "fat": 17.7,
+        "sat_fat": 6,
+        "carbs": 33.5,
+        "sugars": 4.1,
+        "sodium": 1170
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F005902",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "ham-cheese-croissant",
+      "name": "Ham & Cheese Croissant",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 croissant",
+        "grams": 123
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1680,
+        "protein": 13.5,
+        "fat": 25.1,
+        "sat_fat": 15.9,
+        "carbs": 30,
+        "sugars": 5.2,
+        "sodium": 620
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F003302",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "plain-croissant",
+      "name": "Plain Croissant",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 croissant",
+        "grams": 80
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1270,
+        "protein": 4.9,
+        "fat": 18.4,
+        "sat_fat": 11.8,
+        "carbs": 29.2,
+        "sugars": 4.6,
+        "sodium": 270
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F003305",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "gourmet-brekkie-wrap",
+      "name": "Gourmet Brekkie Wrap",
+      "category": "Breakfast",
+      "serve": {
+        "label": "1 wrap",
+        "grams": 233
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2560,
+        "protein": 24.6,
+        "fat": 38.3,
+        "sat_fat": 12.2,
+        "carbs": 40.1,
+        "sugars": 7.1,
+        "sodium": 1310
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F001879",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-corn-soup",
+      "name": "Chicken & Corn Soup (with garnish)",
+      "category": "Soups",
+      "serve": {
+        "label": "1 medium soup",
+        "grams": 383
+      },
+      "extra_portions": [
+        {
+          "label": "1 sipper",
+          "grams": 151
+        },
+        {
+          "label": "1 large soup",
+          "grams": 585
+        }
+      ],
+      "per_serve": {
+        "energy_kj": 891,
+        "protein": 6.5,
+        "fat": 8.1,
+        "sat_fat": 4.4,
+        "carbs": 26.1,
+        "sugars": 6.7,
+        "sodium": 1340
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F008521",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "tuscan-veg-soup",
+      "name": "Tuscan Veg Soup (medium, with garnish)",
+      "category": "Soups",
+      "serve": {
+        "label": "1 medium soup",
+        "grams": 385
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 666,
+        "protein": 6.2,
+        "fat": 3.5,
+        "sat_fat": 1.1,
+        "carbs": 24.1,
+        "sugars": 6.5,
+        "sodium": 1420
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F008613",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "pumpkin-soup",
+      "name": "Pumpkin Soup (medium, with garnish)",
+      "category": "Soups",
+      "serve": {
+        "label": "1 medium soup",
+        "grams": 398
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 721,
+        "protein": 3.4,
+        "fat": 8.6,
+        "sat_fat": 5.6,
+        "carbs": 17.2,
+        "sugars": 11.4,
+        "sodium": 658
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F008641",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "mushroom-truffle-soup",
+      "name": "Mushroom with Truffle Soup (medium, with garnish)",
+      "category": "Soups",
+      "serve": {
+        "label": "1 medium soup",
+        "grams": 385
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1310,
+        "protein": 7,
+        "fat": 24,
+        "sat_fat": 12.3,
+        "carbs": 16.4,
+        "sugars": 4.7,
+        "sodium": 1360
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F010474",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "banana-bread",
+      "name": "Banana Bread",
+      "category": "Treats",
+      "serve": {
+        "label": "1 serve",
+        "grams": 167
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2070,
+        "protein": 7.8,
+        "fat": 17,
+        "sat_fat": 2.7,
+        "carbs": 74.6,
+        "sugars": 38.6,
+        "sodium": 336
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F001376",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chocolate-coconut-banana-bread",
+      "name": "Chocolate & Coconut Banana Bread",
+      "category": "Treats",
+      "serve": {
+        "label": "1 serve",
+        "grams": 170
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2210,
+        "protein": 6.5,
+        "fat": 23,
+        "sat_fat": 10.2,
+        "carbs": 73.8,
+        "sugars": 46,
+        "sodium": 468
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F001376",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "nutella-brownie",
+      "name": "Nutella Brownie",
+      "category": "Treats",
+      "serve": {
+        "label": "1 slice",
+        "grams": 80
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1500,
+        "protein": 4.6,
+        "fat": 19.8,
+        "sat_fat": 8.6,
+        "carbs": 40.2,
+        "sugars": 34.3,
+        "sodium": 29
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F008273",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "caramel-macadamia-slice",
+      "name": "Caramel Macadamia Slim Slice",
+      "category": "Treats",
+      "serve": {
+        "label": "1 slice",
+        "grams": 35
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 774,
+        "protein": 2.2,
+        "fat": 10.7,
+        "sat_fat": 6.4,
+        "carbs": 19.9,
+        "sugars": 14.9,
+        "sodium": 97
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F008278",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "choc-chip-cookie",
+      "name": "Choc Chip Cookie",
+      "category": "Treats",
+      "serve": {
+        "label": "1 cookie",
+        "grams": 45
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 886,
+        "protein": 2.5,
+        "fat": 9.2,
+        "sat_fat": 6.8,
+        "carbs": 28.9,
+        "sugars": 15.8,
+        "sodium": 159
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F001174",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "carrot-cake",
+      "name": "Carrot Cake",
+      "category": "Treats",
+      "serve": {
+        "label": "1 serve",
+        "grams": 75
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1160,
+        "protein": 2.8,
+        "fat": 15.5,
+        "sat_fat": 4.6,
+        "carbs": 30.7,
+        "sugars": 22.4,
+        "sodium": 112
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F002101",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "apple-crumble-danish",
+      "name": "Apple Crumble Danish",
+      "category": "Treats",
+      "serve": {
+        "label": "1 danish",
+        "grams": 110
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1650,
+        "protein": 6.2,
+        "fat": 17.6,
+        "sat_fat": 10.8,
+        "carbs": 51.5,
+        "sugars": 18.8,
+        "sodium": 403
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F010173",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "apricot-danish",
+      "name": "Apricot Danish",
+      "category": "Treats",
+      "serve": {
+        "label": "1 danish",
+        "grams": 90
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1130,
+        "protein": 4.8,
+        "fat": 12.7,
+        "sat_fat": 7.5,
+        "carbs": 33,
+        "sugars": 10.2,
+        "sodium": 260
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F010173",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chocolate-croissant",
+      "name": "Chocolate Croissant",
+      "category": "Treats",
+      "serve": {
+        "label": "1 croissant",
+        "grams": 90
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1670,
+        "protein": 8.1,
+        "fat": 24.8,
+        "sat_fat": 17.1,
+        "carbs": 36.2,
+        "sugars": 6.3,
+        "sodium": 331
+      },
+      "values_source": "official",
+      "source_url": "https://cdn.shopify.com/s/files/1/0656/0507/5176/files/SO_AUS_kJs_allergens_A4_nov2026.pdf",
+      "estimate_from": "fsanz-F003303",
+      "serve_grams_estimated": false
+    }
+  ]
+}

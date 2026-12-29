@@ -3,11 +3,13 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
 import type { Db } from '@/lib/db';
+import { macroSource } from '@/lib/menu';
 import { photoFor } from '@/lib/photo';
 import { getFood } from '@/lib/queries';
 import { foodHref } from '@/lib/routes';
 import { forgetFoods } from '@/lib/store';
 import { Badge } from './Badge';
+import { CustomFoodNote } from './CustomFoodNote';
 import { FoodActions } from './FoodActions';
 import { FoodPhoto } from './FoodPhoto';
 import { FoodView } from './FoodView';
@@ -15,8 +17,10 @@ import { NotFound } from './NotFound';
 import { WithDb } from './WithDb';
 
 export function FoodPage() {
-  const id = useSearchParams().get('id') ?? '';
-  return <WithDb>{(db) => <Food key={id} db={db} id={id} />}</WithDb>;
+  const params = useSearchParams();
+  const id = params.get('id') ?? '';
+  const grams = Number(params.get('g'));
+  return <WithDb>{(db) => <Food key={`${id}:${grams}`} db={db} id={id} grams={grams} />}</WithDb>;
 }
 
 function MissingFood({ id }: { id: string }) {
@@ -24,7 +28,7 @@ function MissingFood({ id }: { id: string }) {
   return <NotFound message="That food does not exist." href="/" link="Back to search" />;
 }
 
-function Food({ db, id }: { db: Db; id: string }) {
+function Food({ db, id, grams }: { db: Db; id: string; grams: number }) {
   const food = useMemo(() => getFood(db, id), [db, id]);
   if (!food) return <MissingFood id={id} />;
   const photo = photoFor(food);
@@ -61,17 +65,18 @@ function Food({ db, id }: { db: Db; id: string }) {
             )}
             {food.sourceUrl && (
               <p className="mt-1 text-xs text-muted">
-                {food.source === 'chain' ? 'Macros from a 3rd-party nutrition database. ' : ''}
+                {food.source === 'chain' ? `${macroSource(food.nutrients)} ` : ''}
                 <a className="underline" href={food.sourceUrl} target="_blank" rel="noreferrer">
                   Source
                 </a>
               </p>
             )}
+            {food.source === 'custom' && <CustomFoodNote id={food.id} />}
           </div>
         </div>
         <FoodActions id={food.id} name={food.name} />
       </header>
-      <FoodView food={food} />
+      <FoodView db={db} food={food} initialGrams={grams} />
     </article>
   );
 }

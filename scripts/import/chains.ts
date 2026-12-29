@@ -64,9 +64,13 @@ export function estimateFromRef(ref: { key: string; per_100g: number }[], item: 
   if (ratio > MAX_DENSITY_RATIO || ratio < 1 / MAX_DENSITY_RATIO) {
     throw new Error(`reference energy density differs too much (ratio ${ratio.toFixed(2)})`);
   }
-  return ref
-    .filter((r) => !NOT_BORROWED.has(r.key) && !(r.key in item))
-    .map((r) => ({ key: r.key, per100: r.key === 'water' ? Math.max(0, 100 - (100 - r.per_100g) * ratio) : r.per_100g * ratio }));
+  const estimate = (r: { key: string; per_100g: number }) => {
+    if (r.key === 'water') return Math.max(0, 100 - (100 - r.per_100g) * ratio);
+    // Added sugars are part of the sugars the menu states, so they cannot be more.
+    if (r.key === 'added_sugars') return Math.min(r.per_100g * ratio, item.sugars ?? Infinity);
+    return r.per_100g * ratio;
+  };
+  return ref.filter((r) => !NOT_BORROWED.has(r.key) && !(r.key in item)).map((r) => ({ key: r.key, per100: estimate(r) }));
 }
 
 export function importChains(db: Database.Database, chainsDir: string): number {
