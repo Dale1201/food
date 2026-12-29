@@ -6,7 +6,7 @@ import { MIN_KJ_FOR_DENSITY } from './serving';
 import type { FoodDetail, FoodKind, FoodSummary, NutrientValue, Portion, Quality, Region } from './types';
 
 const SUMMARY_COLS = `
-  f.id, f.name, f.source, f.kind, f.region, f.chain, c.name AS chainName, f.grade, f.nrf,
+  f.id, f.name, f.category, f.source, f.kind, f.region, f.chain, c.name AS chainName, f.grade, f.nrf,
   f.protein_type AS proteinType, f.protein_basis AS proteinBasis, f.weakest_aa AS weakestAa, f.amino_score AS aminoScore,
   p.label AS pLabel, p.grams AS pGrams,
   (SELECT per_100g FROM food_nutrients WHERE food_id = f.id AND key = 'energy_kj') AS energyKjPer100,
@@ -40,21 +40,20 @@ export function searchFoods(db: Db, q: string, limit = 30): FoodSummary[] {
 }
 
 export function getFood(db: Db, id: string): FoodDetail | null {
-  const [r] = db.all<SummaryRow & { category: string | null; density: number | null; sourceUrl: string | null; estimateRefId: string | null; estimateName: string | null; estimateUrl: string | null }>(
-    `SELECT ${SUMMARY_COLS}, f.category, f.density, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
+  const [r] = db.all<SummaryRow & { density: number | null; sourceUrl: string | null; estimateRefId: string | null; estimateName: string | null; estimateUrl: string | null }>(
+    `SELECT ${SUMMARY_COLS}, f.density, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
         f.estimate_name AS estimateName, f.estimate_url AS estimateUrl
       FROM foods f ${SUMMARY_JOINS} WHERE f.id = ?`,
     [id],
   );
   if (!r) return null;
-  const { category, density, sourceUrl, estimateRefId, estimateName, estimateUrl, ...summary } = r;
+  const { density, sourceUrl, estimateRefId, estimateName, estimateUrl, ...summary } = r;
   const nutrients = db.all<NutrientValue>('SELECT key, per_100g AS per100, quality FROM food_nutrients WHERE food_id = ?', [id]);
   const portions = db
     .all<Omit<Portion, 'isDefault'> & { isDefault: number }>('SELECT label, grams, is_default AS isDefault FROM portions WHERE food_id = ? ORDER BY sort', [id])
     .map((p) => ({ ...p, isDefault: p.isDefault === 1 }));
   return {
     ...toSummary(summary),
-    category,
     density,
     sourceUrl,
     nutrients,
@@ -78,8 +77,8 @@ export function getChain(db: Db, slug: string) {
   const [c] = db.all<{ slug: string; name: string }>('SELECT slug, name FROM chains WHERE slug = ?', [slug]);
   if (!c) return null;
   const items = db
-    .all<SummaryRow & { category: string | null }>(`SELECT ${SUMMARY_COLS}, f.category FROM foods f ${SUMMARY_JOINS} WHERE f.chain = ? ORDER BY f.category, f.name`, [slug])
-    .map(({ category, ...r }) => ({ ...toSummary(r), category }));
+    .all<SummaryRow>(`SELECT ${SUMMARY_COLS} FROM foods f ${SUMMARY_JOINS} WHERE f.chain = ? ORDER BY f.category, f.name`, [slug])
+    .map(toSummary);
   return { ...c, items };
 }
 

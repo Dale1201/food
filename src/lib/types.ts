@@ -21,6 +21,7 @@ export interface NutrientValue {
 export interface FoodSummary {
   id: string;
   name: string;
+  category: string | null;
   source: FoodSource;
   kind: FoodKind;
   region: Region;
@@ -38,7 +39,6 @@ export interface FoodSummary {
 }
 
 export interface FoodDetail extends FoodSummary {
-  category: string | null;
   sourceUrl: string | null;
   estimateRef: { id: string | null; name: string; url: string | null } | null;
   nutrients: NutrientValue[];
