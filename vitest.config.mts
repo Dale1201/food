@@ -6,5 +6,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: process.env.DATA_TESTS ? ['tests/data/**/*.test.ts'] : ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
+    // Data tests check every food, which is slow on CI.
+    testTimeout: process.env.DATA_TESTS ? 60_000 : 5_000,
   },
 });
