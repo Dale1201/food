@@ -1,11 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Db } from '@/lib/db';
 import { menuSummary } from '@/lib/menu';
 import { getChain, listChains } from '@/lib/queries';
 import { chainHref } from '@/lib/routes';
+import { useDb } from '@/lib/useDb';
 import { Badge } from './Badge';
 import { FastFoodFinder } from './FastFoodFinder';
 import { FoodRow } from './FoodRow';
@@ -14,6 +15,12 @@ import { WithDb } from './WithDb';
 
 export function ChainsPage() {
   const slug = useSearchParams().get('c');
+  const { status } = useDb();
+  const [openedLoading] = useState(status === 'loading');
+  // The browser looks for the section in the address before the menu has loaded.
+  useEffect(() => {
+    if (openedLoading && status === 'ready') document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, [openedLoading, status]);
   return <WithDb>{(db) => (slug ? <ChainMenu db={db} slug={slug} /> : <ChainList db={db} />)}</WithDb>;
 }
 
