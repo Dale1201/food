@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { tipsFor } from '@/lib/absorption';
 import { formatAmount } from '@/lib/format';
 import { targetsFor } from '@/lib/nrv';
 import { parseProfile } from '@/lib/profile';
@@ -9,6 +10,7 @@ import { qualitiesOf } from '@/lib/totals';
 import type { ItemPortion } from '@/lib/day';
 import type { FoodDetail } from '@/lib/types';
 import { warningsFor } from '@/lib/warnings';
+import { AbsorptionTips } from './AbsorptionTips';
 import { AddToDay } from './AddToDay';
 import { MacroCard } from './MacroCard';
 import { ProteinType } from './ProteinType';
@@ -28,6 +30,7 @@ export function FoodView({ food }: { food: FoodDetail }) {
   const amounts = useMemo(() => amountsFor(food.nutrients, grams), [food, grams]);
   const warnings = useMemo(() => warningsFor(amounts, targetsFor(profile)), [amounts, profile]);
   const rows = useMemo(() => buildMicroRows(food, grams, profile), [food, grams, profile]);
+  const tips = useMemo(() => tipsFor(food, amounts, profile), [food, amounts, profile]);
   const qualities = useMemo(() => qualitiesOf(food.nutrients), [food]);
   const raw = food.nutrients.filter((n) => n.key.startsWith('raw:'));
   return (
@@ -39,6 +42,7 @@ export function FoodView({ food }: { food: FoodDetail }) {
       <ServingVisual food={food} grams={grams} />
       <MacroCard amounts={amounts} qualities={qualities} warnings={warnings} proteinNote={<ProteinType food={food} />} />
       <MicroList rows={rows} />
+      <AbsorptionTips tips={tips} />
       <OtherNutrients amounts={amounts} qualities={qualities} missing={{}} />
       {raw.length > 0 && (
         <details className="text-sm">
