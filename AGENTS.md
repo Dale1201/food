@@ -1,3 +1,10 @@
+- Never run `git commit` without the user's explicit permission.
+- Local personal use only: check the FSANZ copyright page before hosting the app or its data publicly.
+- Before calling work done, run `npm run check` and `npm run test:e2e`. `npm test` alone skips the lint rules and data tests.
+- When a test fails, fix the product, not the expectation, unless the expectation is demonstrably wrong.
+- Check UI changes in light and dark mode at 1280px and 1024px wide.
+- Read `docs/decisions.md` before changing features or how nutrient values are shown, and `data/chains/README.md` before editing chain menus.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

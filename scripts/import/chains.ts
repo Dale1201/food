@@ -46,6 +46,8 @@ export function validateChainFile(json: unknown, file: string): ChainFile {
     if (!(it.per_serve?.energy_kj > 0)) fail(`${where}: energy_kj required`);
     if (!['official', 'third_party'].includes(it.values_source)) fail(`${where}: values_source`);
     if (!it.source_url?.startsWith('https://')) fail(`${where}: source_url required`);
+    if (it.values_source === 'official' && /calorieking/i.test(it.source_url)) fail(`${where}: CalorieKing values are 'third_party', not 'official'`);
+    if (typeof it.serve_grams_estimated !== 'boolean') fail(`${where}: serve_grams_estimated must be true or false`);
   }
   return c;
 }
