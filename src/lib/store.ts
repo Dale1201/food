@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
-export type StoreKey = 'profile' | 'favourites' | 'recents' | 'compare' | 'day' | 'savedMeals' | 'appearance';
+export type StoreKey = 'profile' | 'favourites' | 'recents' | 'compare' | 'day' | 'savedMeals' | 'goals' | 'appearance';
 export interface SavedFood {
   id: string;
   name: string;

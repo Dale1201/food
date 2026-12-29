@@ -14,6 +14,7 @@ import {
   saveMeal,
   updateItem,
 } from '@/lib/day';
+import { goalProgress, parseGoals } from '@/lib/goals';
 import { useIsClient, useStore } from '@/lib/store';
 import { getFood as queryFood } from '@/lib/queries';
 import { proteinSplit } from '@/lib/protein';
@@ -22,6 +23,7 @@ import { entriesFor, totalsFor } from '@/lib/totals';
 import { useDb, type DbState } from '@/lib/useDb';
 import { toast } from '../Toaster';
 import { DbError, Loading } from '../WithDb';
+import { DayGoals } from './DayGoals';
 import { DayTotals } from './DayTotals';
 import { MealCard } from './MealCard';
 
@@ -37,6 +39,7 @@ export function DayView() {
   const isClient = useIsClient();
   const [day, setDay] = useStore('day', parseDay);
   const [saved, setSaved] = useStore('savedMeals', parseSavedMeals);
+  const [goals] = useStore('goals', parseGoals);
   const [confirmRequested, setConfirmClear] = useState(false);
   const all = MEALS.flatMap((m) => day[m.id]);
   const data = useDb();
@@ -45,6 +48,8 @@ export function DayView() {
   const confirmClear = confirmRequested && dayItemCount(day) > 0;
 
   const totals = totalsFor(entriesFor(all, getFood));
+  // A food that is gone was still eaten, so here it counts as missing data.
+  const progress = goalProgress(goals, entriesFor(all, (id) => getFood(id) ?? undefined));
   const protein = proteinSplit(
     all.flatMap((i) => {
       const f = getFood(i.foodId);
@@ -75,6 +80,7 @@ export function DayView() {
           ))}
       </header>
       {data.status === 'failed' && <DbError message="Couldn't load food details, so there are no totals yet." retry={data.retry} />}
+      <DayGoals progress={progress} foods={data.status} />
       {dayItemCount(day) === 0 && (
         <p className="text-muted">Add foods with + in search, &ldquo;Add to My day&rdquo; on a food page, or the search box in each meal below.</p>
       )}
