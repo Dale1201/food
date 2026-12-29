@@ -1,7 +1,9 @@
+import { conditionBasis, type Condition } from './conditions';
 import type { Db } from './db';
 import { suitsDiet } from './diet';
 import { GAP_FOODS } from './gap-foods';
 import type { Amounts, Candidate } from './gaps';
+import { DEFAULT_SORT, sizeRule, type FastFoodFilters, type FastFoodSort, type LimitKey } from './fast-food';
 import type { NutrientKey } from './nutrients';
 import type { Diet } from './profile';
 import type { ProteinType } from './protein';
@@ -88,12 +90,16 @@ export function getChain(db: Db, slug: string) {
 }
 
 export type Basis = '100g' | 'serve' | '100kcal';
-export interface FindOptions {
-  key: NutrientKey;
-  basis: Basis;
+export const FINDER_LIMIT = 50;
+interface FilterOptions {
   kind?: FoodKind;
   region?: Region;
   limit?: number;
+  conditions?: readonly Condition[];
+}
+export interface FindOptions extends FilterOptions {
+  key: NutrientKey;
+  basis: Basis;
   sort?: 'amount' | 'score';
   minValue?: number;
   proteinType?: ProteinType;
@@ -102,35 +108,109 @@ export interface FinderRow {
   food: FoodSummary;
   value: number;
   quality: Quality;
+  /** One entry per condition, in the same order. */
+  met: { value: number; quality: Quality }[];
+}
+
+const ENERGY_JOIN = "LEFT JOIN food_nutrients e ON e.food_id = f.id AND e.key = 'energy_kj'";
+
+const basisValue = (n: string, basis: Basis) =>
+  ({
+    '100g': `${n}.per_100g`,
+    serve: `${n}.per_100g * p.grams / 100`,
+    '100kcal': `CASE WHEN e.per_100g >= ${MIN_KJ_FOR_DENSITY} THEN ${n}.per_100g / (e.per_100g / 4.184) * 100 END`,
+  })[basis];
+
+// Label values are stored per 100 g, so "3 g per serve" can come back as 2.9999999999999996.
+const bound = ({ op, amount }: Condition) => amount * (op === 'min' ? 1 - 1e-9 : 1 + 1e-9);
+
+// The inner joins drop foods with no value for a conditioned nutrient: missing is not zero.
+function conditionsSql(conditions: readonly Condition[], basis: Basis) {
+  const parts = conditions.map((c, i) => ({ ...c, n: `c${i}`, value: basisValue(`c${i}`, conditionBasis(c.key, basis)) }));
+  return {
+    col: `json_array(${parts.map(({ n, value }) => `json_object('value', ${value}, 'quality', ${n}.quality)`).join(', ')}) AS met`,
+    joins: parts.map(({ n }) => `JOIN food_nutrients ${n} ON ${n}.food_id = f.id AND ${n}.key = @${n}key`).join(' '),
+    where: parts.map(({ n, op, value }) => `AND ${value} ${op === 'min' ? '>=' : '<='} @${n}amount`).join(' '),
+    params: Object.fromEntries(parts.flatMap((c) => [[`${c.n}key`, c.key], [`${c.n}amount`, bound(c)]])),
+  };
 }
 
 export function findHigh(db: Db, o: FindOptions): FinderRow[] {
-  const value = {
-    '100g': 'n.per_100g',
-    serve: 'n.per_100g * p.grams / 100',
-    '100kcal': `CASE WHEN e.per_100g >= ${MIN_KJ_FOR_DENSITY} THEN n.per_100g / (e.per_100g / 4.184) * 100 END`,
-  }[o.basis];
-  const rows = db.all<SummaryRow & { value: number; quality: Quality }>(
-    `SELECT ${SUMMARY_COLS}, ${value} AS value, n.quality AS quality
-      FROM food_nutrients n JOIN foods f ON f.id = n.food_id ${SUMMARY_JOINS}
-      LEFT JOIN food_nutrients e ON e.food_id = f.id AND e.key = 'energy_kj'
+  const c = conditionsSql(o.conditions ?? [], o.basis);
+  const rows = db.all<SummaryRow & { value: number; quality: Quality; met: string }>(
+    `SELECT ${SUMMARY_COLS}, ${basisValue('n', o.basis)} AS value, n.quality AS quality, ${c.col}
+      FROM food_nutrients n JOIN foods f ON f.id = n.food_id ${SUMMARY_JOINS} ${ENERGY_JOIN} ${c.joins}
       WHERE n.key = @key AND n.quality != 'estimated' AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region)
         AND (@ptype IS NULL OR f.protein_type = @ptype)
-        AND value > 0 AND value >= @min ${o.sort === 'score' ? 'AND f.nrf IS NOT NULL' : ''}
+        AND value > 0 AND value >= @min ${o.sort === 'score' ? 'AND f.nrf IS NOT NULL' : ''} ${c.where}
       ORDER BY ${o.sort === 'score' ? 'f.nrf DESC, value DESC' : 'value DESC'} LIMIT @limit`,
-    { key: o.key, kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? 50, min: o.minValue ?? 0, ptype: o.proteinType ?? null },
+    { key: o.key, kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? FINDER_LIMIT, min: o.minValue ?? 0, ptype: o.proteinType ?? null, ...c.params },
   );
-  return rows.map(({ value, quality, ...r }) => ({ food: toSummary(r), value, quality }));
+  return rows.map(({ value, quality, met, ...r }) => ({ food: toSummary(r), value, quality, met: JSON.parse(met) }));
 }
 
-export function findBestOverall(db: Db, o: { kind?: FoodKind; region?: Region; limit?: number }): FinderRow[] {
-  const rows = db.all<SummaryRow>(
-    `SELECT ${SUMMARY_COLS} FROM foods f ${SUMMARY_JOINS}
-      WHERE f.nrf IS NOT NULL AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region)
+export function findBestOverall(db: Db, o: FilterOptions & { basis?: Basis }): FinderRow[] {
+  const c = conditionsSql(o.conditions ?? [], o.basis ?? '100kcal');
+  const rows = db.all<SummaryRow & { met: string }>(
+    `SELECT ${SUMMARY_COLS}, ${c.col} FROM foods f ${SUMMARY_JOINS} ${ENERGY_JOIN} ${c.joins}
+      WHERE f.nrf IS NOT NULL AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region) ${c.where}
       ORDER BY f.nrf DESC LIMIT @limit`,
-    { kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? 50 },
+    { kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? FINDER_LIMIT, ...c.params },
   );
-  return rows.map((r) => ({ food: toSummary(r), value: r.nrf!, quality: 'measured' }));
+  return rows.map(({ met, ...r }) => ({ food: toSummary(r), value: r.nrf!, quality: 'measured', met: JSON.parse(met) }));
+}
+
+export interface FastFoodRow {
+  food: FoodSummary;
+  portion: Portion;
+  /** For the whole portion. Null where the menu item has no value. */
+  amounts: Record<LimitKey, { value: number; quality: Quality } | null>;
+}
+
+// An estimate borrowed from another food cannot show that an item is within a limit, or rank it.
+const known = (key: LimitKey) => `CASE WHEN ${key}Quality != 'estimated' THEN ${key} END`;
+const FAST_FOOD_ORDER: Record<FastFoodSort, string> = {
+  sodium: `${known('sodium')} ASC NULLS LAST`,
+  protein: `${known('protein')} DESC NULLS LAST`,
+  kcal: `${known('kcal')} ASC NULLS LAST`,
+  density: `CASE WHEN energyKjPer100 >= ${MIN_KJ_FOR_DENSITY} THEN ${known('protein')} / kcal END DESC NULLS LAST`,
+};
+
+/** Every fast food item with a size that fits the filters, once each, at the size `sizeRule` picks. */
+export function findFastFood(db: Db, f: FastFoodFilters): FastFoodRow[] {
+  type AmountCols = Record<LimitKey, number | null> & Record<`${LimitKey}Quality`, Quality | null>;
+  // Limits compare rounded amounts, as shown, so 30 g stored as 29.9999 per serve still counts.
+  const rows = db.all<SummaryRow & AmountCols & { label: string; grams: number; isDefault: number }>(
+    `WITH serves AS (
+        SELECT s.food_id, s.label, s.grams, s.is_default AS isDefault, abs(s.grams - usual.grams) AS gap,
+          e.per_100g * s.grams / 418.4 AS kcal, e.quality AS kcalQuality,
+          pr.per_100g * s.grams / 100 AS protein, pr.quality AS proteinQuality,
+          na.per_100g * s.grams / 100 AS sodium, na.quality AS sodiumQuality
+        FROM foods JOIN portions s ON s.food_id = foods.id
+        JOIN portions usual ON usual.food_id = foods.id AND usual.is_default = 1
+        LEFT JOIN food_nutrients e ON e.food_id = foods.id AND e.key = 'energy_kj'
+        LEFT JOIN food_nutrients pr ON pr.food_id = foods.id AND pr.key = 'protein'
+        LEFT JOIN food_nutrients na ON na.food_id = foods.id AND na.key = 'sodium'
+        WHERE foods.kind = 'fast_food' AND (@chain IS NULL OR foods.chain = @chain)
+      ), fits AS (
+        SELECT *, row_number() OVER (PARTITION BY food_id ORDER BY CASE @size WHEN 'largest' THEN -grams ELSE gap END, grams) AS pick
+        FROM serves
+        WHERE (@kcal IS NULL OR round(${known('kcal')}) <= @kcal)
+          AND (@protein IS NULL OR round(${known('protein')}, 1) >= @protein)
+          AND (@sodium IS NULL OR round(${known('sodium')}) <= @sodium)
+      )
+      SELECT ${SUMMARY_COLS}, fits.label, fits.grams, isDefault, kcal, kcalQuality, protein, proteinQuality, sodium, sodiumQuality
+      FROM fits JOIN foods f ON f.id = fits.food_id ${SUMMARY_JOINS}
+      WHERE pick = 1
+      ORDER BY ${FAST_FOOD_ORDER[f.sort ?? DEFAULT_SORT]}, ${known('protein')} DESC NULLS LAST, f.name, f.id`,
+    { kcal: f.kcal ?? null, protein: f.protein ?? null, sodium: f.sodium ?? null, chain: f.chain ?? null, size: sizeRule(f) },
+  );
+  const amount = (value: number | null, quality: Quality | null) => (value !== null && quality ? { value, quality } : null);
+  return rows.map(({ label, grams, isDefault, kcal, kcalQuality, protein, proteinQuality, sodium, sodiumQuality, ...r }) => ({
+    food: toSummary(r),
+    portion: { label, grams, isDefault: isDefault === 1 },
+    amounts: { kcal: amount(kcal, kcalQuality), protein: amount(protein, proteinQuality), sodium: amount(sodium, sodiumQuality) },
+  }));
 }
 
 /** The curated foods that suit the diet, with measured amounts in one serve. */

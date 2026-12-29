@@ -11,8 +11,8 @@ export function addNow(food: { id: string; name: string }, portion: ItemPortion)
   toast(`Added ${food.name} (${portion.label}) to ${MEALS.find((m) => m.id === meal)!.name}`);
 }
 
-export function QuickAdd({ food, className = '' }: { food: FoodSummary; className?: string }) {
-  const { label, grams } = food.defaultPortion ?? { label: '100 g', grams: 100 };
+export function QuickAdd({ food, portion = food.defaultPortion, className = '' }: { food: FoodSummary; portion?: ItemPortion | null; className?: string }) {
+  const { label, grams } = portion ?? { label: '100 g', grams: 100 };
   return (
     <button
       type="button"
