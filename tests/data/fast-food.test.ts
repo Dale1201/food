@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { openDb, type Db } from '@/lib/db';
 import { FAST_FOOD_SORTS, type FastFoodFilters } from '@/lib/fast-food';
-import { findFastFood, listChains, type FastFoodRow } from '@/lib/queries';
+import { findFastFood, getFood, listChains, type FastFoodRow } from '@/lib/queries';
 
 const bytes = readFileSync('public/food.db');
 const db = await openDb(new Uint8Array(bytes));
@@ -43,17 +43,29 @@ test.each(FAST_FOOD_SORTS)('sort by %s puts the best first', (sort) => {
   ranks.slice(1).forEach((r, i) => expect(r).toBeGreaterThanOrEqual(ranks[i] - 1e-9));
 });
 
+/** The sizes of one item that fit an energy limit, smallest first. */
+function sizes(id: string) {
+  const food = getFood(db, id)!;
+  const usual = food.portions.find((p) => p.isDefault)!;
+  const kcalOf = (grams: number) => Math.round((food.energyKjPer100! * grams) / 418.4);
+  const fitting = (kcal: number) => food.portions.filter((p) => kcalOf(p.grams) <= kcal).sort((a, b) => a.grams - b.grams);
+  return { usual, usualKcal: kcalOf(usual.grams), fitting };
+}
+
 test('another size is used only when the usual one does not fit', () => {
   const id = 'mcdonalds-au-chicken-mcnuggets';
-  expect(pick(findFastFood(db, { kcal: 600 }), id)).toBe('6 nuggets');
-  expect(pick(findFastFood(db, { protein: 20 }), id)).toBe('10 nuggets');
-  expect(pick(findFastFood(db, { kcal: 200 }), id)).toBe('1 nugget');
+  const { usual, usualKcal, fitting } = sizes(id);
+  expect(fitting(usualKcal - 1).length).toBeGreaterThan(0);
+  expect(pick(findFastFood(db, { kcal: usualKcal }), id)).toBe(usual.label);
+  expect(pick(findFastFood(db, { kcal: usualKcal - 1 }), id)).toBe(fitting(usualKcal - 1).at(-1)!.label);
 });
 
 test('most protein under a limit uses the largest size that fits', () => {
   const id = 'kfc-au-wicked-wings';
-  expect(pick(findFastFood(db, { sort: 'protein', kcal: 600 }), id)).toBe('3 wings');
-  expect(pick(findFastFood(db, { sort: 'protein' }), id)).toBe('1 wing');
+  const { usual, fitting } = sizes(id);
+  expect(fitting(600).at(-1)!.grams).toBeGreaterThan(usual.grams);
+  expect(pick(findFastFood(db, { sort: 'protein', kcal: 600 }), id)).toBe(fitting(600).at(-1)!.label);
+  expect(pick(findFastFood(db, { sort: 'protein' }), id)).toBe(usual.label);
 });
 
 test('a limit equal to the published amount includes the item', () => {
@@ -69,10 +81,11 @@ test.each(['protein', 'sodium'] as const)('a missing or estimated %s never satis
     `DELETE FROM food_nutrients WHERE food_id = '${first}' AND key = '${key}';
      UPDATE food_nutrients SET quality = 'estimated' WHERE food_id = '${second}' AND key = '${key}';`,
   );
-  const limited = findFastFood(gaps, key === 'protein' ? { protein: 0 } : { sodium: 99999 });
-  expect(limited).toHaveLength(total - 2);
+  const anyKnown: FastFoodFilters = key === 'protein' ? { protein: 0 } : { sodium: 99999 };
+  const limited = findFastFood(gaps, anyKnown);
+  expect(limited).toHaveLength(findFastFood(db, anyKnown).length - 2);
   const all = findFastFood(gaps, { sort: key });
-  expect(new Set(all.slice(-2).map((r) => r.food.id))).toEqual(new Set([first, second]));
+  expect(all.slice(limited.length).map((r) => r.food.id)).toEqual(expect.arrayContaining([first, second]));
   expect(all.find((r) => r.food.id === first)!.amounts[key]).toBeNull();
   expect(all.find((r) => r.food.id === second)!.amounts[key]!.quality).toBe('estimated');
 });

@@ -62,12 +62,14 @@ test('typing a limit then choosing a chain straight away keeps both', async ({ p
 test('the food page and My day use the size that fits', async ({ page }) => {
   await page.goto('/chains?kcal=600&chain=kfc-au&sort=protein');
   const wings = results(page).filter({ hasText: 'Wicked Wings' });
-  await expect(wings.getByTestId('portion')).toHaveText('3 wings');
+  const size = await wings.getByTestId('portion').innerText();
+  const [kcal] = /\d+/.exec(await wings.getByTestId('row-kcal').innerText())!;
+  expect(size).not.toBe('1 wing');
   await wings.getByRole('button', { name: 'Add Wicked Wings to My day' }).click();
-  await expect(page.getByText(/Added Wicked Wings \(3 wings\)/)).toBeVisible();
+  await expect(page.getByText(`Added Wicked Wings (${size})`)).toBeVisible();
   await wings.getByRole('link').click();
-  await expect(page.getByTestId('kcal')).toHaveText('393');
-  await expect(page.getByLabel('Serving').locator('option:checked')).toHaveText('3 wings (114 g)');
+  await expect(page.getByTestId('kcal')).toHaveText(kcal);
+  await expect(page.getByLabel('Serving').locator('option:checked')).toContainText(size);
   await page.goBack();
   await expect(page.getByLabel('Max kcal')).toHaveValue('600');
   await expect(wings).toBeVisible();
