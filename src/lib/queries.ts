@@ -1,8 +1,12 @@
 import type { Db } from './db';
+import { suitsDiet } from './diet';
+import { GAP_FOODS } from './gap-foods';
+import type { Amounts, Candidate } from './gaps';
 import type { NutrientKey } from './nutrients';
+import type { Diet } from './profile';
 import type { ProteinType } from './protein';
 import { normalizeQuery, toFtsQuery } from './search';
-import { MIN_KJ_FOR_DENSITY } from './serving';
+import { MIN_KJ_FOR_DENSITY, scale } from './serving';
 import type { FoodDetail, FoodKind, FoodSummary, NutrientValue, Portion, Quality, Region } from './types';
 
 const SUMMARY_COLS = `
@@ -127,4 +131,24 @@ export function findBestOverall(db: Db, o: { kind?: FoodKind; region?: Region; l
     { kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? 50 },
   );
   return rows.map((r) => ({ food: toSummary(r), value: r.nrf!, quality: 'measured' }));
+}
+
+/** The curated foods that suit the diet, with measured amounts in one serve. */
+export function gapCandidates(db: Db, diet: Diet): Candidate[] {
+  const rows = db.all<{ id: string; name: string; category: string | null; per100: string }>(
+    `SELECT f.id, f.name, f.category, json_group_object(n.key, n.per_100g) AS per100
+      FROM foods f JOIN food_nutrients n ON n.food_id = f.id AND n.quality = 'measured' AND n.key NOT LIKE 'raw:%'
+      WHERE f.region = 'au' AND f.kind != 'fast_food' AND f.name IN (SELECT value FROM json_each(?))
+      GROUP BY f.id`,
+    [JSON.stringify(GAP_FOODS.map((f) => f.name))],
+  );
+  const byName = new Map(rows.map((r) => [r.name, r]));
+  return GAP_FOODS.flatMap(({ name, kind, portion }) => {
+    const row = byName.get(name);
+    if (!row) return [];
+    const per100: Amounts = JSON.parse(row.per100);
+    if (!suitsDiet(diet, { ...row, cholesterol: per100.cholesterol })) return [];
+    const amounts = Object.fromEntries(Object.entries(per100).map(([key, v]) => [key, scale(v, portion.grams)]));
+    return [{ id: row.id, name, kind, portion, amounts }];
+  });
 }
