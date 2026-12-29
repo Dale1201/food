@@ -11,7 +11,7 @@ export function DataSources() {
         </a>
         . Some values are converted, combined or left out. FSANZ does not endorse this app.
       </p>
-      <p>US foods: USDA FoodData Central, SR Legacy (2018). Australian fast food menus: each item links to its source.</p>
+      <p>US foods: USDA FoodData Central, SR Legacy (2018). Australian fast food menus: some come from the chain&apos;s own nutrition guide and some from a 3rd-party database. Each item says which and links to it.</p>
     </section>
   );
 }

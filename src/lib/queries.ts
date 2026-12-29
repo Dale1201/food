@@ -68,8 +68,9 @@ export function getFoods(db: Db, ids: string[]): FoodDetail[] {
 }
 
 export function listChains(db: Db) {
-  return db.all<{ slug: string; name: string; count: number }>(
-    `SELECT c.slug, c.name, count(f.id) AS count FROM chains c JOIN foods f ON f.chain = c.slug
+  return db.all<{ slug: string; name: string; count: number; official: number }>(
+    `SELECT c.slug, c.name, count(f.id) AS count, sum(e.quality = 'official') AS official
+      FROM chains c JOIN foods f ON f.chain = c.slug JOIN food_nutrients e ON e.food_id = f.id AND e.key = 'energy_kj'
       GROUP BY c.slug ORDER BY c.name`,
   );
 }
@@ -78,8 +79,12 @@ export function getChain(db: Db, slug: string) {
   const [c] = db.all<{ slug: string; name: string }>('SELECT slug, name FROM chains WHERE slug = ?', [slug]);
   if (!c) return null;
   const items = db
-    .all<SummaryRow & { category: string | null }>(`SELECT ${SUMMARY_COLS}, f.category FROM foods f ${SUMMARY_JOINS} WHERE f.chain = ? ORDER BY f.category, f.name`, [slug])
-    .map(({ category, ...r }) => ({ ...toSummary(r), category }));
+    .all<SummaryRow & { category: string | null; quality: Quality }>(
+      `SELECT ${SUMMARY_COLS}, f.category, e.quality FROM foods f ${SUMMARY_JOINS}
+        JOIN food_nutrients e ON e.food_id = f.id AND e.key = 'energy_kj' WHERE f.chain = ? ORDER BY f.category, f.name`,
+      [slug],
+    )
+    .map(({ category, quality, ...r }) => ({ ...toSummary(r), category, quality }));
   return { ...c, items };
 }
 

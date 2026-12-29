@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
 import type { Db } from '@/lib/db';
+import { macroSource } from '@/lib/menu';
 import { getFood } from '@/lib/queries';
 import { foodHref } from '@/lib/routes';
 import { forgetFoods } from '@/lib/store';
@@ -56,7 +57,7 @@ function Food({ db, id }: { db: Db; id: string }) {
           )}
           {food.sourceUrl && (
             <p className="mt-1 text-xs text-muted">
-              {food.source === 'chain' ? 'Macros from a 3rd-party nutrition database. ' : ''}
+              {food.source === 'chain' ? `${macroSource(food.nutrients)} ` : ''}
               <a className="underline" href={food.sourceUrl} target="_blank" rel="noreferrer">
                 Source
               </a>
