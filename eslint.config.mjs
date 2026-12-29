@@ -13,7 +13,7 @@ const eslintConfig = defineConfig([
         "error",
         {
           selector:
-            "CallExpression[callee.name='fetch']:not([arguments.0.value=/^\\u002Fapi\\u002F/]):not([arguments.0.quasis.0.value.raw=/^\\u002Fapi\\u002F/])",
+            "CallExpression:matches([callee.name='fetch'], [callee.property.name='fetch']):not([arguments.0.value=/^\\u002Fapi\\u002F/]):not([arguments.0.quasis.0.value.raw=/^\\u002Fapi\\u002F/])",
           message: "The app makes no external network calls at runtime. Fetch a literal /api/... path, or import the data via scripts/fetch-data.ts.",
         },
       ],
@@ -23,10 +23,12 @@ const eslintConfig = defineConfig([
     files: ["src/**/*.{ts,tsx}"],
     ignores: ["src/lib/store.ts", "src/**/*.test.ts"],
     rules: {
-      "no-restricted-globals": ["error", { name: "localStorage", message: "Use useStore/readStore/writeStore from @/lib/store with a parser that survives corrupt data." }],
-      "no-restricted-properties": [
+      "no-restricted-globals": [
         "error",
-        { object: "window", property: "localStorage", message: "Use useStore/readStore/writeStore from @/lib/store with a parser that survives corrupt data." },
+        {
+          globals: [{ name: "localStorage", message: "Use useStore/readStore/writeStore from @/lib/store with a parser that survives corrupt data." }],
+          checkGlobalObject: true,
+        },
       ],
     },
   },
