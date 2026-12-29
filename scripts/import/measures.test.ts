@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { defaultMeasureIndex, isLiquidCategory } from './measures';
+import { defaultMeasureIndex, isLiquidCategory, agreedDensity, usDensity } from './measures';
 
 const m = (d1: string, grams: number) => ({ label: `1 ${d1}`, grams, d1 });
 
@@ -33,4 +33,16 @@ test.each([
   ['Milk, powder, cow, dry', false],
 ])('isLiquidCategory(%j) = %s', (c, want) => {
   expect(isLiquidCategory(c)).toBe(want);
+});
+
+test('densities that disagree are dropped, close ones averaged', () => {
+  expect(agreedDensity([0.58, 1.1])).toBeNull();
+  expect(agreedDensity([1, 1.1])).toBeCloseTo(1.05);
+  expect(agreedDensity([])).toBeNull();
+});
+
+test('US density prefers the biggest measure and ignores weights', () => {
+  expect(usDensity([{ amount: 1, desc: 'tbsp', grams: 16 }, { amount: 0.5, desc: 'cup', grams: 129 }])).toBeCloseTo(1.09, 2);
+  expect(usDensity([{ amount: 3, desc: 'oz', grams: 85 }])).toBeNull();
+  expect(usDensity([{ amount: 1, desc: 'cup, with hulls', grams: 46 }, { amount: 1, desc: 'cup', grams: 140 }])).toBeNull();
 });

@@ -10,6 +10,7 @@
   --accent: light-dark(#2f7a5b, #5fbf94);
   --warn: light-dark(#b45309, #f0a04b);
   --danger: light-dark(#b42318, #f07167);
+  --food: light-dark(#d9a566, #c08d50);
 
   /* Capacitor sets --safe-area-inset-* on Android, where env() can report 0. */
   --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
@@ -36,6 +37,7 @@
   --color-accent: var(--accent);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
+  --color-food: var(--food);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 

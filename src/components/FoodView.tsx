@@ -16,6 +16,7 @@ import { MicroList } from './MicroList';
 import { buildMicroRows } from './micro-rows';
 import { OtherNutrients } from './OtherNutrients';
 import { ServingPicker } from './ServingPicker';
+import { ServingVisual } from './ServingVisual';
 
 export function FoodView({ food }: { food: FoodDetail }) {
   const [profile] = useStore('profile', parseProfile);
@@ -35,6 +36,7 @@ export function FoodView({ food }: { food: FoodDetail }) {
         <ServingPicker portions={food.portions} grams={grams} onChange={(portion, qty) => setSel({ portion, qty })} />
         <AddToDay food={food} portion={sel.portion} qty={sel.qty} />
       </div>
+      <ServingVisual food={food} grams={grams} />
       <MacroCard amounts={amounts} qualities={qualities} warnings={warnings} proteinNote={<ProteinType food={food} />} />
       <MicroList rows={rows} />
       <OtherNutrients amounts={amounts} qualities={qualities} missing={{}} />

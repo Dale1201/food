@@ -40,14 +40,14 @@ export function searchFoods(db: Db, q: string, limit = 30): FoodSummary[] {
 }
 
 export function getFood(db: Db, id: string): FoodDetail | null {
-  const [r] = db.all<SummaryRow & { category: string | null; sourceUrl: string | null; estimateRefId: string | null; estimateName: string | null; estimateUrl: string | null }>(
-    `SELECT ${SUMMARY_COLS}, f.category, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
+  const [r] = db.all<SummaryRow & { category: string | null; density: number | null; sourceUrl: string | null; estimateRefId: string | null; estimateName: string | null; estimateUrl: string | null }>(
+    `SELECT ${SUMMARY_COLS}, f.category, f.density, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
         f.estimate_name AS estimateName, f.estimate_url AS estimateUrl
       FROM foods f ${SUMMARY_JOINS} WHERE f.id = ?`,
     [id],
   );
   if (!r) return null;
-  const { category, sourceUrl, estimateRefId, estimateName, estimateUrl, ...summary } = r;
+  const { category, density, sourceUrl, estimateRefId, estimateName, estimateUrl, ...summary } = r;
   const nutrients = db.all<NutrientValue>('SELECT key, per_100g AS per100, quality FROM food_nutrients WHERE food_id = ?', [id]);
   const portions = db
     .all<Omit<Portion, 'isDefault'> & { isDefault: number }>('SELECT label, grams, is_default AS isDefault FROM portions WHERE food_id = ? ORDER BY sort', [id])
@@ -55,6 +55,7 @@ export function getFood(db: Db, id: string): FoodDetail | null {
   return {
     ...toSummary(summary),
     category,
+    density,
     sourceUrl,
     nutrients,
     portions,

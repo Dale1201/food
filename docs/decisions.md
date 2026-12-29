@@ -29,3 +29,9 @@ Agreed with the user, and not visible from the code alone.
 ## Search ranking
 
 - If a ranking test fails, tune the bm25 weights or the region penalty in `searchFoods`, not the test.
+
+## Serving drawings
+
+- Drawings show how much a serving is; photos will only identify a food, one per food type.
+- Word every size as "about", use Australian measures (20 mL tablespoon, 250 mL cup), and draw nothing when the data cannot support a size.
+- Objects in a drawing share one scale, except counted pieces.
