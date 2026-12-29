@@ -63,6 +63,11 @@ test('meat is a size on a plate, whatever its diced density, unless minced or to
   expect(visualFor(food('Duck, lean flesh', 'Other poultry', null, ['1 drumstick', 94]), 94)?.type).toBe('plate');
 });
 
+test('a strip steak is a cut, stir-fry strips are not', () => {
+  expect(visualFor(food('Beef, strip steaks, lean only, raw', 'Beef Products', null), 150)?.type).toBe('plate');
+  expect(visualFor(food('Beef, stir-fry strips, lean, raw', 'Beef and veal', null), 150)).toBeNull();
+});
+
 test('foods with no usable size draw nothing', () => {
   expect(visualFor(food('Butter chicken', 'Poultry dishes', null), 100)).toBeNull();
   expect(visualFor(food('Pizza, cheese', 'Pizza', 0.5), 100)).toBeNull();

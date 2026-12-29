@@ -27,7 +27,7 @@ const FLESH_DENSITY = 1.05;
 const CUT_CATEGORY =
   /^(beef and veal|lamb and mutton|pork|chicken|other poultry|kangaroo|feathered game|other mammalian game|wild harvested mammalian meat|liver|kidney|fin fish, fresh, frozen|wild caught finfish|smoked fish|eel|tofu and tempeh|(beef|pork|poultry|lamb, veal, and game|finfish and shellfish) products)$/i;
 const NOT_A_CUT =
-  /mince|ground|diced|shredded|strips?\b|crustaceans|mollusks|broth|canned|giblets|bacon|\broe\b|caviar|jellyfish|crackling|chitterlings|separable fat|, (fat|skin)(,|$)/i;
+  /mince|ground|diced|shredded|strips\b|crustaceans|mollusks|broth|canned|giblets|bacon|\broe\b|caviar|jellyfish|crackling|chitterlings|separable fat|, (fat|skin)(,|$)/i;
 const NOT_SCOOPED =
   /bread|burger|sandwich|\bsubs\b|pizza|pastr|pancake|muffin|cake|scone|doughnut|crumpet|biscuit|baked products|\bbars?\b|sushi|dumpling|taco|burrito|egg dishes|crumbed|battered|sausage|frankfurt|bacon|\bham\b|delicatessen|luncheon|comminuted|cone varieties|fast foods/i;
 const PIECE = new RegExp(
