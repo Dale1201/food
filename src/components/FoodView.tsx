@@ -22,9 +22,12 @@ import { ServingVisual } from './ServingVisual';
 
 export function FoodView({ food, initialGrams }: { food: FoodDetail; initialGrams?: number }) {
   const [profile] = useStore('profile', parseProfile);
-  const [serving, setServing] = useState(() =>
-    servingOf(food.portions.find((p) => p.grams === initialGrams) ?? food.portions.find((p) => p.isDefault) ?? { label: '100 g', grams: 100 }),
-  );
+  const [serving, setServing] = useState(() => {
+    const listed = food.portions.find((p) => p.grams === initialGrams);
+    // Menu items come in set sizes, so an unknown one opens at the usual serve.
+    if (initialGrams && !listed && !food.chainName) return servingOfGrams(initialGrams);
+    return servingOf(listed ?? food.portions.find((p) => p.isDefault) ?? { label: '100 g', grams: 100 });
+  });
   const grams = serving.portion.grams * serving.qty;
   const amounts = useMemo(() => amountsFor(food.nutrients, grams), [food, grams]);
   const warnings = useMemo(() => warningsFor(amounts, targetsFor(profile)), [amounts, profile]);

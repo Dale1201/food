@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { Db } from '@/lib/db';
 import { formatAmount, formatPct } from '@/lib/format';
 import { findGaps, suggestFoods, type Fill, type Gap, type Suggestion } from '@/lib/gaps';
@@ -18,6 +18,7 @@ import { NutrientBar } from '../NutrientBar';
 import { addNow } from '../QuickAdd';
 
 const SHOWN_GAPS = 6;
+const DOUBLE_TAP_MS = 500;
 const atLeast = (partial: boolean) => (partial ? '≥ ' : '');
 
 function GapRow({ gap }: { gap: Gap }) {
@@ -45,7 +46,7 @@ function FillChip({ fill }: { fill: Fill }) {
       <span className="mr-1 whitespace-nowrap tabular-nums text-muted">
         {atLeast(fill.partial)}
         {formatPct(fill.from)} <span aria-hidden>→</span>
-        <span className="sr-only">to</span> <span className="font-medium text-accent">{fill.to > 1.005 ? '100%+' : formatPct(fill.to)}</span>
+        <span className="sr-only">to</span> <span className="font-medium text-accent">{fill.to > 1.005 ? '100%+' : `${atLeast(fill.partial)}${formatPct(fill.to)}`}</span>
       </span>
       {fill.quality !== 'measured' && <Badge kind={fill.quality} />}
     </li>
@@ -53,12 +54,13 @@ function FillChip({ fill }: { fill: Fill }) {
 }
 
 function SuggestionRow({ food, fills, onAdd }: Suggestion & { onAdd: () => void }) {
+  const lastAdd = useRef(-Infinity);
   const kj = food.amounts.energy_kj;
   const grams = `${Math.round(food.portion.grams)} g`;
   return (
     <li className="flex items-center gap-3 py-3" data-testid="gap-food">
       <div key={food.id} className="min-w-0 flex-1 transition-opacity duration-300 starting:opacity-0">
-        <Link href={foodHref(food.id)} className="block text-sm hover:underline">
+        <Link href={foodHref(food.id, food.portion.grams)} className="block text-sm hover:underline">
           {food.name}
         </Link>
         <p className="mt-0.5 text-xs tabular-nums text-muted">
@@ -73,7 +75,11 @@ function SuggestionRow({ food, fills, onAdd }: Suggestion & { onAdd: () => void 
       <button
         type="button"
         // Another food takes this row after a tap, so the second tap of a double tap must not add it.
-        onClick={(e) => e.detail < 2 && onAdd()}
+        onClick={(e) => {
+          if (e.timeStamp - lastAdd.current < DOUBLE_TAP_MS) return;
+          lastAdd.current = e.timeStamp;
+          onAdd();
+        }}
         aria-label={`Add ${food.name} to My day`}
         className="shrink-0 rounded-md border border-line px-3 py-1.5 text-sm hover:border-accent hover:text-accent"
       >
