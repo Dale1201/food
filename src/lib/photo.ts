@@ -17,7 +17,7 @@ const FAST_FOOD: readonly Rule[] = [
   ['pizza-pepperoni', /pepperoni pizza/i],
   ['pizza-hawaiian', /hawaiian pizza/i],
   ['pizza-supreme', /supreme pizza/i],
-  ['pizza-pepperoni', /meatlovers/i],
+  [null, /meatlovers|\btacos$|sweet potato|dirty fries/i],
   ['pizza-cheese', /cheese pizza/i],
   ['garlic-bread', /^garlic bread/i],
   [null, /burrito bowl/i],

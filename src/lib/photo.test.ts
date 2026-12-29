@@ -56,6 +56,8 @@ test('fast food goes by the item name, and is unsure about the rest', () => {
   expect(item('Big Mac')).toBe('cheeseburger');
   expect(item('Fries (medium)')).toBe('chips');
   expect(item('Veggie Delite 6 inch')).toBeNull();
+  expect(item('Cheeseburger Tacos')).toBeNull();
+  expect(item('Sweet Potato Fries')).toBeNull();
 });
 
 test('a food without a category has no photo', () => {
