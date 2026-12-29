@@ -5,7 +5,7 @@ import { useEffect, useMemo } from 'react';
 import type { Db } from '@/lib/db';
 import { getFood } from '@/lib/queries';
 import { foodHref } from '@/lib/routes';
-import { parseSavedList, readStore, writeStore } from '@/lib/store';
+import { forgetFoods } from '@/lib/store';
 import { Badge } from './Badge';
 import { FoodActions } from './FoodActions';
 import { FoodView } from './FoodView';
@@ -18,12 +18,7 @@ export function FoodPage() {
 }
 
 function MissingFood({ id }: { id: string }) {
-  useEffect(() => {
-    for (const key of ['favourites', 'recents', 'compare'] as const) {
-      const saved = readStore(key, parseSavedList);
-      if (saved.some((f) => f.id === id)) writeStore(key, saved.filter((f) => f.id !== id));
-    }
-  }, [id]);
+  useEffect(() => forgetFoods([id]), [id]);
   return <NotFound message="That food does not exist." href="/" link="Back to search" />;
 }
 

@@ -4,7 +4,7 @@ import { useEffect, useMemo } from 'react';
 import type { Db } from '@/lib/db';
 import { getFoods } from '@/lib/queries';
 import { compareHref } from '@/lib/routes';
-import { parseSavedList, readStore } from '@/lib/store';
+import { forgetFoods, parseSavedList, readStore } from '@/lib/store';
 import { CompareView } from './CompareView';
 import { WithDb } from './WithDb';
 
@@ -15,7 +15,9 @@ export function ComparePage() {
 
 function Comparison({ db, ids }: { db: Db; ids: string }) {
   const router = useRouter();
-  const foods = useMemo(() => getFoods(db, ids.split(',').filter(Boolean).slice(0, 4)), [db, ids]);
+  const wanted = useMemo(() => ids.split(',').filter(Boolean).slice(0, 4), [ids]);
+  const foods = useMemo(() => getFoods(db, wanted), [db, wanted]);
+  useEffect(() => forgetFoods(wanted.filter((id) => !foods.some((f) => f.id === id))), [wanted, foods]);
   useEffect(() => {
     if (ids) return;
     const saved = readStore('compare', parseSavedList).map((f) => f.id);

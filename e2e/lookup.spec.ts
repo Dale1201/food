@@ -260,3 +260,13 @@ test('opening a saved food that no longer exists clears it from the saved lists'
   await expect(page.getByRole('link', { name: 'Gone burger' })).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem('food:compare'))).not.toContain('Gone burger');
 });
+
+test('compare forgets saved foods that no longer exist', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() =>
+    localStorage.setItem('food:compare', JSON.stringify([{ id: 'usda-170320', name: 'Gone burger' }, { id: 'kfc-au-wicked-wings', name: 'Wicked Wings' }])),
+  );
+  await page.goto('/compare');
+  await expect(page.getByRole('columnheader', { name: /Wicked Wings/ })).toBeVisible();
+  await expect(page.getByRole('navigation').getByRole('link', { name: /Compare/ })).toHaveText('Compare (1)');
+});
