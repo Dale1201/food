@@ -3,7 +3,9 @@ const STYLES = {
   ausnut: ['AUSNUT', 'bg-accent/10 text-accent'],
   usda: ['USDA (US)', 'bg-line text-muted'],
   chain: ['AU menu', 'bg-accent/10 text-accent'],
+  custom: ['Your food', 'bg-food/25 text-ink'],
   official: ['official', 'bg-accent/10 text-accent'],
+  label: ['label', 'bg-food/25 text-ink'],
   reported: ['3rd-party', 'bg-line text-muted'],
   estimated: ['estimated', 'bg-warn/15 text-warn'],
 } as const;

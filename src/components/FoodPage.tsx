@@ -7,14 +7,17 @@ import { getFood } from '@/lib/queries';
 import { foodHref } from '@/lib/routes';
 import { forgetFoods } from '@/lib/store';
 import { Badge } from './Badge';
+import { CustomFoodNote } from './CustomFoodNote';
 import { FoodActions } from './FoodActions';
 import { FoodView } from './FoodView';
 import { NotFound } from './NotFound';
 import { WithDb } from './WithDb';
 
 export function FoodPage() {
-  const id = useSearchParams().get('id') ?? '';
-  return <WithDb>{(db) => <Food key={id} db={db} id={id} />}</WithDb>;
+  const params = useSearchParams();
+  const id = params.get('id') ?? '';
+  const grams = Number(params.get('g'));
+  return <WithDb>{(db) => <Food key={`${id}:${grams}`} db={db} id={id} grams={grams} />}</WithDb>;
 }
 
 function MissingFood({ id }: { id: string }) {
@@ -22,7 +25,7 @@ function MissingFood({ id }: { id: string }) {
   return <NotFound message="That food does not exist." href="/" link="Back to search" />;
 }
 
-function Food({ db, id }: { db: Db; id: string }) {
+function Food({ db, id, grams }: { db: Db; id: string; grams: number }) {
   const food = useMemo(() => getFood(db, id), [db, id]);
   if (!food) return <MissingFood id={id} />;
   return (
@@ -62,10 +65,11 @@ function Food({ db, id }: { db: Db; id: string }) {
               </a>
             </p>
           )}
+          {food.source === 'custom' && <CustomFoodNote id={food.id} />}
         </div>
         <FoodActions id={food.id} name={food.name} />
       </header>
-      <FoodView food={food} />
+      <FoodView db={db} food={food} initialGrams={grams} />
     </article>
   );
 }

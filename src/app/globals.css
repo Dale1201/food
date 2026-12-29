@@ -44,6 +44,7 @@
 body {
   background: var(--bg);
   color: var(--ink);
+  overflow-wrap: break-word;
   padding: 0 var(--safe-right) calc(var(--safe-bottom) + var(--tab-bar)) var(--safe-left);
 }
 

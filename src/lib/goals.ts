@@ -20,8 +20,8 @@ export function parseGoals(raw: unknown): Goals {
   return goals;
 }
 
-/** People read and type energy in kcal; the stored goal is in kJ. */
-export const shownAmount = (key: GoalKey, stored: number) => (key === 'energy_kj' ? kcal(stored) : stored);
+/** People read and type energy in kcal; the stored amount is in kJ. */
+export const shownAmount = (key: NutrientKey, stored: number) => (key === 'energy_kj' ? kcal(stored) : stored);
 
 export function parseGoalInput(key: GoalKey, input: string): number | null {
   const s = input.trim();
