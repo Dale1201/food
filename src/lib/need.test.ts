@@ -105,3 +105,9 @@ test('an upper limit with no data is reported, vitamin A by its retinol', () => 
   const all = food({ vit_a: 100, vit_b6: 0, vit_d: 0, vit_e: 0, calcium: 0, iron: 0, phosphorus: 0, zinc: 0, selenium: 0, copper: 0, molybdenum: 0 });
   expect(uncheckedLimits(all, DEFAULT_PROFILE)).toEqual(['vit_a', 'iodine']);
 });
+
+test('an unrealistic amount names every limit it passes, and the serving stays the same', () => {
+  // 4,000 g for the iron. Sat fat passes at 480 g and sodium at 2,000 g, both under the amount but only one under 1 kg.
+  const n = needFor(food({ iron: 0.2, sat_fat: 5, sodium: 100 }), 'iron', DEFAULT_PROFILE);
+  expect(n).toMatchObject({ kind: 'too_much', grams: 4000, limits: [{ key: 'sat_fat' }, { key: 'sodium' }], serving: { grams: 100 } });
+});
