@@ -23,6 +23,7 @@ Agreed with the user, and not visible from the code alone.
 - Show trans fat, added sugars, omega-6, cholesterol, caffeine, alcohol and water under "Other nutrients", always in that order and without a % of target.
 - Estimated values for fast food scale with energy, except water.
   Water takes up what the scaled food leaves, because a lighter item holds more of it.
+- The "High in" list leaves out foods that contain none of the chosen nutrient.
 - Density grades use a fixed reference adult, so they do not change with the viewer's profile.
 
 ## Search ranking

@@ -93,8 +93,9 @@ function Results({ db }: { db: Db }) {
       {form}
       {sort === 'score' && (
         <p className="text-sm text-muted">
-          Foods with at least 10% of an average adult&apos;s daily {def.name.toLowerCase()} ({formatAmount(minValue)} {formatUnit(def.unit)}{' '}
-          {BASIS_LABEL[basis]}), best overall grade first.
+          {ref
+            ? `Foods with at least 10% of an average adult's daily ${def.name.toLowerCase()} (${formatAmount(minValue)} ${formatUnit(def.unit)} ${BASIS_LABEL[basis]}), best overall grade first.`
+            : `Foods containing ${title}, best overall grade first.`}
         </p>
       )}
       <Rows
@@ -114,7 +115,7 @@ function Results({ db }: { db: Db }) {
       />
       {nutrientRows.length === 0 && (
         <p className="text-muted">
-          No foods have measured {title} values with these filters.
+          No foods have a measured amount of {title} with these filters.
           {region === 'au' && kind !== 'fast_food' && ' Australian data does not report every nutrient; try US data.'}
         </p>
       )}
