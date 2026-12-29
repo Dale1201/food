@@ -233,7 +233,7 @@ test('the FSANZ licence credit is on the Profile page', async ({ page }) => {
 
 test('fast food is Australian only; estimates link out to their US source', async ({ page }) => {
   await page.goto('/chains');
-  await expect(page.getByRole('main').getByRole('link')).toHaveCount(6);
+  await expect(page.getByRole('main').getByRole('link')).toHaveCount(9);
   await expect(page.getByText(/US menus|\(US\)/)).toHaveCount(0);
   await page.goto('/food?id=mcdonalds-au-cheeseburger');
   await expect(page.getByRole('link', { name: "McDONALD'S, Cheeseburger (US data)" })).toHaveAttribute('href', /fdc\.nal\.usda\.gov/);

@@ -1,0 +1,562 @@
+{
+  "slug": "bettys-burgers-au",
+  "name": "Betty's Burgers",
+  "aliases": [
+    "bettys",
+    "bettys burgers",
+    "betty"
+  ],
+  "items": [
+    {
+      "slug": "bare-betty",
+      "name": "Bare Betty",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 serve",
+        "grams": 170
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1355,
+        "protein": 24.7,
+        "fat": 21,
+        "sat_fat": 8.45,
+        "carbs": 9.18,
+        "sugars": 6.3,
+        "sodium": 627
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F007757",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bettys-classic",
+      "name": "Betty's Classic",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 240
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2345,
+        "protein": 33,
+        "fat": 34,
+        "sat_fat": 8.9,
+        "carbs": 38,
+        "sugars": 6.8,
+        "sodium": 580
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F004357",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bettys-classic-vegan",
+      "name": "Betty's Classic Vegan",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 330
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3455,
+        "protein": 20.2,
+        "fat": 48.5,
+        "sat_fat": 3.4,
+        "carbs": 91.68,
+        "sugars": 4.07,
+        "sodium": 1420
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F010498",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bettys-deluxe",
+      "name": "Betty's Deluxe",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 265
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2658,
+        "protein": 40,
+        "fat": 35.5,
+        "sat_fat": 10.3,
+        "carbs": 49,
+        "sugars": 5.85,
+        "sodium": 1650
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F004356",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bettys-double",
+      "name": "Betty's Double",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 340
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3481,
+        "protein": 61.34,
+        "fat": 46.4,
+        "sat_fat": 20,
+        "carbs": 47.78,
+        "sugars": 3.52,
+        "sodium": 2166
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "usda-173320",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "cheeseburger",
+      "name": "Cheeseburger",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 170
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1643,
+        "protein": 21.27,
+        "fat": 15.32,
+        "sat_fat": 5.36,
+        "carbs": 39.91,
+        "sugars": 6.82
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F004358",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "noosa-classic-surf",
+      "name": "Noosa Classic Surf",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 290
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2842,
+        "protein": 44.5,
+        "fat": 40.75,
+        "sat_fat": 8,
+        "carbs": 40,
+        "sugars": 10,
+        "sodium": 1630
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F004357",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "shroom-burger",
+      "name": "Shroom Burger",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 295
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2538,
+        "protein": 21.75,
+        "fat": 26.6,
+        "sat_fat": 7,
+        "carbs": 82,
+        "sugars": 7.2,
+        "sodium": 1430
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F009444",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "crispy-chicken",
+      "name": "Crispy Chicken",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 225
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2406,
+        "protein": 31.7,
+        "fat": 31.18,
+        "sat_fat": 1.2,
+        "carbs": 48.12,
+        "sugars": 8,
+        "sodium": 1050
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F002544",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "crispy-chicken-supreme",
+      "name": "Crispy Chicken Supreme",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 280
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2715,
+        "protein": 43.52,
+        "fat": 39.65,
+        "sat_fat": 6.8,
+        "carbs": 37.72,
+        "sugars": 8.8,
+        "sodium": 1640
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F002543",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grilled-chicken-supreme",
+      "name": "Grilled Chicken Supreme",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 290
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2881,
+        "protein": 41.75,
+        "fat": 30.5,
+        "sat_fat": 1.8,
+        "carbs": 47.5,
+        "sugars": 7.47,
+        "sodium": 1769
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F002536",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "grilled-chicken-bare",
+      "name": "Grilled Chicken Bare",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 serve",
+        "grams": 175
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1214,
+        "protein": 31.5,
+        "fat": 15.34,
+        "sat_fat": 6.37,
+        "carbs": 6.51,
+        "sugars": 4.22,
+        "sodium": 1071
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F007762",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "spicy-chicken",
+      "name": "Spicy Chicken",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 290
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3131,
+        "protein": 45.2,
+        "fat": 37,
+        "sat_fat": 10.2,
+        "carbs": 54.84,
+        "sugars": 10.46,
+        "sodium": 1785
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F002543",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "spicy-grilled-chicken",
+      "name": "Spicy Grilled Chicken",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 290
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2773,
+        "protein": 45.35,
+        "fat": 18.5,
+        "sat_fat": 2.8,
+        "carbs": 65,
+        "sugars": 10.5,
+        "sodium": 670
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F002537",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "crispy-chicken-strips",
+      "name": "Crispy Chicken Strips",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 serve (5 strips)",
+        "grams": 200
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2192,
+        "protein": 46.8,
+        "fat": 25.8,
+        "sat_fat": 3.8,
+        "carbs": 26,
+        "sugars": 7.8,
+        "sodium": 1874
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "usda-173321",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "snack-wrap",
+      "name": "Snack Wrap",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 wrap",
+        "grams": 100
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 963,
+        "protein": 10.3,
+        "fat": 11.5,
+        "sat_fat": 2.65,
+        "carbs": 24.6,
+        "sugars": 1.8,
+        "sodium": 566
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F002564",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "salmon-bowl",
+      "name": "Salmon Bowl",
+      "category": "Bowls",
+      "serve": {
+        "label": "1 bowl",
+        "grams": 265
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1726,
+        "protein": 23.79,
+        "fat": 28.35,
+        "sat_fat": 6.38,
+        "carbs": 14.84,
+        "sugars": 7.42,
+        "sodium": 440
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F007771",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "calamari",
+      "name": "Calamari",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve",
+        "grams": 85
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 796,
+        "protein": 13.77,
+        "fat": 10.79,
+        "sat_fat": 1.44,
+        "carbs": 9.52,
+        "sugars": 0.48,
+        "sodium": 450
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F008822",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "fries",
+      "name": "Fries",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve",
+        "grams": 155
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1615,
+        "protein": 4.91,
+        "fat": 18.44,
+        "sat_fat": 1.72,
+        "carbs": 49.75,
+        "sugars": 2.79,
+        "sodium": 547
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F007236",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "onion-rings",
+      "name": "Onion Rings",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve",
+        "grams": 100
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1577,
+        "protein": 3.41,
+        "fat": 27.2,
+        "sat_fat": 3.5,
+        "carbs": 30.1,
+        "sugars": 5.9,
+        "sodium": 596
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "usda-170697",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "frickles",
+      "name": "Frickles (fried pickles)",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve",
+        "grams": 100
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 715,
+        "protein": 1,
+        "fat": 11,
+        "sat_fat": 2,
+        "carbs": 17,
+        "sugars": 14,
+        "sodium": 466
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "fsanz-F004206",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "vanilla-shake",
+      "name": "Vanilla Thick Shake",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 shake",
+        "grams": 370
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2810,
+        "protein": 17.02,
+        "fat": 32.19,
+        "sat_fat": 22.94,
+        "carbs": 66.97,
+        "sugars": 66.23,
+        "sodium": 181.3
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "usda-170884",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "hazelnut-choc-shake",
+      "name": "Hazelnut Choc Thick Shake",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 shake",
+        "grams": 370
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2750,
+        "protein": 19.59,
+        "fat": 28.8,
+        "sat_fat": 9.89,
+        "carbs": 86.5,
+        "sugars": 65.7,
+        "sodium": 185
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "usda-170883",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "strawberry-cheesecake-shake",
+      "name": "Strawberry Cheesecake Thick Shake",
+      "category": "Drinks",
+      "serve": {
+        "label": "1 shake",
+        "grams": 370
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2628,
+        "protein": 15.5,
+        "fat": 27.5,
+        "sat_fat": 12.95,
+        "carbs": 87.2,
+        "sugars": 71.175,
+        "sodium": 178.85
+      },
+      "values_source": "official",
+      "source_url": "https://d39lx4ijfcfzcm.cloudfront.net/web-assets/6a2a2a76c6ba10b19526ac4d96959f6e/bb-nutritional-information-nov26-1.pdf",
+      "estimate_from": "usda-175102",
+      "serve_grams_estimated": false
+    }
+  ]
+}
