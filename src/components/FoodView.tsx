@@ -18,10 +18,10 @@ import { OtherNutrients } from './OtherNutrients';
 import { ServingPicker } from './ServingPicker';
 import { ServingVisual } from './ServingVisual';
 
-export function FoodView({ food }: { food: FoodDetail }) {
+export function FoodView({ food, initialGrams }: { food: FoodDetail; initialGrams?: number }) {
   const [profile] = useStore('profile', parseProfile);
   const [sel, setSel] = useState<{ portion: ItemPortion; qty: number }>(() => {
-    const p = food.portions.find((x) => x.isDefault);
+    const p = food.portions.find((x) => x.grams === initialGrams) ?? food.portions.find((x) => x.isDefault);
     return { portion: p ? { label: p.label, grams: p.grams } : { label: '100 g', grams: 100 }, qty: 1 };
   });
   const grams = sel.portion.grams * sel.qty;

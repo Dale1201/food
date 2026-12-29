@@ -1,13 +1,13 @@
 'use client';
-import { addItem, MEALS, mealForHour, newItem, parseDay } from '@/lib/day';
+import { addItem, MEALS, mealForHour, newItem, parseDay, type ItemPortion } from '@/lib/day';
 import { readStore, writeStore } from '@/lib/store';
 import type { FoodSummary } from '@/lib/types';
 import { toast } from './Toaster';
 
-export function QuickAdd({ food, className = '' }: { food: FoodSummary; className?: string }) {
+export function QuickAdd({ food, portion: size = food.defaultPortion, className = '' }: { food: FoodSummary; portion?: ItemPortion | null; className?: string }) {
   const add = () => {
     const meal = mealForHour(new Date().getHours());
-    const portion = food.defaultPortion ? { label: food.defaultPortion.label, grams: food.defaultPortion.grams } : { label: '100 g', grams: 100 };
+    const portion = size ? { label: size.label, grams: size.grams } : { label: '100 g', grams: 100 };
     writeStore('day', addItem(readStore('day', parseDay), meal, newItem(food, portion)));
     toast(`Added ${food.name} (${portion.label}) to ${MEALS.find((m) => m.id === meal)!.name}`);
   };
