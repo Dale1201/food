@@ -81,7 +81,7 @@ function plantGroup(category: string, name: string): PlantGroup | null {
   if (/legume|pulse|\bbeans?\b|\bpeas\b/i.test(category)) return /peanut/i.test(name) ? 'nuts' : 'legume';
   if (/grain|cereal|bread|biscuit|\brice\b|pasta|noodle|flour|corn|cake|pastry|doughnut|baked products/i.test(category)) return 'grain';
   if (/\bnuts?\b|seed|peanut/i.test(category)) return 'nuts';
-  return /vegetable|potato|^sides$/i.test(category) ? 'vegetable' : null;
+  return /vegetable|potato|^(broccoli|carrots|mushrooms|onion|pumpkin|sprouts|squash|tomato( products)?$|sides$)/i.test(category) ? 'vegetable' : null;
 }
 
 /** What each group is usually short on; vegetables vary. */
