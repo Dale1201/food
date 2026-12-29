@@ -8,6 +8,7 @@ const SAVED = {
   goals: { energy_kj: 8368, protein: 120 },
   favourites: [food('usda-171265', 'Milk'), food('kfc-au-wicked-wings', 'Wicked Wings')],
   savedMeals: [{ id: 'm', name: 'Usual lunch', items: [item] }],
+  customFoods: [{ id: 'custom-1', name: 'Muesli bar', basis: '100', serving: { amount: 40, unit: 'g' }, energy: { amount: 1700, unit: 'kJ' }, nutrients: { protein: 8, sugars: 0 } }],
   day: { breakfast: [], lunch: [item], dinner: [], snacks: [] },
   appearance: 'dark',
 };
@@ -42,7 +43,7 @@ test('save a backup, clear the browser, then restore it', async ({ page }) => {
   await seed(page, {});
   await choose(page, file, download.suggestedFilename());
   const confirm = page.getByRole('group', { name: 'Replace the data on this device?' });
-  await expect(confirm).toContainText('Profile, 2 daily goals, 2 favourites, 1 saved meal, 1 food in My day and appearance setting.');
+  await expect(confirm).toContainText('Profile, 2 daily goals, 2 favourites, 1 saved meal, 1 food of your own, 1 food in My day and appearance setting.');
   await expect(confirm).toContainText('Nothing saved.');
   expect(await stored(page)).toEqual({});
   await confirm.getByRole('button', { name: 'Replace my data' }).click();

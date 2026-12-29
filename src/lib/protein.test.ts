@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { aminoScore, proteinSplit, typicalProteinType, type EaaProfile } from './protein';
+import { aminoScore, formatEaaProfile, mixtureScore, parseEaaProfile, proteinSplit, typicalProteinType, type EaaProfile } from './protein';
 
 // mg of amino acid per g protein
 const beef: EaaProfile = { his: 34, ile: 46, leu: 80, lys: 50, saa: 38, aaa: 80, thr: 44, trp: 11, val: 50 };
@@ -23,6 +23,31 @@ test('lentils are just under the adult pattern for methionine but within toleran
 test('a profile below 90% of the pattern is incomplete', () => {
   expect(aminoScore({ ...beef, val: 39 * 0.89 }).complete).toBe(false);
   expect(aminoScore({ ...beef, val: 39 * 0.9 }).complete).toBe(true);
+});
+
+test('a mixture weighs each profile by its grams of protein', () => {
+  // Lysine: (10 x 26 + 5 x 70) / 15 = 40.67 mg/g, against 45 in the pattern.
+  const enough = mixtureScore([{ profile: wheat, protein: 10 }, { profile: lentil, protein: 5 }]);
+  expect(enough).toMatchObject({ complete: true, weakest: 'lys' });
+  expect(enough.score).toBeCloseTo(610 / 15 / 45);
+  // Lysine: (10 x 26 + 4 x 70) / 14 = 38.57 mg/g.
+  const short = mixtureScore([{ profile: wheat, protein: 10 }, { profile: lentil, protein: 4 }]);
+  expect(short).toMatchObject({ complete: false, weakest: 'lys' });
+  expect(short.score).toBeCloseTo(540 / 14 / 45);
+});
+
+test('two foods short on the same amino acid stay incomplete', () => {
+  expect(mixtureScore([{ profile: wheat, protein: 10 }, { profile: wheat, protein: 50 }]).score).toBeCloseTo(26 / 45);
+});
+
+test('a profile survives being stored, to one decimal place', () => {
+  const stored = formatEaaProfile({ ...beef, trp: 11.26 });
+  expect(stored).toBe('34,46,80,50,38,80,44,11.3,50');
+  expect(parseEaaProfile(stored)).toEqual({ ...beef, trp: 11.3 });
+});
+
+test.each([null, '', '1,2,3', '34,46,80,50,38,80,44,x,50', '34,46,80,50,38,80,44,,50'])('a stored profile of %j is no profile', (stored) => {
+  expect(parseEaaProfile(stored)).toBeNull();
 });
 
 test.each([

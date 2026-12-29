@@ -11,8 +11,10 @@ const HIGH_IN: NutrientKey[] = ['sodium', 'sat_fat', 'sugars'];
 // The vitamin A upper limit covers preformed retinol only; beta-carotene has none.
 const UL_BASIS: Partial<Record<NutrientKey, NutrientKey>> = { vit_a: 'retinol' };
 
+export const ulKey = (key: NutrientKey): NutrientKey => UL_BASIS[key] ?? key;
+
 export function ulAmount(key: NutrientKey, amounts: Partial<Record<NutrientKey, number>>): number | undefined {
-  return amounts[UL_BASIS[key] ?? key];
+  return amounts[ulKey(key)];
 }
 
 export function warningsFor(amounts: Partial<Record<NutrientKey, number>>, targets: Targets, highFraction = 1 / 3): Warning[] {

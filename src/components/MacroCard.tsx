@@ -6,6 +6,22 @@ import type { Warning } from '@/lib/warnings';
 
 const HIGH_LABEL: Partial<Record<NutrientKey, string>> = { sodium: 'sodium', sat_fat: 'saturated fat', sugars: 'sugar' };
 
+const MARKS: Partial<Record<Quality, [text: string, cls: string, title: string]>> = {
+  estimated: ['est.', 'text-warn', 'Estimated from a similar food'],
+  label: ['label', 'text-muted', 'Typed in from a packet label'],
+};
+
+function Mark({ quality }: { quality: Quality | undefined }) {
+  const mark = quality && MARKS[quality];
+  if (!mark) return null;
+  const [text, cls, title] = mark;
+  return (
+    <span className={`inline-block whitespace-nowrap align-middle text-[11px] ${cls}`} title={title}>
+      {text}
+    </span>
+  );
+}
+
 const CELLS: [string, NutrientKey][] = [
   ['Protein', 'protein'],
   ['Carbs', 'carbs'],
@@ -29,11 +45,10 @@ export function MacroCard({
   missing?: Partial<Record<NutrientKey, number>>;
   proteinNote?: React.ReactNode;
 }) {
-  const p = amounts.protein ?? 0;
-  const c = amounts.carbs ?? 0;
-  const f = amounts.fat ?? 0;
-  const total = p * 17 + c * 17 + f * 37;
-  const split = total > 0 ? [p * 17, c * 17, f * 37].map((e) => (e / total) * 100) : null;
+  const { protein: p, carbs: c, fat: f } = amounts;
+  const known = p !== undefined && c !== undefined && f !== undefined;
+  const total = known ? p * 17 + c * 17 + f * 37 : 0;
+  const split = known && total > 0 ? [p * 17, c * 17, f * 37].map((e) => (e / total) * 100) : null;
   return (
     <section className="rounded-lg border border-line bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline gap-x-2">
@@ -42,6 +57,7 @@ export function MacroCard({
         </span>
         <span className="text-muted">kcal</span>
         {amounts.energy_kj !== undefined && <span className="ml-2 text-sm text-muted">{formatAmount(amounts.energy_kj)} kJ</span>}
+        <Mark quality={qualities.energy_kj} />
         {missing.energy_kj ? (
           <span className="ml-2 text-xs text-muted">
             ({missing.energy_kj} item{missing.energy_kj > 1 ? 's' : ''} no data)
@@ -67,18 +83,16 @@ export function MacroCard({
           <div key={key}>
             <dt className="text-xs text-muted">{label}</dt>
             <dd className="text-lg tabular-nums">
-              {amounts[key] === undefined ? '-' : `${missing[key] ? '≥ ' : ''}${formatAmount(amounts[key]!)} ${NUTRIENT_BY_KEY[key].unit}`}
+              <span className="mr-1.5 whitespace-nowrap">
+                {amounts[key] === undefined ? '-' : `${missing[key] ? '≥ ' : ''}${formatAmount(amounts[key]!)} ${NUTRIENT_BY_KEY[key].unit}`}
+              </span>
+              <Mark quality={qualities[key]} />
               {key === 'protein' && proteinNote}
               {missing[key] ? (
                 <span className="block text-[11px] text-muted">
                   {missing[key]} item{missing[key]! > 1 ? 's' : ''} no data
                 </span>
               ) : null}
-              {qualities[key] === 'estimated' && (
-                <span className="ml-1.5 align-middle text-[11px] text-warn" title="Estimated from a similar food">
-                  est.
-                </span>
-              )}
             </dd>
           </div>
         ))}

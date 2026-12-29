@@ -13,3 +13,6 @@ export function formatPct(fraction: number): string {
 export function formatUnit(unit: string): string {
   return unit === 'ug' ? 'µg' : unit;
 }
+
+/** A nutrient name inside a sentence: "Vitamin B12" becomes "vitamin B12". */
+export const inSentence = (name: string) => name.charAt(0).toLowerCase() + name.slice(1);

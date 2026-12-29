@@ -1,4 +1,5 @@
 import { parseAppearance } from './appearance';
+import { parseCustomFoods } from './custom-foods';
 import { dayItemCount, parseDay, parseSavedMeals } from './day';
 import { parseGoals } from './goals';
 import { parseProfile } from './profile';
@@ -30,6 +31,7 @@ const STORES: Record<StoreKey, StoreEntry> = {
   goals: entry('daily goals', parseGoals, (g) => count(Object.keys(g).length, 'daily goal', 'daily goals')),
   favourites: entry('favourites', parseSavedList, (l) => count(l.length, 'favourite', 'favourites')),
   savedMeals: entry('saved meals', parseSavedMeals, (l) => count(l.length, 'saved meal', 'saved meals')),
+  customFoods: entry('own foods', parseCustomFoods, (l) => count(l.length, 'food of your own', 'foods of your own')),
   day: entry('My day', parseDay, (d) => count(dayItemCount(d), 'food in My day', 'foods in My day')),
   compare: entry('compare list', parseSavedList, (l) => count(l.length, 'food to compare', 'foods to compare')),
   recents: entry('recent foods', parseSavedList, (l) => count(l.length, 'recent food', 'recent foods')),
