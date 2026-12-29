@@ -37,8 +37,8 @@ function limitText({ key, kind, amount, max }: PassedLimit): string {
     case 'caffeine':
       return `${amountOf(key, amount)}, recommended limit ${amountOf(key, max)} a day`;
     case 'alcohol': {
-      const guideline = max === 0 ? 'the guideline for you is none' : 'the guideline is at most 10 a week';
-      return `${formatAmount(amount / STANDARD_DRINK_G)} standard drinks, ${guideline}`;
+      const drinks = `${formatAmount(amount / STANDARD_DRINK_G)} standard drinks`;
+      return max === 0 ? `${drinks}, the guideline for you is none` : `${drinks} a day, the guideline is at most 10 a week`;
     }
   }
 }
@@ -55,11 +55,16 @@ function Energy({ need, qualities }: { need: Need; qualities: Qualities }) {
   );
 }
 
+function limitTitle(limits: PassedLimit[]): string {
+  if (limits.some((l) => l.kind === 'upper' || l.kind === 'caffeine' || l.max === 0)) return 'More than is safe in a day';
+  return limits.some((l) => l.kind === 'alcohol') ? 'Too much alcohol to have every day' : "More than a day's limit";
+}
+
 function OverLimit({ need, qualities }: { need: Extract<Need, { kind: 'over_limit' }>; qualities: Qualities }) {
   const unsafe = need.limits.some((l) => l.kind !== 'daily');
   return (
     <div className={`rounded-md p-3 ${unsafe ? 'bg-danger/10' : 'bg-warn/10'}`}>
-      <p className={`font-medium ${unsafe ? 'text-danger' : 'text-warn'}`}>{unsafe ? 'More than is safe in a day' : "More than a day's limit"}</p>
+      <p className={`font-medium ${unsafe ? 'text-danger' : 'text-warn'}`}>{limitTitle(need.limits)}</p>
       <ul className="mt-1 space-y-1">
         {need.limits.map((l) => (
           <li key={l.key}>
