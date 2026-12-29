@@ -5,6 +5,7 @@ import { useEffect, useMemo } from 'react';
 import type { Db } from '@/lib/db';
 import { getFood } from '@/lib/queries';
 import { foodHref } from '@/lib/routes';
+import { parseGrams } from '@/lib/serving';
 import { forgetFoods } from '@/lib/store';
 import { Badge } from './Badge';
 import { CustomFoodNote } from './CustomFoodNote';
@@ -16,7 +17,7 @@ import { WithDb } from './WithDb';
 export function FoodPage() {
   const params = useSearchParams();
   const id = params.get('id') ?? '';
-  const grams = Number(params.get('g'));
+  const grams = parseGrams(params.get('g') ?? '') ?? undefined;
   return <WithDb>{(db) => <Food key={`${id}:${grams}`} db={db} id={id} grams={grams} />}</WithDb>;
 }
 
@@ -25,7 +26,7 @@ function MissingFood({ id }: { id: string }) {
   return <NotFound message="That food does not exist." href="/" link="Back to search" />;
 }
 
-function Food({ db, id, grams }: { db: Db; id: string; grams: number }) {
+function Food({ db, id, grams }: { db: Db; id: string; grams?: number }) {
   const food = useMemo(() => getFood(db, id), [db, id]);
   if (!food) return <MissingFood id={id} />;
   return (

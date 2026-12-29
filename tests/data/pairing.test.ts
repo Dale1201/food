@@ -48,12 +48,17 @@ test.each([
   }
 });
 
-const usdaId = (name: string) => db.all<{ id: string }>('SELECT id FROM foods WHERE name = @name', { name })[0].id;
+const idOf = (name: string) => db.all<{ id: string }>('SELECT id FROM foods WHERE name = @name', { name })[0].id;
 
 test('a whole USDA fruit gets sweet partners, though its category also holds juices', () => {
-  const pairing = pairingFor(getFood(db, usdaId('Nectarines, raw'))!, 300, 'omnivore', partners);
+  const pairing = pairingFor(getFood(db, idOf('Nectarines, raw'))!, 300, 'omnivore', partners);
   expect(pairing?.kind).toBe('measured');
-  expect(pairingFor(getFood(db, usdaId('Pineapple juice, frozen concentrate, unsweetened, undiluted'))!, 300, 'omnivore', partners)).toBeNull();
+  expect(pairingFor(getFood(db, idOf('Pineapple juice, frozen concentrate, unsweetened, undiluted'))!, 300, 'omnivore', partners)).toBeNull();
+});
+
+test.each(['Mushroom, common, fresh, raw', 'Pumpkin, peeled, fresh, baked, no added fat'])('%s is a vegetable, so it gets partners without measured amino acids', (name) => {
+  const food = { ...getFood(db, idOf(name))!, proteinType: 'incomplete' as const, proteinBasis: 'food_type' as const, weakestAa: null, aminoProfile: null };
+  expect(pairingFor(food, 300, 'omnivore', partners)?.kind).toBe('typical');
 });
 
 test('a savoury pie is not limited to sweet partners', () => {

@@ -1,4 +1,4 @@
-/** `grams` opens the food at that size, when it is one of its portions. */
+/** `grams` opens the food at that size. For a menu item it must be one of its portions. */
 export const foodHref = (id: string, grams?: number) => `/food?id=${encodeURIComponent(id)}${grams === undefined ? '' : `&g=${grams}`}`;
 export const newFoodHref = (name: string, meal?: string) =>
   `/custom?${new URLSearchParams({ ...(name.trim() && { name: name.trim() }), ...(meal && { meal }) })}`;
