@@ -190,6 +190,8 @@ export interface FastFoodRow {
 
 // An estimate borrowed from another food cannot show that an item is within a limit, or rank it.
 const known = (key: LimitKey) => `CASE WHEN ${key}Quality != 'estimated' THEN ${key} END`;
+// Rounds as formatAmount does, so an item shown as 30 g meets a limit of 30 g.
+const shown = (key: LimitKey) => `round(${known(key)}, CASE WHEN ${key} < 1 THEN 2 WHEN ${key} < 10 THEN 1 ELSE 0 END)`;
 const FAST_FOOD_ORDER: Record<FastFoodSort, string> = {
   sodium: `${known('sodium')} ASC NULLS LAST`,
   protein: `${known('protein')} DESC NULLS LAST`,
@@ -200,7 +202,6 @@ const FAST_FOOD_ORDER: Record<FastFoodSort, string> = {
 /** Every fast food item with a size that fits the filters, once each, at the size `sizeRule` picks. */
 export function findFastFood(db: Db, f: FastFoodFilters): FastFoodRow[] {
   type AmountCols = Record<LimitKey, number | null> & Record<`${LimitKey}Quality`, Quality | null>;
-  // Limits compare rounded amounts, as shown, so 30 g stored as 29.9999 per serve still counts.
   const rows = db.all<SummaryRow & AmountCols & { label: string; grams: number; isDefault: number }>(
     `WITH serves AS (
         SELECT s.food_id, s.label, s.grams, s.is_default AS isDefault, abs(s.grams - usual.grams) AS gap,
@@ -216,9 +217,9 @@ export function findFastFood(db: Db, f: FastFoodFilters): FastFoodRow[] {
       ), fits AS (
         SELECT *, row_number() OVER (PARTITION BY food_id ORDER BY CASE @size WHEN 'largest' THEN -grams ELSE gap END, grams) AS pick
         FROM serves
-        WHERE (@kcal IS NULL OR round(${known('kcal')}) <= @kcal)
-          AND (@protein IS NULL OR round(${known('protein')}, 1) >= @protein)
-          AND (@sodium IS NULL OR round(${known('sodium')}) <= @sodium)
+        WHERE (@kcal IS NULL OR ${shown('kcal')} <= @kcal)
+          AND (@protein IS NULL OR ${shown('protein')} >= @protein)
+          AND (@sodium IS NULL OR ${shown('sodium')} <= @sodium)
       )
       SELECT ${SUMMARY_COLS}, fits.label, fits.grams, isDefault, kcal, kcalQuality, protein, proteinQuality, sodium, sodiumQuality
       FROM fits JOIN foods f ON f.id = fits.food_id ${SUMMARY_JOINS}

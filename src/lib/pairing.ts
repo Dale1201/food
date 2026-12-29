@@ -67,10 +67,11 @@ function suitsDiet({ role }: PartnerFood, diet: Diet): boolean {
 
 const SWEET_CATEGORY = /\bsweets?\b|cake|confectionery|breakfast cereal|muesli|porridge|\bfruits?\b|\bbars\b|\bsnacks?\b/i;
 const SWEET_NAME = /\b(cakes?|cookies?|doughnuts?|muffins?|danish|pies?|pancakes?|waffles?|toaster pastries|sweet rolls?|ice cream cones?|oats|muesli|granola)\b/i;
-const NOT_SWEET_NAME = /\b(bread|english|bagels?)\b/i;
+const NOT_SWEET_NAME = /\b(bread|english|bagels?|savoury|pot pie)\b/i;
 // Baby food must not come with advice to add nuts, and nobody pairs a drink.
-const SKIPPED_CATEGORY = /infant|baby|beverage|coffee|juice|drinks|milk substitute/i;
-const SKIPPED_NAME = /soymilk/i;
+// USDA keeps whole fruit and juice in one category, so there the name decides.
+const SKIPPED_CATEGORY = /infant|baby|beverage|coffee|(?<!^fruits and fruit )juice|drinks|milk substitute/i;
+const SKIPPED_NAME = /soymilk|^[^,]*\b(juice|nectar)\b/i;
 
 const isSweet = (category: string, name: string) => SWEET_CATEGORY.test(category) || (SWEET_NAME.test(name) && !NOT_SWEET_NAME.test(name));
 
