@@ -1,5 +1,6 @@
 package com.dale.nutri;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.webkit.JavascriptInterface;
@@ -23,6 +24,17 @@ final class DeviceStorage {
 
     @JavascriptInterface
     public void setItem(String key, String value) {
-        prefs.edit().putString(key, value).commit();
+        save(prefs.edit().putString(key, value));
+    }
+
+    @JavascriptInterface
+    public void removeItem(String key) {
+        save(prefs.edit().remove(key));
+    }
+
+    // The exception reaches the page as a JavaScript error, as it does when localStorage is full.
+    @SuppressLint("ApplySharedPref")
+    private static void save(SharedPreferences.Editor editor) {
+        if (!editor.commit()) throw new IllegalStateException("Could not save to the device");
     }
 }

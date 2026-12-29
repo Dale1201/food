@@ -1,6 +1,8 @@
 'use client';
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
+import { parseCustomFoods, toFoodDetail } from './custom-foods';
 import { openDb, type Db } from './db';
+import { useStore } from './store';
 
 export type DbState = { status: 'loading' } | { status: 'ready'; db: Db } | { status: 'failed'; retry: () => void };
 
@@ -35,7 +37,12 @@ function subscribe(listener: () => void) {
   };
 }
 
-/** The food database, loaded once per page load by the first component that needs it. */
+/** The food database, loaded once per page load by the first component that needs it, with the user's own foods. */
 export function useDb(): DbState {
-  return useSyncExternalStore(subscribe, () => state, () => LOADING);
+  const loaded = useSyncExternalStore(subscribe, () => state, () => LOADING);
+  const [custom] = useStore('customFoods', parseCustomFoods);
+  return useMemo(
+    () => (loaded.status === 'ready' ? { ...loaded, db: { ...loaded.db, custom: custom.map(toFoodDetail) } } : loaded),
+    [loaded, custom],
+  );
 }

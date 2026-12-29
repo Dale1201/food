@@ -7,6 +7,7 @@ import { menuSummary } from '@/lib/menu';
 import { getChain, listChains } from '@/lib/queries';
 import { chainHref } from '@/lib/routes';
 import { Badge } from './Badge';
+import { FastFoodFinder } from './FastFoodFinder';
 import { FoodRow } from './FoodRow';
 import { NotFound } from './NotFound';
 import { WithDb } from './WithDb';
@@ -19,7 +20,7 @@ export function ChainsPage() {
 function ChainList({ db }: { db: Db }) {
   const chains = useMemo(() => listChains(db), [db]);
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Fast food</h1>
         <p className="mt-1 text-xs text-muted">
@@ -27,14 +28,18 @@ function ChainList({ db }: { db: Db }) {
           a similar food.
         </p>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {chains.map((c) => (
-          <Link key={c.slug} href={chainHref(c.slug)} className="rounded-lg border border-line bg-surface px-4 py-3 hover:border-accent">
-            <div className="font-medium">{c.name}</div>
-            <div className="text-xs text-muted">{menuSummary(c)}</div>
-          </Link>
-        ))}
-      </div>
+      <FastFoodFinder db={db} chains={chains} />
+      <section>
+        <h2 className="mb-2 text-sm font-medium text-muted">Menus</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {chains.map((c) => (
+            <Link key={c.slug} href={chainHref(c.slug)} className="rounded-lg border border-line bg-surface px-4 py-3 hover:border-accent">
+              <div className="font-medium">{c.name}</div>
+              <div className="text-xs text-muted">{menuSummary(c)}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

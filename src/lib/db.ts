@@ -1,6 +1,10 @@
+import type { FoodDetail } from './types';
+
 type SqlParam = string | number | null;
 
 export interface Db {
+  /** Foods the user typed in. `getFood` and `searchFoods` add them; anything that queries SQL leaves them out. */
+  custom?: readonly FoodDetail[];
   /** `T` states the columns the SQL selects. Named params are written `@name` in the SQL and `name` here. */
   all<T>(sql: string, params?: SqlParam[] | Record<string, SqlParam>): T[];
 }

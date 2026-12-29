@@ -27,6 +27,7 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 ```
 
 Your profile, goals, favourites and "My day" stay on the phone and survive updates.
+Uninstalling the app deletes them, so save a backup from the Profile page first.
 The first build creates a signing key in `~/.config/nutri-android/`.
 Back that folder up: an installed app can only be updated by an APK signed with the same key.
 
