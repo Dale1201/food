@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { GAP_FOODS } from '../src/lib/gap-foods';
 
 const item = (foodId: string, grams: number) => ({ uid: foodId, foodId, name: foodId, qty: 1, portion: { label: `${grams} g`, grams } });
 const FAST_FOOD = { lunch: [item('mcdonalds-au-big-mac', 201), item('mcdonalds-au-fries-medium', 113)] };
@@ -61,6 +62,28 @@ test('"Show others" swaps the whole list and comes back round', async ({ page })
   expect(second.filter((n) => first.includes(n))).toEqual([]);
   for (let i = 0; i < 40 && (await namesOf(page))[0] !== first[0]; i++) await others.click();
   expect(await namesOf(page)).toEqual(first);
+});
+
+test('a food passed over with "Show others" and then eaten still counts as its kind', async ({ page }) => {
+  const kindOf = (name: string) => GAP_FOODS.find((f) => f.name === name)!.kind;
+  await openDay(page, { day: FAST_FOOD });
+  await expect(page.getByTestId('gap-food')).toHaveCount(5);
+  const passedOver = await page.getByTestId('gap-food').getByRole('link').evaluateAll((links) =>
+    links.map((a) => ({ name: a.textContent!, id: new URL((a as HTMLAnchorElement).href).searchParams.get('id')! })),
+  );
+  await page.getByRole('button', { name: 'Show others' }).click();
+  await expect(page.getByTestId('gap-food').getByRole('link', { name: passedOver[0].name })).toHaveCount(0);
+  await page.evaluate(
+    (day) => {
+      localStorage.setItem('food:day', JSON.stringify(day));
+      window.dispatchEvent(new Event('food-store'));
+    },
+    { lunch: [...FAST_FOOD.lunch, ...passedOver.map((f) => item(f.id, 5))] },
+  );
+  await expect(page.getByTestId('day-item')).toHaveCount(7);
+  const kinds = (await namesOf(page)).map(kindOf);
+  expect(kinds.length).toBeGreaterThan(0);
+  expect(kinds.filter((k) => passedOver.some((f) => kindOf(f.name) === k))).toEqual([]);
 });
 
 test('a vegan is offered no animal foods', async ({ page }) => {
