@@ -35,4 +35,23 @@ test.describe('on a 360px phone', () => {
     expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height);
     await expect(page).toHaveURL(/\/chains\?c=soul-origin-au#menu-wraps$/);
   });
+
+  test('opening or reloading a section link shows that section once the menu has loaded', async ({ page }) => {
+    await page.goto('/chains?c=soul-origin-au#menu-wraps');
+    const heading = page.getByRole('heading', { name: 'Wraps' });
+    await expect(heading).toBeInViewport();
+    await page.reload();
+    await expect(heading).toBeInViewport();
+  });
+
+  test('going back to a menu returns to where it was, not to the section', async ({ page }) => {
+    await page.goto('/chains?c=soul-origin-au');
+    await page.getByRole('navigation', { name: 'Menu sections' }).getByRole('link', { name: /Buns/ }).tap();
+    const item = page.getByRole('link', { name: /^Chicken Caesar Salad/ });
+    await item.scrollIntoViewIfNeeded();
+    await item.click();
+    await expect(page.getByRole('heading', { name: 'Chicken Caesar Salad' })).toBeVisible();
+    await page.goBack();
+    await expect(item).toBeInViewport();
+  });
 });

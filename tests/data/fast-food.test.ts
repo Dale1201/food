@@ -97,3 +97,18 @@ test('the chain filter keeps one menu', () => {
     expect(rows.every((r) => r.food.chain === slug)).toBe(true);
   }
 });
+
+test('limits compare the amounts as they are shown', async () => {
+  const { food, portion } = findFastFood(db, {}).find((r) => getFood(db, r.food.id)!.portions.filter((p) => p.grams !== 100).length === 1)!;
+  const fits = async (key: 'protein' | 'sodium', perServe: number, f: FastFoodFilters) => {
+    const edited = await changed(
+      `DELETE FROM portions WHERE food_id = '${food.id}' AND is_default = 0;
+       UPDATE food_nutrients SET per_100g = ${(perServe / portion.grams) * 100}, quality = 'reported' WHERE food_id = '${food.id}' AND key = '${key}'`,
+    );
+    return findFastFood(edited, f).some((r) => r.food.id === food.id);
+  };
+  expect(await fits('protein', 29.6, { protein: 30 })).toBe(true);
+  expect(await fits('protein', 29.4, { protein: 29.4 })).toBe(false);
+  expect(await fits('protein', 5.44, { protein: 5.4 })).toBe(true);
+  expect(await fits('sodium', 5.4, { sodium: 5 })).toBe(false);
+});
