@@ -61,6 +61,13 @@ test('wine is never suggested as a source', async ({ page }) => {
   await expect(section(page)).not.toContainText(/bottle|stays within/);
 });
 
+test('a few drinks are compared with the weekly alcohol guideline as a daily amount', async ({ page }) => {
+  await page.goto('/food?id=fsanz-F010135');
+  await picker(page).selectOption('Vitamin C');
+  await expect(section(page)).toContainText('Too much alcohol to have every day');
+  await expect(section(page)).toContainText('2.4 standard drinks a day, the guideline is at most 10 a week');
+});
+
 test('values that are not measured are badged', async ({ page }) => {
   await page.goto('/food?id=kfc-au-wicked-wings');
   await picker(page).selectOption('Niacin (B3)');

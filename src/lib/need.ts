@@ -131,10 +131,10 @@ export function needFor(food: Food, key: NutrientKey, profile: Profile): Need | 
 
   const ceilings = ceilingsFor(per100, profile, targets)
     .map((c) => ({ ...c, grams: gramsFor(c.max, c.per100) }))
-    .filter((c) => c.grams < Math.min(grams, edible))
+    .filter((c) => c.grams < grams)
     .sort((a, b) => a.grams - b.grams);
   const passed = ceilings.map(({ key, kind, max, per100 }): PassedLimit => ({ key, kind, max, amount: scale(per100, grams) }));
-  const safe = passed.some((l) => l.kind === 'alcohol') ? 0 : roundGrams(Math.min(edible, ...ceilings.map((c) => c.grams)), 'down');
+  const safe = ceilings.some((c) => c.kind === 'alcohol' && c.grams < edible) ? 0 : roundGrams(Math.min(edible, ...ceilings.map((c) => c.grams)), 'down');
   const share = (g: number, label = `${g} g`): Share | null => (g > 0 ? { label, grams: g, fraction: scale(own, g) / target.amount } : null);
 
   if (grams > edible) {
