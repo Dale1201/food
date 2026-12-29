@@ -1,4 +1,5 @@
 import type { Db } from './db';
+import { DEFAULT_SORT, sizeRule, type FastFoodFilters, type FastFoodSort, type LimitKey } from './fast-food';
 import type { NutrientKey } from './nutrients';
 import type { ProteinType } from './protein';
 import { normalizeQuery, toFtsQuery } from './search';
@@ -127,4 +128,57 @@ export function findBestOverall(db: Db, o: { kind?: FoodKind; region?: Region; l
     { kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? 50 },
   );
   return rows.map((r) => ({ food: toSummary(r), value: r.nrf!, quality: 'measured' }));
+}
+
+export interface FastFoodRow {
+  food: FoodSummary;
+  portion: Portion;
+  /** For the whole portion. Null where the menu item has no value. */
+  amounts: Record<LimitKey, { value: number; quality: Quality } | null>;
+}
+
+// An estimate borrowed from another food cannot show that an item is within a limit, or rank it.
+const known = (key: LimitKey) => `CASE WHEN ${key}Quality != 'estimated' THEN ${key} END`;
+const FAST_FOOD_ORDER: Record<FastFoodSort, string> = {
+  sodium: `${known('sodium')} ASC NULLS LAST`,
+  protein: `${known('protein')} DESC NULLS LAST`,
+  kcal: `${known('kcal')} ASC NULLS LAST`,
+  density: `CASE WHEN energyKjPer100 >= ${MIN_KJ_FOR_DENSITY} THEN ${known('protein')} / kcal END DESC NULLS LAST`,
+};
+
+/** Every fast food item with a size that fits the filters, once each, at the size `sizeRule` picks. */
+export function findFastFood(db: Db, f: FastFoodFilters): FastFoodRow[] {
+  type AmountCols = Record<LimitKey, number | null> & Record<`${LimitKey}Quality`, Quality | null>;
+  // Limits compare rounded amounts, as shown, so 30 g stored as 29.9999 per serve still counts.
+  const rows = db.all<SummaryRow & AmountCols & { label: string; grams: number; isDefault: number }>(
+    `WITH serves AS (
+        SELECT s.food_id, s.label, s.grams, s.is_default AS isDefault, abs(s.grams - usual.grams) AS gap,
+          e.per_100g * s.grams / 418.4 AS kcal, e.quality AS kcalQuality,
+          pr.per_100g * s.grams / 100 AS protein, pr.quality AS proteinQuality,
+          na.per_100g * s.grams / 100 AS sodium, na.quality AS sodiumQuality
+        FROM foods JOIN portions s ON s.food_id = foods.id
+        JOIN portions usual ON usual.food_id = foods.id AND usual.is_default = 1
+        LEFT JOIN food_nutrients e ON e.food_id = foods.id AND e.key = 'energy_kj'
+        LEFT JOIN food_nutrients pr ON pr.food_id = foods.id AND pr.key = 'protein'
+        LEFT JOIN food_nutrients na ON na.food_id = foods.id AND na.key = 'sodium'
+        WHERE foods.kind = 'fast_food' AND (@chain IS NULL OR foods.chain = @chain)
+      ), fits AS (
+        SELECT *, row_number() OVER (PARTITION BY food_id ORDER BY CASE @size WHEN 'largest' THEN -grams ELSE gap END, grams) AS pick
+        FROM serves
+        WHERE (@kcal IS NULL OR round(${known('kcal')}) <= @kcal)
+          AND (@protein IS NULL OR round(${known('protein')}, 1) >= @protein)
+          AND (@sodium IS NULL OR round(${known('sodium')}) <= @sodium)
+      )
+      SELECT ${SUMMARY_COLS}, fits.label, fits.grams, isDefault, kcal, kcalQuality, protein, proteinQuality, sodium, sodiumQuality
+      FROM fits JOIN foods f ON f.id = fits.food_id ${SUMMARY_JOINS}
+      WHERE pick = 1
+      ORDER BY ${FAST_FOOD_ORDER[f.sort ?? DEFAULT_SORT]}, ${known('protein')} DESC NULLS LAST, f.name, f.id`,
+    { kcal: f.kcal ?? null, protein: f.protein ?? null, sodium: f.sodium ?? null, chain: f.chain ?? null, size: sizeRule(f) },
+  );
+  const amount = (value: number | null, quality: Quality | null) => (value !== null && quality ? { value, quality } : null);
+  return rows.map(({ label, grams, isDefault, kcal, kcalQuality, protein, proteinQuality, sodium, sodiumQuality, ...r }) => ({
+    food: toSummary(r),
+    portion: { label, grams, isDefault: isDefault === 1 },
+    amounts: { kcal: amount(kcal, kcalQuality), protein: amount(protein, proteinQuality), sodium: amount(sodium, sodiumQuality) },
+  }));
 }
