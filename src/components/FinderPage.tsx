@@ -97,6 +97,11 @@ function Rows({ rows, filters, value, proteinBadge = false }: { rows: FinderRow[
 
 function Empty({ db, params, children }: { db: Db; params: URLSearchParams; children: ReactNode }) {
   const options = useMemo(() => loosenings(db, params), [db, params]);
+  // Pressing a suggestion can first commit an amount that was being typed, so work it out again from the URL.
+  const apply = (label: string) => {
+    const now = loosenings(db, new URLSearchParams(window.location.search)).find((o) => o.label === label);
+    if (now) applyFinder(now.patch);
+  };
   return (
     <div className="space-y-3" data-testid="finder-empty">
       <p className="text-muted">{children}</p>
@@ -106,7 +111,7 @@ function Empty({ db, params, children }: { db: Db; params: URLSearchParams; chil
           <ul className="flex flex-col items-start gap-2">
             {options.map((o) => (
               <li key={o.label}>
-                <button type="button" onClick={() => applyFinder(o.patch)} className="rounded-md border border-line px-3 py-1.5 text-left text-sm hover:border-accent">
+                <button type="button" onClick={() => apply(o.label)} className="rounded-md border border-line px-3 py-1.5 text-left text-sm hover:border-accent">
                   {o.label} <span className="whitespace-nowrap text-muted">({formatCount(o.count)})</span>
                 </button>
               </li>
