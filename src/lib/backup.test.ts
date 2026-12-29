@@ -27,7 +27,7 @@ const EVERYTHING: Record<StoreKey, unknown> = {
   goals: { energy_kj: 8368, protein: 120 },
   favourites: [food('a'), food('b')],
   savedMeals: [{ id: 'm', name: 'Usual "breakfast" 🥣', items: [item('1')] }],
-  customFoods: [{ id: 'custom-1', name: 'Muesli bar', serving: { amount: 40, unit: 'g' }, basis: '100', energy: { amount: 1700, unit: 'kJ' }, nutrients: { protein: 8, sugars: 0 } }],
+  customFoods: [{ id: 'custom-1', name: 'Muesli bar', basis: '100', serving: { amount: 40, unit: 'g' }, energy: { amount: 1700, unit: 'kJ' }, nutrients: { protein: 8, sugars: 0 } }],
   day: { breakfast: [item('2'), item('3')], lunch: [], dinner: [], snacks: [item('4')] },
   compare: [food('c')],
   recents: [food('d'), food('e')],

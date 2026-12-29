@@ -8,7 +8,7 @@ const SAVED = {
   goals: { energy_kj: 8368, protein: 120 },
   favourites: [food('usda-171265', 'Milk'), food('kfc-au-wicked-wings', 'Wicked Wings')],
   savedMeals: [{ id: 'm', name: 'Usual lunch', items: [item] }],
-  customFoods: [{ id: 'custom-1', name: 'Muesli bar', serving: { amount: 40, unit: 'g' }, basis: '100', energy: { amount: 1700, unit: 'kJ' }, nutrients: { protein: 8, sugars: 0 } }],
+  customFoods: [{ id: 'custom-1', name: 'Muesli bar', basis: '100', serving: { amount: 40, unit: 'g' }, energy: { amount: 1700, unit: 'kJ' }, nutrients: { protein: 8, sugars: 0 } }],
   day: { breakfast: [], lunch: [item], dinner: [], snacks: [] },
   appearance: 'dark',
 };
