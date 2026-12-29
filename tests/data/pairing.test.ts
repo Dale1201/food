@@ -48,6 +48,24 @@ test.each([
   }
 });
 
+const usdaId = (name: string) => db.all<{ id: string }>('SELECT id FROM foods WHERE name = @name', { name })[0].id;
+
+test('a whole USDA fruit gets sweet partners, though its category also holds juices', () => {
+  const pairing = pairingFor(getFood(db, usdaId('Nectarines, raw'))!, 300, 'omnivore', partners);
+  expect(pairing?.kind).toBe('measured');
+  expect(pairingFor(getFood(db, usdaId('Pineapple juice, frozen concentrate, unsweetened, undiluted'))!, 300, 'omnivore', partners)).toBeNull();
+});
+
+test('a savoury pie is not limited to sweet partners', () => {
+  const pita = getFood(db, 'fsanz-F001404')!;
+  const names = (name: string) => {
+    const pairing = pairingFor({ ...pita, name, category: 'Savoury pastry products, pies, rolls and envelopes' }, 66, 'omnivore', partners);
+    return pairing?.kind === 'measured' ? pairing.suggestions.map((s) => s.name) : [];
+  };
+  expect(names('Pie, savoury, vegetable, homemade')).toContain('Cooked lentils');
+  expect(names('Pie, sweet, apple, homemade')).not.toContain('Cooked lentils');
+});
+
 test('peanut butter on bread is not offered: both are short on lysine', () => {
   const bread = getFood(db, 'fsanz-F001404')!;
   const peanutButter = getFood(db, 'usda-172470')!;
