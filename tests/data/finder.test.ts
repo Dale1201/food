@@ -36,7 +36,8 @@ test('conditions leave out exactly the foods that fail them', () => {
   const o = { key: 'iron', basis: '100g', region: 'au', limit: 20_000 } as const;
   const all = findHigh(db, o);
   const wanted = all.filter(({ food }) => {
-    const value = (key: NutrientKey) => getFood(db, food.id)!.nutrients.find((n) => n.key === key)?.per100;
+    const { nutrients } = getFood(db, food.id)!;
+    const value = (key: NutrientKey) => nutrients.find((n) => n.key === key)?.per100;
     const folate = value('folate');
     const added = value('added_sugars');
     return folate !== undefined && folate >= 100 && added !== undefined && added <= 0;
