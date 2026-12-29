@@ -22,7 +22,7 @@ export default function PhotoCreditsPage() {
         {types.map((type) => {
           const { file, author, licence } = PHOTO_CREDITS[type];
           return (
-            <li key={type} id={type} className="flex scroll-mt-20 gap-3 rounded-md p-2 text-xs text-muted target:bg-accent/10 target:ring-1 target:ring-accent">
+            <li key={type} id={type} className="flex scroll-mt-[calc(var(--safe-top)+5rem)] gap-3 rounded-md p-2 text-xs text-muted target:bg-accent/10 target:ring-1 target:ring-accent">
               {/* eslint-disable-next-line @next/next/no-img-element -- a static export has no image optimiser */}
               <img src={photoSrc(type)} alt="" width={56} height={56} loading="lazy" decoding="async" className="size-14 shrink-0 rounded-md bg-line/50 object-cover" />
               <div className="min-w-0 space-y-0.5 wrap-anywhere">

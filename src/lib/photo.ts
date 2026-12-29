@@ -271,7 +271,7 @@ const EGGS: readonly Rule[] = [
   ['frittata', /^frittata/i],
   ['omelette', /^omelette(?!.*white only)|^egg, whole, cooked, omelet/i],
   ['egg-scrambled', /^egg, (chicken, whole|whole, cooked), scrambled/i],
-  [null, /\b(white|yolk|dried|mashed|curried|scotch|substitute|baked|souffle|emu|duck|quail|goose|turkey|preserved)\b/i],
+  [null, /^egg\b.*\b(white|yolk|dried|mashed|curried|scotch|substitute|baked|souffle|emu|duck|quail|goose|turkey|preserved)\b/i],
   ['egg-fried', /^egg,.*\bfried\b/i],
   ['egg-poached', /^egg,.*poached/i],
   ['egg-boiled', /^egg,.*boiled/i],
@@ -547,7 +547,7 @@ const SECTIONS: readonly Section[] = [
   { category: /^(fin fish, fresh, frozen|smoked fish)$/i, rules: FISH },
   { category: /^(packed fin fish|crustacea, fresh, frozen|molluscs, fresh, frozen)$/i, rules: SHELLFISH },
   { category: /^(eggs, chicken|egg dishes, savoury|savoury pastry products, quiches and flans)$/i, rules: EGGS },
-  { category: /^(milk\b(?!-based|.*(human|powder))|cheese|cream\b|yoghurt|butter|custard|dairy and egg products)/i, rules: [...EGGS.filter(([p]) => p?.startsWith('egg')), ...DAIRY] },
+  { category: /^(milk\b(?!-based|.*(human|powder))|cheese|cream\b|yoghurt|butter|custard|dairy and egg products)/i, rules: [...EGGS, ...DAIRY] },
   {
     category: /^(apples|pears|berry fruit|oranges|lemons and limes|other citrus fruit|other stone fruit|peaches and nectarines|other fruit|other pome fruit|tropical and subtropical fruit, (in)?edible peel|dried vine fruit|other dried fruit.*|mixtures of two or more groups of fruit|fruits and fruit juices)$/i,
     rules: FRUIT,

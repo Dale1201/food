@@ -34,6 +34,10 @@ const cases: [category: string, name: string, photo: string | null][] = [
   ['Burgers, prepared outside the home', 'Hamburger, beef patty, with cheese, fast food chain', 'cheeseburger'],
   ['Eggs, chicken', 'Egg, chicken, whole, poached', 'egg-poached'],
   ['Eggs, chicken', 'Egg, chicken, white (albumen) only, raw', null],
+  ['Dairy and Egg Products', 'Egg, duck, whole, fresh, raw', null],
+  ['Dairy and Egg Products', 'Egg, whole, raw, fresh', 'egg'],
+  ['Dairy and Egg Products', 'Egg, whole, cooked, omelet', 'omelette'],
+  ['Cheese, soft', 'Cheese, soft, white mould', 'cheese-camembert'],
   ['Peanut products', 'Peanut butter, smooth & crunchy, no added sugar or salt', 'peanut-butter'],
   // Words inside other words.
   ['Breads, and bread rolls, white', 'Bread, from white flour, sour dough, commercial', 'bread-sourdough'],
