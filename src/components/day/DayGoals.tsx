@@ -1,13 +1,19 @@
 import Link from 'next/link';
 import { formatAmount } from '@/lib/format';
 import type { GoalKey, GoalProgress } from '@/lib/goals';
+import type { DbState } from '@/lib/useDb';
 import { Badge } from '../Badge';
 import { NutrientBar } from '../NutrientBar';
 
 const NAME: Record<GoalKey, string> = { energy_kj: 'Energy', protein: 'Protein', carbs: 'Carbs', fat: 'Fat' };
 const BOUND = { left: 'up to ', over: 'at least ' } as const;
 
-export function DayGoals({ progress, loading }: { progress: GoalProgress[]; loading: boolean }) {
+function remainder(p: Exclude<GoalProgress, { kind: 'no_data' }>, unit: string) {
+  if (p.partial && p.amount === 0) return 'goal reached or over';
+  return `${p.partial ? BOUND[p.kind] : ''}${formatAmount(p.amount)} ${unit} ${p.kind}`;
+}
+
+export function DayGoals({ progress, foods }: { progress: GoalProgress[]; foods: DbState['status'] }) {
   if (!progress.length) {
     return (
       <p className="text-sm text-muted">
@@ -33,7 +39,7 @@ export function DayGoals({ progress, loading }: { progress: GoalProgress[]; load
                   {known && p.quality !== 'measured' && <Badge kind={p.quality} />}
                 </span>
                 <span className="text-right tabular-nums">
-                  {known ? `${p.partial ? '≥ ' : ''}${formatAmount(p.eaten)}` : loading ? '…' : '-'}
+                  {known ? `${p.partial ? '≥ ' : ''}${formatAmount(p.eaten)}` : foods === 'loading' ? '…' : '-'}
                   <span className="text-muted">
                     {' '}
                     of {formatAmount(p.goal)} {unit}
@@ -42,7 +48,7 @@ export function DayGoals({ progress, loading }: { progress: GoalProgress[]; load
               </div>
               <NutrientBar fraction={known ? p.fraction : null} />
               <p className="mt-1 min-h-4 text-right text-xs tabular-nums text-muted">
-                {known ? `${p.partial && p.amount > 0 ? BOUND[p.kind] : ''}${formatAmount(p.amount)} ${unit} ${p.kind}` : !loading && 'no data'}
+                {known ? remainder(p, unit) : foods === 'ready' && 'no data'}
               </p>
             </li>
           );

@@ -130,7 +130,7 @@ function EnergyEstimate({ profile, onUse }: { profile: Profile; onUse: (kcal: nu
 export function GoalsForm({ profile }: { profile: Profile }) {
   const [goals, setGoals] = useStore('goals', parseGoals);
   return (
-    <section id="daily-goals" className="scroll-mt-20" data-testid="goals-form">
+    <section id="daily-goals" className="scroll-mt-[calc(var(--safe-top)+5rem)]" data-testid="goals-form">
       <h2 className="text-sm font-medium text-muted">Daily goals</h2>
       <p className="mt-1 text-xs leading-relaxed text-muted">Optional. My day compares what you eat with the goals you set.</p>
       <div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">

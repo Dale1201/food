@@ -101,3 +101,18 @@ test('no energy estimate under 18, in pregnancy or while breastfeeding', async (
     await expect(page.getByLabel('Height (cm)')).toHaveCount(0);
   }
 });
+
+test('missing food data at the goal does not claim nothing is left', async ({ page }) => {
+  await seed(page, { goals: { energy_kj: 1443 }, day: { breakfast: [item('gone-food', 'Old food')], lunch: [wings] } });
+  await page.goto('/day');
+  await expect(page.getByTestId('goal-energy_kj')).toContainText('goal reached or over');
+});
+
+test('a failed data load is not reported as foods without data', async ({ page }) => {
+  await seed(page, { goals: { fat: 15 }, day: { lunch: [wings] } });
+  await page.route('**/food.db', (route) => route.abort());
+  await page.goto('/day');
+  await expect(page.getByText("Couldn't load food details")).toBeVisible();
+  await expect(page.getByTestId('goal-fat')).toContainText('- of 15 g');
+  await expect(page.getByTestId('goal-fat')).not.toContainText('no data');
+});

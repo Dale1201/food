@@ -52,8 +52,8 @@ export function goalProgress(goals: Goals, entries: TotalsEntry[]): GoalProgress
     const goal = Math.round(shownAmount(key, stored));
     const total = entries.length ? totals.amounts[key] : 0;
     if (total === undefined) return [{ kind: 'no_data', key, goal }];
-    const eaten = shownAmount(key, total);
-    const left = goal - Math.round(eaten);
+    const eaten = Math.round(shownAmount(key, total));
+    const left = goal - eaten;
     return [
       {
         kind: left < 0 ? 'over' : 'left',

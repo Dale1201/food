@@ -56,6 +56,10 @@ test('a difference that rounds to nothing is 0 left, not over', () => {
   expect(goalProgress({ protein: 50 }, [entry(nv('protein', 50.3))])[0]).toMatchObject({ kind: 'left', amount: 0 });
 });
 
+test('the eaten and left amounts add up to the goal', () => {
+  expect(goalProgress({ protein: 70 }, [entry(nv('protein', 3.4))])[0]).toMatchObject({ eaten: 3, amount: 67 });
+});
+
 test('missing parts make the amount a bound', () => {
   const entries = [entry(nv('protein', 30), nv('fat', 80)), entry()];
   expect(goalProgress({ protein: 100, fat: 70 }, entries)).toMatchObject([
