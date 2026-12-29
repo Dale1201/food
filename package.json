@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:data": "DATA_TESTS=1 vitest run",
+    "check": "npm run lint && tsc --noEmit && npm test && npm run test:data",
     "test:e2e": "playwright test",
     "fetch-data": "tsx scripts/fetch-data.ts",
     "import": "tsx scripts/import.ts"

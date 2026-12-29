@@ -9,7 +9,7 @@ export function getDb(): Database.Database {
   try {
     db = new Database(file, { readonly: true, fileMustExist: true });
   } catch (cause) {
-    throw new Error(`Cannot open ${file}: run \`npm run fetch-data\` then \`npm run import\``, { cause });
+    throw new Error(`Cannot open ${file}: run \`npm run fetch-data\` then \`npm run import\` (${(cause as Error).message})`, { cause });
   }
   return db;
 }
