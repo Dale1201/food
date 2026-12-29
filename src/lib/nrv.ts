@@ -58,6 +58,9 @@ const LIMITS: Partial<Record<NutrientKey, number>> = {
   energy_kj: 8700, fat: 70, sat_fat: 24, carbs: 310, sugars: 90, sodium: 2000,
 };
 
+/** Whether the reference amount is a ceiling. */
+export const isLimit = (key: NutrientKey) => Object.hasOwn(LIMITS, key);
+
 function band(age: number): number {
   if (age <= 18) return 0;
   if (age <= 30) return 1;
