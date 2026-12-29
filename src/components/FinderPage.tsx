@@ -35,7 +35,7 @@ function Rows({ rows, value, proteinBadge = false }: { rows: FinderRow[]; value:
               {row.food.name}
             </Link>
             <span className="flex flex-wrap items-center gap-2 empty:hidden">
-              {row.food.chainName && <Badge kind={row.food.source === 'chain' ? 'chain' : 'usda'} label={row.food.chainName} />}
+              {row.food.chainName && <Badge kind="chain" label={row.food.chainName} />}
               {row.quality !== 'measured' && <Badge kind={row.quality} />}
               {proteinBadge && row.food.proteinBasis && row.food.proteinBasis !== 'amino_acids' && (
                 <Badge kind={row.food.proteinBasis === 'estimated' ? 'estimated' : 'reported'} label={row.food.proteinBasis === 'estimated' ? 'type est.' : 'typical type'} />
@@ -62,7 +62,7 @@ function Results({ db }: { db: Db }) {
   const sort = sp.get('s') === 'score' ? 'score' : 'amount';
   const kind = KINDS.find((k) => k === sp.get('k'));
   const r = sp.get('r');
-  const region: Region | undefined = r === 'all' ? undefined : r === 'us' ? 'us' : 'au';
+  const region: Region | undefined = kind === 'fast_food' ? 'au' : r === 'all' ? undefined : r === 'us' ? 'us' : 'au';
   const overallRows = useMemo(() => (overall ? findBestOverall(db, { kind, region }) : []), [db, overall, kind, region]);
   const ref = referenceTarget(key);
   const minValue = sort === 'score' && ref ? ref * SOURCE_SHARE : 0;
@@ -115,7 +115,7 @@ function Results({ db }: { db: Db }) {
       {nutrientRows.length === 0 && (
         <p className="text-muted">
           No foods have measured {title} values with these filters.
-          {region === 'au' && ' Australian data does not report every nutrient; try US data.'}
+          {region === 'au' && kind !== 'fast_food' && ' Australian data does not report every nutrient; try US data.'}
         </p>
       )}
     </div>

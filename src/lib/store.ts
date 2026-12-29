@@ -64,6 +64,14 @@ export function toggleSaved(list: SavedFood[], food: SavedFood, max = Infinity):
   return [...list, food].slice(-max);
 }
 
+export function forgetFoods(ids: string[]): void {
+  for (const key of ['favourites', 'recents', 'compare'] as const) {
+    const saved = readStore(key, parseSavedList);
+    const kept = saved.filter((f) => !ids.includes(f.id));
+    if (kept.length < saved.length) writeStore(key, kept);
+  }
+}
+
 function subscribe(cb: () => void) {
   window.addEventListener(EVENT, cb);
   window.addEventListener('storage', cb);

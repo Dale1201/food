@@ -16,11 +16,7 @@ export function FoodRow({ food, action, card = false }: { food: FoodSummary; act
         <span className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
           <span className="line-clamp-2 min-w-0 sm:block sm:flex-1 sm:truncate">{food.name}</span>
           <span className="flex min-w-0 items-center gap-2 sm:contents">
-            {food.chainName ? (
-              <Badge kind={food.source === 'chain' ? 'chain' : 'usda'} label={food.chainName} />
-            ) : (
-              <Badge kind={food.source} />
-            )}
+            <Badge kind={food.source} label={food.chainName ?? undefined} />
             <span className="min-w-0 text-xs tabular-nums text-muted sm:w-52 sm:shrink-0 sm:text-right sm:text-sm">
               {e != null ? `${formatAmount(kcal(scale(e, p.grams)))} kcal` : '-'}
               {pr != null && ` · ${formatAmount(scale(pr, p.grams))} g protein`}

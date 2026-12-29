@@ -23,6 +23,8 @@ export function finalize(db: Database.Database): number {
   const upd = db.prepare('UPDATE foods SET nrf = ?, grade = ? WHERE id = ?');
   for (const [id, s] of scores) upd.run(s, gradeFor(s, cutoffs), id);
 
+  dropUsFastFood(db);
+
   // Apostrophes are stripped so "McDONALD'S" indexes as "mcdonalds", matching normalizeQuery.
   db.exec(`
     INSERT INTO foods_fts (food_id, name, category, terms)
@@ -32,7 +34,20 @@ export function finalize(db: Database.Database): number {
     FROM foods f LEFT JOIN chains c ON c.slug = f.chain;
     INSERT INTO foods_fts (foods_fts) VALUES ('optimize');
   `);
-  return scores.size;
+  return db.prepare('SELECT count(*) FROM foods').pluck().get() as number;
+}
+
+// US fast food is only a reference for the Australian menus' estimates, so it goes once those are filled in.
+function dropUsFastFood(db: Database.Database) {
+  const US_FAST_FOOD = "SELECT id FROM foods WHERE kind = 'fast_food' AND region = 'us'";
+  db.exec(`
+    UPDATE foods SET (estimate_name, estimate_url) = (SELECT r.name, r.source_url FROM foods r WHERE r.id = foods.estimate_ref)
+    WHERE estimate_ref IS NOT NULL;
+    DELETE FROM food_nutrients WHERE food_id IN (${US_FAST_FOOD});
+    DELETE FROM portions WHERE food_id IN (${US_FAST_FOOD});
+    DELETE FROM foods WHERE kind = 'fast_food' AND region = 'us';
+    UPDATE foods SET estimate_ref = NULL WHERE estimate_ref NOT IN (SELECT id FROM foods);
+  `);
 }
 
 function classifyProtein(db: Database.Database) {

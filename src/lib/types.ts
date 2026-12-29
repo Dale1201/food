@@ -40,7 +40,7 @@ export interface FoodSummary {
 export interface FoodDetail extends FoodSummary {
   category: string | null;
   sourceUrl: string | null;
-  estimateRef: { id: string; name: string } | null;
+  estimateRef: { id: string | null; name: string; url: string | null } | null;
   nutrients: NutrientValue[];
   portions: Portion[];
 }

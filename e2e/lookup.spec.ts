@@ -230,3 +230,43 @@ test('the FSANZ licence credit is on the Profile page', async ({ page }) => {
   await expect(page.getByTestId('data-sources')).toContainText('© Food Standards Australia New Zealand');
   await expect(page.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
 });
+
+test('fast food is Australian only; estimates link out to their US source', async ({ page }) => {
+  await page.goto('/chains');
+  await expect(page.getByRole('main').getByRole('link')).toHaveCount(6);
+  await expect(page.getByText(/US menus|\(US\)/)).toHaveCount(0);
+  await page.goto('/food?id=mcdonalds-au-cheeseburger');
+  await expect(page.getByRole('link', { name: "McDONALD'S, Cheeseburger (US data)" })).toHaveAttribute('href', /fdc\.nal\.usda\.gov/);
+});
+
+test('finder hides the region choice for fast food and ignores a US filter', async ({ page }) => {
+  await page.goto('/finder?n=protein&r=us');
+  await page.getByLabel('Kind').selectOption('fast_food');
+  await expect(page.getByLabel('Region')).toHaveCount(0);
+  await expect(page.getByTestId('finder-results').getByText('KFC').first()).toBeVisible();
+});
+
+test('opening a saved food that no longer exists clears it from the saved lists', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    const saved = JSON.stringify([{ id: 'usda-170320', name: 'Gone burger' }, { id: 'kfc-au-wicked-wings', name: 'Wicked Wings' }]);
+    for (const key of ['favourites', 'recents', 'compare']) localStorage.setItem(`food:${key}`, saved);
+  });
+  await page.reload();
+  await page.getByRole('link', { name: 'Gone burger' }).first().click();
+  await expect(page.getByText('That food does not exist.')).toBeVisible();
+  await page.getByRole('link', { name: 'Back to search' }).click();
+  await expect(page.getByRole('link', { name: 'Wicked Wings' })).toHaveCount(2);
+  await expect(page.getByRole('link', { name: 'Gone burger' })).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('food:compare'))).not.toContain('Gone burger');
+});
+
+test('compare forgets saved foods that no longer exist', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() =>
+    localStorage.setItem('food:compare', JSON.stringify([{ id: 'usda-170320', name: 'Gone burger' }, { id: 'kfc-au-wicked-wings', name: 'Wicked Wings' }])),
+  );
+  await page.goto('/compare');
+  await expect(page.getByRole('columnheader', { name: /Wicked Wings/ })).toBeVisible();
+  await expect(page.getByRole('navigation').getByRole('link', { name: /Compare/ })).toHaveText('Compare (1)');
+});

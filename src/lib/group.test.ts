@@ -63,7 +63,6 @@ test('every result appears exactly once', () => {
 test('sections follow best rank, US data always last', () => {
   const s = groupResults([
     food('Wicked Wings', { source: 'chain', kind: 'fast_food' }),
-    food('KFC, wing', { source: 'usda', region: 'us', kind: 'fast_food' }),
     food('Chicken, wing, raw'),
   ]);
   expect(s.map((x) => x.key)).toEqual(['fast_food', 'ingredients']);
@@ -71,7 +70,6 @@ test('sections follow best rank, US data always last', () => {
   expect(s2.map((x) => x.key)).toEqual(['ingredients', 'us']);
 });
 
-test('US fast food sits with fast food; empty input gives no sections', () => {
-  expect(groupResults([food('KFC, wing', { source: 'usda', region: 'us', kind: 'fast_food' })])[0].key).toBe('fast_food');
+test('empty input gives no sections', () => {
   expect(groupResults([])).toEqual([]);
 });

@@ -27,7 +27,7 @@ test('a 16 year old is not warned about vitamin A from beta-carotene-rich spinac
 
 test('every AU chain has at least 5 items and every item has energy', () => {
   const chains = db
-    .prepare("SELECT c.slug, count(f.id) n FROM chains c LEFT JOIN foods f ON f.chain = c.slug WHERE c.region = 'au' GROUP BY c.slug")
+    .prepare("SELECT c.slug, count(f.id) n FROM chains c LEFT JOIN foods f ON f.chain = c.slug GROUP BY c.slug")
     .all() as { slug: string; n: number }[];
   expect(chains).toHaveLength(6);
   for (const c of chains) expect(c.n, c.slug).toBeGreaterThanOrEqual(5);

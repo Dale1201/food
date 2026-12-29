@@ -54,17 +54,19 @@ export function FinderForm({
           <option value="serve">per serve</option>
         </select>
       )}
-      <select aria-label="Kind" className={field} value={kind} onChange={(e) => set('k', e.target.value)}>
+      <select aria-label="Kind" className={`${field} ${overall && kind === 'fast_food' ? 'max-sm:col-span-2' : ''}`} value={kind} onChange={(e) => set('k', e.target.value)}>
         <option value="">All foods</option>
         <option value="ingredient">Ingredients</option>
         <option value="dish">Dishes</option>
         <option value="fast_food">Fast food</option>
       </select>
-      <select aria-label="Region" className={`${field} ${overall ? '' : 'max-sm:col-span-2'}`} value={region} onChange={(e) => set('r', e.target.value)}>
-        <option value="au">Australian data</option>
-        <option value="us">US data</option>
-        <option value="all">Both</option>
-      </select>
+      {kind !== 'fast_food' && (
+        <select aria-label="Region" className={`${field} ${overall ? '' : 'max-sm:col-span-2'}`} value={region} onChange={(e) => set('r', e.target.value)}>
+          <option value="au">Australian data</option>
+          <option value="us">US data</option>
+          <option value="all">Both</option>
+        </select>
+      )}
       {!overall && (
         <fieldset className="flex max-sm:col-span-2 min-h-11 items-center sm:min-h-0 gap-1 rounded-md border border-line p-0.5 text-sm">
           <legend className="sr-only">Sort by</legend>

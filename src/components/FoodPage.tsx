@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { Db } from '@/lib/db';
 import { getFood } from '@/lib/queries';
 import { foodHref } from '@/lib/routes';
+import { forgetFoods } from '@/lib/store';
 import { Badge } from './Badge';
 import { FoodActions } from './FoodActions';
 import { FoodView } from './FoodView';
@@ -16,9 +17,14 @@ export function FoodPage() {
   return <WithDb>{(db) => <Food key={id} db={db} id={id} />}</WithDb>;
 }
 
+function MissingFood({ id }: { id: string }) {
+  useEffect(() => forgetFoods([id]), [id]);
+  return <NotFound message="That food does not exist." href="/" link="Back to search" />;
+}
+
 function Food({ db, id }: { db: Db; id: string }) {
   const food = useMemo(() => getFood(db, id), [db, id]);
-  if (!food) return <NotFound message="That food does not exist." href="/" link="Back to search" />;
+  if (!food) return <MissingFood id={id} />;
   return (
     <article className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
@@ -36,9 +42,15 @@ function Food({ db, id }: { db: Db; id: string }) {
           {food.estimateRef && (
             <p className="mt-2 text-xs text-muted">
               Values marked estimated are borrowed from{' '}
-              <Link className="underline" href={foodHref(food.estimateRef.id)}>
-                {food.estimateRef.name}
-              </Link>
+              {food.estimateRef.id ? (
+                <Link className="underline" href={foodHref(food.estimateRef.id)}>
+                  {food.estimateRef.name}
+                </Link>
+              ) : (
+                <a className="underline" href={food.estimateRef.url ?? undefined} target="_blank" rel="noreferrer">
+                  {food.estimateRef.name} (US data)
+                </a>
+              )}
               .
             </p>
           )}
