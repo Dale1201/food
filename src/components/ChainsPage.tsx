@@ -1,12 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import type { Db } from '@/lib/db';
 import { menuSummary } from '@/lib/menu';
 import { getChain, listChains } from '@/lib/queries';
 import { chainHref } from '@/lib/routes';
-import { useDb } from '@/lib/useDb';
 import { Badge } from './Badge';
 import { FastFoodFinder } from './FastFoodFinder';
 import { FoodRow } from './FoodRow';
@@ -15,12 +14,6 @@ import { WithDb } from './WithDb';
 
 export function ChainsPage() {
   const slug = useSearchParams().get('c');
-  const { status } = useDb();
-  const [openedLoading] = useState(status === 'loading');
-  // The browser looks for the section in the address before the menu has loaded.
-  useEffect(() => {
-    if (openedLoading && status === 'ready') document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }, [openedLoading, status]);
   return <WithDb>{(db) => (slug ? <ChainMenu db={db} slug={slug} /> : <ChainList db={db} />)}</WithDb>;
 }
 
@@ -53,6 +46,13 @@ function ChainList({ db }: { db: Db }) {
 
 const sectionId = (category: string) => `menu-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
+// Not a link: with a section in the address, going back from an item would open that section, not where you were.
+function showSection(category: string) {
+  const section = document.getElementById(sectionId(category));
+  section?.scrollIntoView();
+  section?.focus({ preventScroll: true });
+}
+
 function ChainMenu({ db, slug }: { db: Db; slug: string }) {
   const chain = useMemo(() => getChain(db, slug), [db, slug]);
   if (!chain) return <NotFound message="That menu does not exist." href="/chains" link="All menus" />;
@@ -64,16 +64,16 @@ function ChainMenu({ db, slug }: { db: Db; slug: string }) {
         {groups.length > 1 && (
           <nav aria-label="Menu sections" className="mt-3 flex flex-wrap gap-2">
             {groups.map(([cat, items]) => (
-              <a key={cat} href={`#${sectionId(cat)}`} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-sm hover:border-accent sm:h-8">
+              <button key={cat} type="button" onClick={() => showSection(cat)} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-sm hover:border-accent sm:h-8">
                 {cat}
                 <span className="text-xs tabular-nums text-muted">{items.length}</span>
-              </a>
+              </button>
             ))}
           </nav>
         )}
       </div>
       {groups.map(([cat, items]) => (
-        <section key={cat} id={sectionId(cat)} className="scroll-mt-[calc(var(--safe-top)+5rem)]">
+        <section key={cat} id={sectionId(cat)} tabIndex={-1} className="outline-none scroll-mt-[calc(var(--safe-top)+5rem)]">
           <h2 className="mb-1 text-sm font-medium text-muted">{cat}</h2>
           <div className="divide-y divide-line">
             {items.map((f) => (

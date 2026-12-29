@@ -24,33 +24,24 @@ test('a food page names the source of its macros', async ({ page }) => {
 test.describe('on a 360px phone', () => {
   test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
 
-  test('a section link jumps to that part of a long menu, clear of the header', async ({ page }) => {
+  test('a section button jumps to that part of a long menu, clear of the header', async ({ page }) => {
     await page.goto('/chains?c=soul-origin-au');
-    const link = page.getByRole('navigation', { name: 'Menu sections' }).getByRole('link', { name: /Wraps/ });
-    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(40);
-    await link.tap();
+    const button = page.getByRole('navigation', { name: 'Menu sections' }).getByRole('button', { name: /Wraps/ });
+    expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(40);
+    await button.tap();
     const heading = page.getByRole('heading', { name: 'Wraps' });
     await expect(heading).toBeInViewport();
     const header = (await page.getByRole('banner').boundingBox())!;
     expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height);
-    await expect(page).toHaveURL(/\/chains\?c=soul-origin-au#menu-wraps$/);
-  });
-
-  test('opening or reloading a section link shows that section once the menu has loaded', async ({ page }) => {
-    await page.goto('/chains?c=soul-origin-au#menu-wraps');
-    const heading = page.getByRole('heading', { name: 'Wraps' });
-    await expect(heading).toBeInViewport();
-    await page.reload();
-    await expect(heading).toBeInViewport();
   });
 
   test('going back to a menu returns to where it was, not to the section', async ({ page }) => {
     await page.goto('/chains?c=soul-origin-au');
-    await page.getByRole('navigation', { name: 'Menu sections' }).getByRole('link', { name: /Buns/ }).tap();
-    const item = page.getByRole('link', { name: /^Chicken Caesar Salad/ });
+    await page.getByRole('navigation', { name: 'Menu sections' }).getByRole('button', { name: /Buns/ }).tap();
+    const item = page.getByRole('link', { name: /^Carrot Cake/ });
     await item.scrollIntoViewIfNeeded();
     await item.click();
-    await expect(page.getByRole('heading', { name: 'Chicken Caesar Salad' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Carrot Cake' })).toBeVisible();
     await page.goBack();
     await expect(item).toBeInViewport();
   });
