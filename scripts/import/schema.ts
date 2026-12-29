@@ -4,11 +4,11 @@ import type { FoodKind, FoodSource, Quality, Region } from '@/lib/types';
 
 export function createSchema(db: Database.Database) {
   db.exec(`
-    CREATE TABLE chains (slug TEXT PRIMARY KEY, name TEXT NOT NULL, region TEXT NOT NULL, aliases TEXT NOT NULL);
+    CREATE TABLE chains (slug TEXT PRIMARY KEY, name TEXT NOT NULL, aliases TEXT NOT NULL);
     CREATE TABLE foods (
       id TEXT PRIMARY KEY, source TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL,
       category TEXT, chain TEXT REFERENCES chains(slug), region TEXT NOT NULL,
-      estimate_ref TEXT, source_url TEXT, nrf REAL, grade TEXT,
+      estimate_ref TEXT, estimate_name TEXT, estimate_url TEXT, source_url TEXT, nrf REAL, grade TEXT,
       protein_type TEXT, protein_basis TEXT, weakest_aa TEXT, amino_score REAL
     );
     CREATE TABLE food_nutrients (

@@ -5,19 +5,26 @@ const db = new Database('public/food.db', { readonly: true, fileMustExist: true 
 const val = (id: string, key: string) =>
   (db.prepare('SELECT per_100g v FROM food_nutrients WHERE food_id = ? AND key = ?').get(id, key) as { v: number } | undefined)?.v;
 
-test("McDonald's cheeseburger imported as US fast food with measured values", () => {
-  expect(db.prepare("SELECT name, kind, chain, region FROM foods WHERE id = 'usda-170320'").get())
-    .toEqual({ name: "McDONALD'S, Cheeseburger", kind: 'fast_food', chain: 'mcdonalds-us', region: 'us' });
-  expect(val('usda-170320', 'sodium')).toBe(626);
-  expect(val('usda-170320', 'energy_kj')).toBe(1100);
-  expect(val('usda-170320', 'iron')).toBe(2.35);
+test('fast food is Australian only, in foods and in search', () => {
+  expect(db.prepare("SELECT DISTINCT region FROM foods WHERE kind = 'fast_food'").pluck().all()).toEqual(['au']);
+  expect(db.prepare('SELECT count(*) FROM foods_fts WHERE food_id NOT IN (SELECT id FROM foods)').pluck().get()).toBe(0);
 });
 
-test('KFC wing has portions', () => {
-  const p = db.prepare("SELECT label, grams FROM portions WHERE food_id = 'usda-170347' AND is_default = 1").get();
-  expect(p).toEqual({ label: '1 wing, with skin', grams: 60 });
+test('an estimate borrowed from removed US fast food still names and links its source', () => {
+  expect(db.prepare("SELECT estimate_ref, estimate_name, estimate_url FROM foods WHERE id = 'mcdonalds-au-cheeseburger'").get()).toEqual({
+    estimate_ref: null,
+    estimate_name: "McDONALD'S, Cheeseburger",
+    estimate_url: 'https://fdc.nal.usda.gov/food-details/170320/nutrients',
+  });
 });
 
-test('7,793 SR Legacy foods', () => {
-  expect((db.prepare("SELECT count(*) c FROM foods WHERE source = 'usda'").get() as { c: number }).c).toBe(7793);
+test('raw egg keeps its measured values and default portion', () => {
+  expect(val('usda-171287', 'sodium')).toBe(142);
+  expect(val('usda-171287', 'energy_kj')).toBe(599);
+  expect(val('usda-171287', 'iron')).toBe(1.75);
+  expect(db.prepare("SELECT label, grams FROM portions WHERE food_id = 'usda-171287' AND is_default = 1").get()).toEqual({ label: '1 large', grams: 50 });
+});
+
+test('7,793 SR Legacy foods minus 312 fast foods', () => {
+  expect((db.prepare("SELECT count(*) c FROM foods WHERE source = 'usda'").get() as { c: number }).c).toBe(7793 - 312);
 });

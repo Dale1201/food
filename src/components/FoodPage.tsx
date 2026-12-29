@@ -36,9 +36,15 @@ function Food({ db, id }: { db: Db; id: string }) {
           {food.estimateRef && (
             <p className="mt-2 text-xs text-muted">
               Values marked estimated are borrowed from{' '}
-              <Link className="underline" href={foodHref(food.estimateRef.id)}>
-                {food.estimateRef.name}
-              </Link>
+              {food.estimateRef.id ? (
+                <Link className="underline" href={foodHref(food.estimateRef.id)}>
+                  {food.estimateRef.name}
+                </Link>
+              ) : (
+                <a className="underline" href={food.estimateRef.url ?? undefined} target="_blank" rel="noreferrer">
+                  {food.estimateRef.name} (US data)
+                </a>
+              )}
               .
             </p>
           )}

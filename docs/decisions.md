@@ -11,6 +11,8 @@ Agreed with the user, and not visible from the code alone.
 - Every push to `master` publishes the APK, food data included, as a public GitHub release.
   FSANZ licenses its data under CC BY 4.0, so the credit on the Profile page has to stay.
 - "My day" is one working day. Dated history was declined.
+- Fast food is Australian menus only.
+  US fast food is used during import to estimate Australian menu values, then dropped.
 - Out of scope: recipe-per-serve splitting, barcode scanning, device sync.
 
 ## Showing nutrient values

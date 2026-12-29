@@ -5,27 +5,11 @@ import path from 'node:path';
 import { mapUsdaNutrients, toNum, usdaProfile } from './maps';
 import { statements } from './schema';
 
-const US_CHAINS: [slug: string, name: string, prefix: RegExp, aliases: string][] = [
-  ['mcdonalds-us', "McDonald's (US)", /^McDONALD'S,/i, 'mcdonalds maccas mcd'],
-  ['kfc-us', 'KFC (US)', /^KFC,/i, 'kfc kentucky'],
-  ['burger-king-us', 'Burger King (US)', /^BURGER KING,/i, 'burger king hungry jacks'],
-  ['wendys-us', "Wendy's (US)", /^WENDY'S,/i, 'wendys'],
-  ['subway-us', 'Subway (US)', /^SUBWAY,/i, 'subway'],
-  ['dominos-us', "Domino's (US)", /^DOMINO'S/i, 'dominos'],
-  ['pizza-hut-us', 'Pizza Hut (US)', /^PIZZA HUT/i, 'pizza hut'],
-  ['taco-bell-us', 'Taco Bell (US)', /^TACO BELL/i, 'taco bell'],
-  ['popeyes-us', 'Popeyes (US)', /^POPEYES/i, 'popeyes'],
-  ['papa-johns-us', "Papa John's (US)", /^PAPA JOHN'S/i, 'papa johns'],
-  ['little-caesars-us', 'Little Caesars (US)', /^LITTLE CAESARS/i, 'little caesars'],
-];
-
 const read = (dir: string, f: string): Record<string, string>[] => parse(readFileSync(path.join(dir, f)), { columns: true });
 
 export function importUsda(db: Database.Database, rawDir: string): number {
   const dir = path.join(rawDir, 'usda');
   const { insertFood, insertNutrient, insertPortion, setAminoProfile } = statements(db);
-  const insertChain = db.prepare('INSERT INTO chains (slug, name, region, aliases) VALUES (?, ?, ?, ?)');
-  for (const [slug, name, , aliases] of US_CHAINS) insertChain.run(slug, name, 'us', aliases);
 
   const categories = new Map(read(dir, 'food_category.csv').map((c) => [c.id, c.description]));
   const units = new Map(read(dir, 'measure_unit.csv').map((u) => [u.id, u.name]));
@@ -49,14 +33,13 @@ export function importUsda(db: Database.Database, rawDir: string): number {
     const id = `usda-${f.fdc_id}`;
     const category = categories.get(f.food_category_id) ?? null;
     const kind = category === 'Fast Foods' ? 'fast_food' : category && /Restaurant|Meals/.test(category) ? 'dish' : 'ingredient';
-    const chain = kind === 'fast_food' ? (US_CHAINS.find(([, , re]) => re.test(f.description))?.[0] ?? null) : null;
     insertFood({
       id,
       source: 'usda',
       name: f.description,
       kind,
       category,
-      chain,
+      chain: null,
       region: 'us',
       estimate_ref: null,
       source_url: `https://fdc.nal.usda.gov/food-details/${f.fdc_id}/nutrients`,

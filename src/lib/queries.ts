@@ -40,14 +40,14 @@ export function searchFoods(db: Db, q: string, limit = 30): FoodSummary[] {
 }
 
 export function getFood(db: Db, id: string): FoodDetail | null {
-  const [r] = db.all<SummaryRow & { category: string | null; sourceUrl: string | null; estimateRefId: string | null; estimateRefName: string | null }>(
+  const [r] = db.all<SummaryRow & { category: string | null; sourceUrl: string | null; estimateRefId: string | null; estimateName: string | null; estimateUrl: string | null }>(
     `SELECT ${SUMMARY_COLS}, f.category, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
-        (SELECT name FROM foods WHERE id = f.estimate_ref) AS estimateRefName
+        f.estimate_name AS estimateName, f.estimate_url AS estimateUrl
       FROM foods f ${SUMMARY_JOINS} WHERE f.id = ?`,
     [id],
   );
   if (!r) return null;
-  const { category, sourceUrl, estimateRefId, estimateRefName, ...summary } = r;
+  const { category, sourceUrl, estimateRefId, estimateName, estimateUrl, ...summary } = r;
   const nutrients = db.all<NutrientValue>('SELECT key, per_100g AS per100, quality FROM food_nutrients WHERE food_id = ?', [id]);
   const portions = db
     .all<Omit<Portion, 'isDefault'> & { isDefault: number }>('SELECT label, grams, is_default AS isDefault FROM portions WHERE food_id = ? ORDER BY sort', [id])
@@ -58,7 +58,7 @@ export function getFood(db: Db, id: string): FoodDetail | null {
     sourceUrl,
     nutrients,
     portions,
-    estimateRef: estimateRefId ? { id: estimateRefId, name: estimateRefName ?? estimateRefId } : null,
+    estimateRef: estimateName ? { id: estimateRefId, name: estimateName, url: estimateUrl } : null,
   };
 }
 
@@ -67,14 +67,14 @@ export function getFoods(db: Db, ids: string[]): FoodDetail[] {
 }
 
 export function listChains(db: Db) {
-  return db.all<{ slug: string; name: string; region: Region; count: number }>(
-    `SELECT c.slug, c.name, c.region, count(f.id) AS count FROM chains c JOIN foods f ON f.chain = c.slug
-      GROUP BY c.slug ORDER BY c.region, c.name`,
+  return db.all<{ slug: string; name: string; count: number }>(
+    `SELECT c.slug, c.name, count(f.id) AS count FROM chains c JOIN foods f ON f.chain = c.slug
+      GROUP BY c.slug ORDER BY c.name`,
   );
 }
 
 export function getChain(db: Db, slug: string) {
-  const [c] = db.all<{ slug: string; name: string; region: Region }>('SELECT slug, name, region FROM chains WHERE slug = ?', [slug]);
+  const [c] = db.all<{ slug: string; name: string }>('SELECT slug, name FROM chains WHERE slug = ?', [slug]);
   if (!c) return null;
   const items = db
     .all<SummaryRow & { category: string | null }>(`SELECT ${SUMMARY_COLS}, f.category FROM foods f ${SUMMARY_JOINS} WHERE f.chain = ? ORDER BY f.category, f.name`, [slug])

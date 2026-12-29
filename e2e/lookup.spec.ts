@@ -230,3 +230,18 @@ test('the FSANZ licence credit is on the Profile page', async ({ page }) => {
   await expect(page.getByTestId('data-sources')).toContainText('© Food Standards Australia New Zealand');
   await expect(page.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
 });
+
+test('fast food is Australian only; estimates link out to their US source', async ({ page }) => {
+  await page.goto('/chains');
+  await expect(page.getByRole('main').getByRole('link')).toHaveCount(6);
+  await expect(page.getByText(/US menus|\(US\)/)).toHaveCount(0);
+  await page.goto('/food?id=mcdonalds-au-cheeseburger');
+  await expect(page.getByRole('link', { name: "McDONALD'S, Cheeseburger (US data)" })).toHaveAttribute('href', /fdc\.nal\.usda\.gov/);
+});
+
+test('finder hides the region choice for fast food and ignores a US filter', async ({ page }) => {
+  await page.goto('/finder?n=protein&r=us');
+  await page.getByLabel('Kind').selectOption('fast_food');
+  await expect(page.getByLabel('Region')).toHaveCount(0);
+  await expect(page.getByTestId('finder-results').getByText('KFC').first()).toBeVisible();
+});

@@ -68,13 +68,13 @@ export function estimateFromRef(ref: { key: string; per_100g: number }[], item: 
 
 export function importChains(db: Database.Database, chainsDir: string): number {
   const { insertFood, insertNutrient, insertPortion } = statements(db);
-  const insertChain = db.prepare('INSERT INTO chains (slug, name, region, aliases) VALUES (?, ?, ?, ?)');
+  const insertChain = db.prepare('INSERT INTO chains (slug, name, aliases) VALUES (?, ?, ?)');
   const refValues = db.prepare("SELECT key, per_100g FROM food_nutrients WHERE food_id = ? AND key NOT LIKE 'raw:%'");
   const refExists = db.prepare('SELECT 1 FROM foods WHERE id = ?');
   let n = 0;
   for (const f of readdirSync(chainsDir).filter((x) => x.endsWith('.json')).sort()) {
     const chain = validateChainFile(JSON.parse(readFileSync(path.join(chainsDir, f), 'utf8')), f);
-    insertChain.run(chain.slug, chain.name, 'au', chain.aliases.join(' '));
+    insertChain.run(chain.slug, chain.name, chain.aliases.join(' '));
     for (const it of chain.items) {
       if (it.estimate_from && !refExists.get(it.estimate_from)) throw new Error(`${f}: ${it.slug} estimate_from ${it.estimate_from} not found`);
       const id = `${chain.slug}-${it.slug}`;
