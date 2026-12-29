@@ -3,21 +3,37 @@ import { NUTRIENT_BY_KEY, type NutrientKey } from '@/lib/nutrients';
 import { orderMicros } from '@/lib/priority';
 import type { Profile } from '@/lib/profile';
 import { amountsFor } from '@/lib/serving';
-import { qualitiesOf } from '@/lib/totals';
+import { qualitiesOf, type Totals } from '@/lib/totals';
 import type { FoodDetail, Quality } from '@/lib/types';
 import { ulAmount } from '@/lib/warnings';
 
-export interface MicroRow {
+export interface AmountRow {
   key: NutrientKey;
   name: string;
   unit: string;
   amount: number | null;
-  target: number;
-  fraction: number | null;
   quality: Quality | null;
-  overUl: boolean;
   missingCount: number;
 }
+
+export interface MicroRow extends AmountRow {
+  target: number;
+  fraction: number | null;
+  overUl: boolean;
+}
+
+const amountRow = (key: NutrientKey, { amounts, qualities, missing }: Totals): AmountRow => ({
+  key,
+  name: NUTRIENT_BY_KEY[key].name,
+  unit: NUTRIENT_BY_KEY[key].unit,
+  amount: amounts[key] ?? null,
+  quality: qualities[key] ?? null,
+  missingCount: missing[key] ?? 0,
+});
+
+const OTHER_KEYS: NutrientKey[] = ['trans_fat', 'added_sugars', 'omega6', 'cholesterol', 'caffeine', 'alcohol', 'water'];
+
+export const otherRows = (totals: Totals): AmountRow[] => OTHER_KEYS.map((key) => amountRow(key, totals));
 
 export function microRowsFromAmounts(
   amounts: Partial<Record<NutrientKey, number>>,
@@ -28,18 +44,13 @@ export function microRowsFromAmounts(
   const targets = targetsFor(profile);
   const rows = orderMicros(profile).map((key): MicroRow => {
     const t = targets[key]!;
-    const amount = amounts[key] ?? null;
+    const row = amountRow(key, { amounts, qualities, missing });
     const ulValue = ulAmount(key, amounts);
     return {
-      key,
-      name: NUTRIENT_BY_KEY[key].name,
-      unit: NUTRIENT_BY_KEY[key].unit,
-      amount,
+      ...row,
       target: t.amount,
-      fraction: amount === null ? null : amount / t.amount,
-      quality: qualities[key] ?? null,
+      fraction: row.amount === null ? null : row.amount / t.amount,
       overUl: ulValue !== undefined && t.ul !== undefined && ulValue > t.ul,
-      missingCount: missing[key] ?? 0,
     };
   });
   return [...rows.filter((r) => r.amount !== null), ...rows.filter((r) => r.amount === null)];

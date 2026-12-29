@@ -17,13 +17,14 @@ const PAGES: [name: string, url: string, ready: (page: Page) => ReturnType<Page[
   ['home', '/', (p) => p.getByLabel('Search foods')],
   ['search', '/?q=egg', (p) => p.getByTestId('section-ingredients')],
   ['food', '/food?id=kfc-au-wicked-wings', (p) => p.getByTestId('micros-mineral')],
+  ['food with alcohol', '/food?id=fsanz-F009571', (p) => p.getByTestId('other-nutrients')],
   ['incomplete protein', '/food?id=usda-168935', (p) => p.getByTestId('protein-type')],
   ['chains', '/chains', (p) => p.getByRole('heading', { name: 'Fast food' })],
   ['chain menu', '/chains?c=mcdonalds-au', (p) => p.getByRole('heading', { level: 1 })],
   ['finder', '/finder?n=protein_incomplete&b=serve&r=all', (p) => p.getByTestId('finder-results')],
   ['finder overall', '/finder?n=overall', (p) => p.getByTestId('finder-results')],
   ['compare four', '/compare?ids=kfc-au-wicked-wings,mcdonalds-au-cheeseburger,fsanz-F008761,usda-168935', (p) => p.getByRole('row', { name: /Protein type/ })],
-  ['day', '/day', (p) => p.getByTestId('micros-mineral')],
+  ['day', '/day', (p) => p.getByTestId('other-nutrients')],
   ['profile', '/profile', (p) => p.getByTestId('profile-order')],
 ];
 

@@ -14,6 +14,7 @@ import { MacroCard } from './MacroCard';
 import { ProteinType } from './ProteinType';
 import { MicroList } from './MicroList';
 import { buildMicroRows } from './micro-rows';
+import { OtherNutrients } from './OtherNutrients';
 import { ServingPicker } from './ServingPicker';
 
 export function FoodView({ food }: { food: FoodDetail }) {
@@ -36,6 +37,7 @@ export function FoodView({ food }: { food: FoodDetail }) {
       </div>
       <MacroCard amounts={amounts} qualities={qualities} warnings={warnings} proteinNote={<ProteinType food={food} />} />
       <MicroList rows={rows} />
+      <OtherNutrients amounts={amounts} qualities={qualities} missing={{}} />
       {raw.length > 0 && (
         <details className="text-sm">
           <summary className="cursor-pointer text-muted">Other components ({raw.length})</summary>

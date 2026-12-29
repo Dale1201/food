@@ -9,6 +9,7 @@ import { warningsFor } from '@/lib/warnings';
 import { MacroCard } from '../MacroCard';
 import { MicroList } from '../MicroList';
 import { microRowsFromAmounts } from '../micro-rows';
+import { OtherNutrients } from '../OtherNutrients';
 
 export function DayTotals({ totals, protein }: { totals: Totals; protein: { complete: number; incomplete: number; unknown: number } }) {
   const [profile] = useStore('profile', parseProfile);
@@ -41,6 +42,7 @@ export function DayTotals({ totals, protein }: { totals: Totals; protein: { comp
         }
       />
       <MicroList rows={rows} />
+      <OtherNutrients {...totals} />
     </section>
   );
 }
