@@ -161,7 +161,7 @@ test('custom food pages fit a 360px phone with finger-sized controls', async ({ 
     const problems = await page.evaluate(() => [
       ...(document.documentElement.scrollWidth > innerWidth ? ['page scrolls sideways'] : []),
       ...[...document.querySelectorAll('main *')].filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5 && !el.closest('.sr-only')).map((el) => `wide ${el.className}`),
-      ...[...document.querySelectorAll('main button, main input:not([type=radio]), main select')].filter((el) => el.getBoundingClientRect().height < 40).map((el) => `short ${el.outerHTML}`),
+      ...[...document.querySelectorAll('main button, main input:not([type=radio]), main select')].filter((el) => el.checkVisibility() && el.getBoundingClientRect().height < 40).map((el) => `short ${el.outerHTML}`),
     ]);
     expect(problems, url).toEqual([]);
   }

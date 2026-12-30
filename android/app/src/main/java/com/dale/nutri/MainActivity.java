@@ -3,6 +3,7 @@ package com.dale.nutri;
 import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
@@ -10,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
+import java.io.File;
 
 public class MainActivity extends BridgeActivity {
 
@@ -44,6 +46,23 @@ public class MainActivity extends BridgeActivity {
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         paintBackground();
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        deleteOldLabelPhotos();
+    }
+
+    // Capacitor leaves every photo it takes for the page in this folder. The newest may still be in use.
+    private void deleteOldLabelPhotos() {
+        File dir = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        File[] photos = dir == null ? null : dir.listFiles();
+        if (photos == null) return;
+        long anHourAgo = System.currentTimeMillis() - 3_600_000;
+        for (File photo : photos) {
+            if (photo.lastModified() < anHourAgo) photo.delete();
+        }
     }
 
     private void paintBackground() {

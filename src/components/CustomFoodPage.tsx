@@ -18,7 +18,7 @@ export function CustomFoodPage() {
     <div className="mx-auto max-w-xl space-y-6">
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">{food ? 'Edit food' : 'Add a food from its label'}</h1>
-        <p className="mt-1 text-sm text-muted">Copy the Nutrition Information Panel from the packet. Saved on this device only.</p>
+        <p className="mt-1 text-sm text-muted">Take a photo of the Nutrition Information Panel, or type it in. Saved on this device only.</p>
       </header>
       <CustomFoodForm key={id} food={food} name={params.get('name') ?? ''} meal={MEALS.find((m) => m.id === params.get('meal'))} />
     </div>
