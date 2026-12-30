@@ -1,4 +1,4 @@
-# Food
+# Egg
 
 An offline app for looking up the nutrition of Australian ingredients, dishes and fast food.
 
@@ -13,7 +13,7 @@ npm run dev          # http://localhost:3000
 
 ## Android app
 
-On an Android phone, download [Nutri.apk](https://github.com/Dale1201/food/releases/latest/download/Nutri.apk), open it, and allow the install.
+On an Android phone, download [Egg.apk](https://github.com/Dale1201/food/releases/latest/download/Egg.apk), open it, and allow the install.
 Every push to `master` publishes a new release, which installs over the previous one and keeps your data.
 
 ### Build it yourself
@@ -29,6 +29,7 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 Your profile, goals, favourites, saved meals, own foods and "My day" are saved on the phone and survive updates.
 If phone backup is on, Android may also keep a copy in your Google account.
 Uninstalling the app deletes them, so save a backup from the Profile page first.
+The app was once called Nutri, and the package ID, signing key and backup format keep that name so updates and old backups still work.
 The first build creates a signing key in `~/.config/nutri-android/`.
 Back that folder up: an installed app can only be updated by an APK signed with the same key.
 

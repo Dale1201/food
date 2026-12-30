@@ -36,7 +36,7 @@ test('save a backup, clear the browser, then restore it', async ({ page }) => {
   await seed(page, SAVED);
   const before = await stored(page);
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save a backup' }).click()]);
-  expect(download.suggestedFilename()).toMatch(/^nutri-backup-\d{4}-\d\d-\d\d\.json$/);
+  expect(download.suggestedFilename()).toMatch(/^egg-backup-\d{4}-\d\d-\d\d\.json$/);
   await expect(page.getByTestId('backup').getByRole('status')).toContainText('Check that it is in your downloads');
   const file = await readFile(await download.path(), 'utf8');
 
@@ -77,8 +77,8 @@ test('a file that is not a usable backup is refused in plain words', async ({ pa
   await seed(page, SAVED);
   const before = await stored(page);
   for (const [text, message] of [
-    ['holiday photos', 'not a Nutri backup'],
-    [backupOf(SAVED, 9), 'newer version of Nutri'],
+    ['holiday photos', 'not an Egg backup'],
+    [backupOf(SAVED, 9), 'newer version of Egg'],
     [backupOf({ favourites: 'gone' }), 'damaged'],
     [backupOf({}), 'nothing in this backup'],
   ]) {
