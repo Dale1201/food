@@ -95,6 +95,7 @@ export function importChains(db: Database.Database, chainsDir: string): number {
         region: 'au',
         estimate_ref: it.estimate_from,
         source_url: it.source_url,
+        description: null,
       });
       const quality = it.values_source === 'official' ? 'official' : 'reported';
       const per100 = Object.fromEntries(Object.entries(it.per_serve).map(([k, v]) => [k, (v / it.serve.grams) * 100]));

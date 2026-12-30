@@ -49,6 +49,7 @@ function Food({ db, id, grams }: { db: Db; id: string; grams?: number }) {
                 </span>
               )}
             </div>
+            {food.description && <p className="mt-3 max-w-prose text-sm">{food.description}</p>}
             {food.estimateRef && (
               <p className="mt-2 text-xs text-muted">
                 Values marked estimated are borrowed from{' '}

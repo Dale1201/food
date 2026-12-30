@@ -98,6 +98,8 @@ export function toFoodDetail(food: CustomFood): FoodDetail {
     energyKjPer100: amounts.energy_kj ?? null,
     proteinPer100: amounts.protein ?? null,
     category: null,
+    description: null,
+    ingredients: [],
     sourceUrl: null,
     estimateRef: null,
     density: unit === 'mL' ? 1 : null,
