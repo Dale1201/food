@@ -68,7 +68,7 @@ export const serialiseBackup = (data: SavedData, savedAt: Date): string =>
 
 export function backupFileName(date: Date): string {
   const two = (n: number) => String(n).padStart(2, '0');
-  return `egg-backup-${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}.json`;
+  return `yolk-backup-${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}.json`;
 }
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);

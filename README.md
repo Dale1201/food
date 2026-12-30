@@ -1,4 +1,4 @@
-# Egg
+# Yolk
 
 An offline app for looking up the nutrition of Australian ingredients, dishes and fast food.
 
@@ -13,7 +13,7 @@ npm run dev          # http://localhost:3000
 
 ## Android app
 
-On an Android phone, download [Egg.apk](https://github.com/Dale1201/food/releases/latest/download/Egg.apk), open it, and allow the install.
+On an Android phone, download [Yolk.apk](https://github.com/Dale1201/food/releases/latest/download/Yolk.apk), open it, and allow the install.
 Every push to `master` publishes a new release, which installs over the previous one and keeps your data.
 
 ### Build it yourself
