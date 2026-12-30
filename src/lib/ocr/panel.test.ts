@@ -178,3 +178,20 @@ test('keeps a real 9 when the panel gives no units', () => {
   ];
   expect(readPanel(photo(rows))).toMatchObject({ draft: { energy: '1799', nutrients: { protein: '1.9', fat: '19.9', sodium: '199' } }, checks: {} });
 });
+
+test('marks a small amount in grams that may be milligrams', () => {
+  const reading = readPanel(photo([...withRows({ Sodium: ['5g', null, '20g'] }), ['Iron', '0.6g', null, '2.4g']]));
+  expect(reading?.draft.nutrients.iron).toBe('2.4');
+  expect(reading?.checks).toEqual({ sodium: expect.stringContaining('Hard to read'), iron: expect.stringContaining('Hard to read') });
+});
+
+test('energy that lost its unit keeps a final 9', () => {
+  const reading = readPanel(photo([[null, 'per 100g'], ['Energy', '1799'], ['Protein', '2.4g'], ['Fat, total', '9.8g'], ['Sodium', '574mg']]));
+  expect(reading).toMatchObject({ draft: { energy: '1799' }, checks: { energy: expect.stringContaining('Hard to read') } });
+});
+
+test('asking which column it is does not hide that the label gives an upper limit', () => {
+  const reading = readPanel(photo([['Energy', '<40kJ'], ['Protein', '3.0g'], ['Fat, total', '1.2g']]));
+  expect(reading?.checks.energy).toContain('less than 40');
+  expect(reading?.checks.energy).toContain('per serve or per 100');
+});

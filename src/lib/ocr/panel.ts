@@ -190,6 +190,8 @@ function readRows(lines: TextLine[]): Row[] {
       .filter((a) => (key === 'energy' ? a.unit === null || a.unit === 'kj' || isKcal(a) : isMass(a.unit) || a.unit === null))
       // A unit in the row's name means the numbers have none, so their last digit is not a misread letter.
       .map((a) => (a.unit === null && labelUnit ? { ...a, unit: labelUnit, options: [a.read] } : a))
+      // Only a "g" is read as a 9, and energy has none.
+      .map((a) => (key === 'energy' ? { ...a, options: [a.read, ...a.options.filter((o) => o !== a.read)] } : a))
       .sort((a, b) => a.x - b.x);
     const kj = key === 'energy' ? kilojoules(line, lines) : [];
     const best = kj.length ? kj : amounts;
@@ -326,12 +328,15 @@ function inColumns(amounts: Amount[], centre: { left: number; right: number } | 
 /** The most sodium a food can hold, in grams per 100 g. Salt is 39% sodium. */
 const MOST_SODIUM = 40;
 
-function convert(key: RowKey, value: number, { unit }: Amount, witness: Amount | undefined): number {
+function convert(key: RowKey, { value, check }: Reading, { unit }: Amount, witness: Amount | undefined): Reading {
   const wanted = key === 'energy' ? null : NUTRIENT_BY_KEY[key].unit;
-  if (!isMass(unit) || !isMass(wanted)) return value;
-  // The first letter of "mg" and "µg" is easily missed.
-  if (unit === 'g' && (wanted === 'ug' || (wanted === 'mg' && (value > MOST_SODIUM || witness?.unit === 'mg')))) return value;
-  return Number(((value * IN_MG[unit]) / IN_MG[wanted]).toPrecision(6));
+  if (!isMass(unit) || !isMass(wanted)) return { value, check };
+  const converted = Number(((value * IN_MG[unit]) / IN_MG[wanted]).toPrecision(6));
+  if (unit !== 'g' || wanted === 'g') return { value: converted, check };
+  // The first letter of "mg" and "µg" is easily missed. Of these nutrients, only sodium is ever given in grams.
+  const lostLetter = witness?.unit === wanted || value > MOST_SODIUM;
+  if (lostLetter) return { value, check };
+  return { value: key === 'sodium' ? converted : value, check: check ?? HARD_TO_READ };
 }
 
 export function readPanel(found: TextLine[]): PanelReading | null {
@@ -367,14 +372,14 @@ export function readPanel(found: TextLine[]): PanelReading | null {
     const witness = basis === '100' ? serve : per100;
     if (!amount) continue;
     const matches = (value: number, other: number) => (basis === '100' ? agree(other, value, serving!) : agree(value, other, serving!));
-    const { value, check } = witness && witness !== amount && serving !== null ? readWith(amount, witness, matches) : readAlone(amount);
-    const converted = convert(key, value, amount, witness);
-    if (basis === '100' && key !== 'energy' && NUTRIENT_BY_KEY[key].unit === 'g' && converted > 100) continue;
-    if (key === 'energy') draft.energy = String(converted);
-    else draft.nutrients[key] = String(converted);
+    const reading = witness && witness !== amount && serving !== null ? readWith(amount, witness, matches) : readAlone(amount);
+    const { value, check } = convert(key, reading, amount, witness);
+    if (basis === '100' && key !== 'energy' && NUTRIENT_BY_KEY[key].unit === 'g' && value > 100) continue;
+    if (key === 'energy') draft.energy = String(value);
+    else draft.nutrients[key] = String(value);
     const field: DraftField = key;
     if (check) checks[field] = check;
   }
-  if (centre === null && header.serve === null && header.per100 === null && draft.energy) checks.energy = WHICH_COLUMN;
+  if (centre === null && header.serve === null && header.per100 === null && draft.energy) checks.energy = checks.energy ? `${checks.energy} ${WHICH_COLUMN}` : WHICH_COLUMN;
   return { draft, checks, mixedUp: Object.values(checks).filter((c) => c === COLUMNS_DISAGREE).length >= MIXED_UP_ROWS };
 }
