@@ -13,8 +13,7 @@ export function ProfileBanner() {
       Targets use a default adult profile.{' '}
       <Link href="/profile" className="text-accent underline">
         Set yours
-      </Link>{' '}
-      to rank vitamins and minerals for you.
+      </Link>
     </p>
   );
 }

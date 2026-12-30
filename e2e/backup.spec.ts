@@ -64,7 +64,7 @@ test('nothing changes until the replacement is confirmed, and Cancel keeps the c
   const confirm = page.getByTestId('restore-confirm');
   await expect(confirm.getByRole('heading')).toBeFocused();
   await expect(confirm).toContainText('1 favourite.');
-  await expect(confirm).toContainText('Current data on this device will be replaced.');
+  await expect(confirm).toContainText('This cannot be undone.');
   await expect(confirm).toContainText(/left as it is\s*Daily goals, saved meals/);
   expect(await stored(page)).toEqual(before);
   await confirm.getByRole('button', { name: 'Cancel' }).click();

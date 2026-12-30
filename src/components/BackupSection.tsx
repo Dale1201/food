@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  allLabels,
   backupFileName,
   describeData,
   labelsMissingFrom,
@@ -91,7 +90,7 @@ function ConfirmRestore({ fileName, backup, current, onCancel, onReplace }: {
         {kept.length > 0 && <Fact term="Not in this backup, so left as it is">{sentence(kept)}</Fact>}
       </dl>
       {!backup.complete && <p className="text-warn">Some of this file could not be read and will be left out.</p>}
-      <p>Current data on this device will be replaced. This cannot be undone.</p>
+      <p>This cannot be undone.</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={onReplace} className="rounded-md bg-danger px-3 py-1.5 font-medium text-bg">
           Replace my data
@@ -144,7 +143,7 @@ export function BackupSection() {
       <div>
         <h2 className="text-sm font-medium text-muted">Backup</h2>
         <p className="mt-1 text-xs leading-relaxed text-muted">
-          Uninstalling the app or clearing your browser deletes your data. A backup file holds your {list(allLabels())}. You keep the file, and Nutri never uploads it.
+          Uninstalling the app or clearing your browser deletes your data.
         </p>
       </div>
       <div className="flex flex-wrap gap-2">

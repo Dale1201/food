@@ -16,22 +16,19 @@ function Row({ row: r }: { row: MicroRow }) {
 }
 
 export function MicroList({ rows }: { rows: MicroRow[] }) {
+  // Vitamins fill the first column; minerals and omega-3 share the second.
   return (
-    <div>
-      <p className="mb-4 text-sm text-muted">% of your daily target, most important for you first</p>
-      {/* Vitamins fill the first column; minerals and omega-3 share the second. */}
-      <div className="grid gap-x-12 gap-y-8 md:grid-cols-2 md:grid-rows-[auto_1fr] md:*:first:row-span-2">
-        {groupMicroRows(rows).map(({ group, title, rows }) => (
-          <section key={group}>
-            <h2 className="mb-3 font-medium">{title}</h2>
-            <ul className="space-y-3" data-testid={`micros-${group}`}>
-              {rows.map((r) => (
-                <Row key={r.key} row={r} />
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+    <div className="grid gap-x-12 gap-y-8 md:grid-cols-2 md:grid-rows-[auto_1fr] md:*:first:row-span-2">
+      {groupMicroRows(rows).map(({ group, title, rows }) => (
+        <section key={group}>
+          <h2 className="mb-3 font-medium">{title}</h2>
+          <ul className="space-y-3" data-testid={`micros-${group}`}>
+            {rows.map((r) => (
+              <Row key={r.key} row={r} />
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

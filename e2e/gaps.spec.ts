@@ -140,7 +140,7 @@ test('past the energy goal, only light serves are offered', async ({ page }) => 
 
 test('says so when no gaps are left, and when nothing suitable fills the last one', async ({ page }) => {
   await openDay(page, { day: { lunch: FULL_DAY } });
-  await expect(page.getByTestId('fill-gaps')).toContainText('No suggestions.');
+  await expect(page.getByTestId('fill-gaps')).toContainText('No food fills these gaps well');
   await openDay(page, { day: { lunch: [...FULL_DAY, PEANUTS] } });
   await expect(page.getByTestId('fill-gaps')).toContainText('No gaps left');
   await expect(page.getByTestId('fill-gaps')).toContainText('no data: Vitamin K');
@@ -148,7 +148,7 @@ test('says so when no gaps are left, and when nothing suitable fills the last on
 
 test('hidden on an empty day, and when no food on the day is in the database', async ({ page }) => {
   await page.goto('/day');
-  await expect(page.getByText('Add foods with + in search')).toBeVisible();
+  await expect(page.getByTestId('meal-lunch')).toBeVisible();
   await expect(page.getByTestId('fill-gaps')).toHaveCount(0);
   await openDay(page, { day: { lunch: [item('gone-food', 100)] } });
   await expect(page.getByTestId('day-totals')).toBeVisible();

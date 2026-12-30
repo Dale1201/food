@@ -11,10 +11,16 @@ Agreed with the user, and not visible from the code alone.
   Nothing syncs between them, but a backup file from the Profile page can be restored on another device.
 - Every push to `master` publishes the APK, food data included, as a public GitHub release.
   FSANZ licenses its data under CC BY 4.0, so the credit on the Profile page has to stay.
+  The same goes for the NHMRC credit for the daily targets.
 - "My day" is one working day. Dated history was declined.
 - Fast food is Australian menus only.
   US fast food is used during import to estimate Australian menu values, then dropped.
 - Out of scope: recipe-per-serve splitting, barcode scanning, device sync.
+
+## Text in the app
+
+- Show text only when it is useful and not obvious from the screen around it.
+  Do not explain what a page or field is for, or repeat a heading in a placeholder.
 
 ## Showing nutrient values
 

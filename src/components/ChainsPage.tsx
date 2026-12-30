@@ -21,13 +21,7 @@ function ChainList({ db }: { db: Db }) {
   const chains = useMemo(() => listChains(db), [db]);
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Fast food</h1>
-        <p className="mt-1 text-xs text-muted">
-          Australian menus. Macros come from the chain&apos;s own nutrition guide (official) or a 3rd-party database. Vitamins and minerals are estimated from
-          a similar food.
-        </p>
-      </div>
+      <h1 className="text-2xl font-semibold tracking-tight">Fast food</h1>
       <FastFoodFinder db={db} chains={chains} />
       <section>
         <h2 className="mb-2 text-sm font-medium text-muted">Menus</h2>

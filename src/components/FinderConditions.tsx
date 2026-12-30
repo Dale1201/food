@@ -142,7 +142,7 @@ export function FinderConditions({ conditions, mainKey, basis }: { conditions: C
         </button>
         {conditions.length > 0 && (
           <p className="min-w-0 flex-1 basis-64 text-xs leading-relaxed text-muted">
-            Leaves out foods with no data for a nutrient chosen here. Estimated values can count, and are marked.
+            Foods with no data for these nutrients are left out.
           </p>
         )}
       </div>

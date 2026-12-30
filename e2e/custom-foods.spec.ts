@@ -127,7 +127,7 @@ test('a deleted food behaves like one that left the database', async ({ page }) 
   await page.getByRole('link', { name: 'Back to search' }).click();
   await expect(page.getByRole('link', { name: bar.name })).toHaveCount(0);
   await page.goto('/day');
-  await expect(page.getByText('(food not found in the current data)')).toBeVisible();
+  await expect(page.getByText('(food not found)')).toBeVisible();
 });
 
 test('says when the device is full, and keeps what was typed', async ({ page }) => {

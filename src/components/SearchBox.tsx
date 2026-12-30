@@ -30,7 +30,7 @@ export function SearchInput({ value, onChange }: { value: string; onChange?: (q:
       readOnly={!onChange}
       onChange={(e) => onChange?.(e.target.value)}
       onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-      placeholder="Search foods, e.g. spinach or big mac"
+      placeholder="Search foods"
       aria-label="Search foods"
       className="w-full rounded-lg border border-line bg-surface px-4 py-3 text-lg outline-none placeholder:text-muted focus:border-accent"
     />
@@ -70,7 +70,7 @@ function Results({ db, q }: { db: Db; q: string }) {
   if (!foods.length) {
     return (
       <div className="space-y-4 py-6">
-        <p className="text-muted">No foods match &ldquo;{q}&rdquo;. Packaged brands are not in the data, but you can type one in from its label.</p>
+        <p className="text-muted">No foods match &ldquo;{q}&rdquo;. Packaged brands are not included.</p>
         <Link prefetch={false} href={newFoodHref(q)} className="inline-block rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-bg hover:opacity-90">
           Add this food
         </Link>

@@ -61,8 +61,6 @@ export const describeData = (data: SavedData): string[] =>
     return (value === null ? null : STORES[key].describe(value)) ?? [];
   });
 
-export const allLabels = () => STORE_KEYS.map((key) => STORES[key].label);
-
 export const labelsMissingFrom = (data: SavedData) => STORE_KEYS.filter((key) => !data.has(key)).map((key) => STORES[key].label);
 
 export const serialiseBackup = (data: SavedData, savedAt: Date): string =>

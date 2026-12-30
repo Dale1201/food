@@ -15,7 +15,7 @@ const enter = async (page: Page, label: string, value: string) => {
 
 test('set goals in Profile, then compare the day with them', async ({ page }) => {
   await page.goto('/day');
-  await page.getByRole('link', { name: 'Set goals in Profile' }).click();
+  await page.getByRole('link', { name: 'Set daily goals' }).click();
   await enter(page, 'Energy (kcal)', '2000');
   await expect(page.getByTestId('energy-goal-kj')).toHaveText('8,368 kJ');
   await enter(page, 'Fat (g)', '15');
@@ -50,7 +50,7 @@ test('emptying a goal clears it, and an invalid entry keeps it', async ({ page }
   await page.reload();
   await expect(protein).toHaveValue('');
   await page.goto('/day');
-  await expect(page.getByText('No daily goals set.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Set daily goals' })).toBeVisible();
 });
 
 test('corrupt stored goals are ignored', async ({ page }) => {
@@ -75,8 +75,11 @@ test('the energy estimate becomes the goal only when asked, and the body details
   await page.goto('/profile');
   await expect(page.getByRole('button', { name: 'Use as energy goal' })).toHaveCount(0);
   await page.getByLabel('Height (cm)').fill('180');
-  await page.getByLabel('Weight (kg)').fill('80');
+  await page.getByLabel('Weight (kg)').fill('8');
+  await expect(page.getByTestId('energy-estimate')).toHaveText('');
   await page.getByLabel('Activity').selectOption({ label: 'Moderate exercise, 3-5 days a week' });
+  await expect(page.getByTestId('energy-estimate')).toHaveText('Height must be 100-250 cm and weight 30-300 kg.');
+  await page.getByLabel('Weight (kg)').fill('80');
   await expect(page.getByTestId('energy-estimate')).toContainText('About 2,760 kcal');
   await expect(page.getByLabel('Energy (kcal)')).toHaveValue('');
   await page.getByRole('button', { name: 'Use as energy goal' }).click();

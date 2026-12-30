@@ -55,7 +55,7 @@ function FieldNote({ name, errors, checks }: { name: DraftField; errors: DraftEr
 
 const list = (items: string[]) => new Intl.ListFormat('en-AU').format(items);
 
-function ReadingSummary({ reading: { draft, checks, mixedUp } }: { reading: PanelReading }) {
+function ReadingSummary({ reading: { draft, mixedUp } }: { reading: PanelReading }) {
   const missing = [
     ...(draft.serving ? [] : ['serving size']),
     ...(draft.energy ? [] : ['energy']),
@@ -63,12 +63,8 @@ function ReadingSummary({ reading: { draft, checks, mixedUp } }: { reading: Pane
   ];
   return (
     <>
-      <p>Filled in from the photo. Compare every number with the label before you save.</p>
-      {mixedUp ? (
-        <p className="mt-1 text-warn">Some rows look mixed up, which happens when the packet is curved. Try another photo, straight on and closer.</p>
-      ) : (
-        Object.keys(checks).length > 0 && <p className="mt-1 text-warn">Look twice at the ones marked in this colour.</p>
-      )}
+      <p>Filled in from the photo. Check every number against the label.</p>
+      {mixedUp && <p className="mt-1 text-warn">Some rows look mixed up, which happens when the packet is curved. Try another photo, straight on and closer.</p>}
       {missing.length > 0 && <p className="mt-1">Not found in the photo: {list(missing)}.</p>}
     </>
   );
@@ -139,7 +135,7 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
     }
     const saved: CustomFood = { id, ...result.label };
     if (!saveCustomFood(saved)) {
-      setFailure('Not saved: storage on this device is full or unavailable. What you typed is still here, so you can try again.');
+      setFailure('Not saved: storage on this device is full or unavailable.');
       return;
     }
     if (!meal) {
@@ -149,7 +145,7 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
     const { defaultPortion } = toFoodDetail(saved);
     const { label, grams } = defaultPortion!;
     if (!writeStore('day', addItem(readStore('day', parseDay), meal.id, newItem(saved, { label, grams })))) {
-      setFailure(`The food is saved, but storage is full, so it is not in ${meal.name.toLowerCase()}. You can try again.`);
+      setFailure(`The food is saved, but storage is full, so it is not in ${meal.name.toLowerCase()}.`);
       return;
     }
     done.current = true;
@@ -197,10 +193,9 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
           <input
             {...control('name')}
             maxLength={MAX_NAME}
-            placeholder="e.g. Apricot muesli bar"
             value={draft.name}
             onChange={(e) => update({ name: e.target.value })}
-            className={`${field} mt-1 block w-full placeholder:text-muted`}
+            className={`${field} mt-1 block w-full`}
           />
         </label>
         <FieldNote name="name" errors={errors} checks={checks} />
@@ -228,7 +223,7 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
           </select>
         </div>
         <FieldNote name="serving" errors={errors} checks={checks} />
-        {draft.unit === 'mL' && <p className="mt-1 text-xs text-muted">The app works in grams, so 1 mL is counted as 1 g.</p>}
+        {draft.unit === 'mL' && <p className="mt-1 text-xs text-muted">1 mL is counted as 1 g.</p>}
       </div>
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
         <Choice
@@ -275,7 +270,7 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
           </div>
         </div>
         <p className="mt-2 text-xs leading-relaxed text-muted">
-          Leave a line blank if it is not on the label. The right-hand column is worked out from your numbers, so you can check it against the packet.
+          The right-hand column is worked out from your numbers.
         </p>
       </div>
       <div className="space-y-4">

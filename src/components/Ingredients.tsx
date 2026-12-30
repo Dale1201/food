@@ -16,7 +16,7 @@ export function Ingredients({ ingredients, grams }: { ingredients: Ingredient[];
     <section data-testid="ingredients">
       <h2 className="font-medium">What&apos;s in this</h2>
       <p className="my-1 md:mb-3 max-w-prose text-sm text-muted">
-        FSANZ works this food out from a standard recipe, so a real one will differ. Amounts for {formatAmount(grams)} g{weightChange(ingredients)}.
+        FSANZ&apos;s standard recipe. Amounts for {formatAmount(grams)} g{weightChange(ingredients)}.
       </p>
       <ul className="grid gap-x-12 text-sm md:grid-cols-2 md:gap-y-3">
         {ingredients.map((i) => (

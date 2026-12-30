@@ -53,7 +53,7 @@ for (const [name, url, ready] of PAGES) {
 test('goals sit above the meals and the energy estimate fits a 360px phone', async ({ page }) => {
   await page.goto('/day');
   await expectFits(page);
-  await page.getByRole('link', { name: 'Set goals in Profile' }).tap();
+  await page.getByRole('link', { name: 'Set daily goals' }).tap();
   await expect(page.getByRole('heading', { name: 'Daily goals' })).toBeInViewport();
   await page.getByLabel('Height (cm)').fill('180');
   await page.getByLabel('Weight (kg)').fill('80');

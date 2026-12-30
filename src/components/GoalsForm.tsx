@@ -31,9 +31,9 @@ const ACTIVITY_LABEL: Record<Activity, string> = {
 };
 
 const NOT_OFFERED = {
-  under_18: 'The energy estimate is for adults, so it is not offered under 18.',
-  pregnant: 'Energy needs change during pregnancy, so no estimate is offered.',
-  breastfeeding: 'Energy needs change while breastfeeding, so no estimate is offered.',
+  under_18: 'Energy estimates are not offered under 18.',
+  pregnant: 'Energy estimates are not offered during pregnancy.',
+  breastfeeding: 'Energy estimates are not offered while breastfeeding.',
 } as const;
 
 function GoalField({ goalKey, value, onChange }: { goalKey: GoalKey; value: number | undefined; onChange: (v: number | undefined) => void }) {
@@ -78,12 +78,7 @@ function EnergyEstimate({ profile, onUse }: { profile: Profile; onUse: (kcal: nu
   const estimate = body && maintenanceKcal(profile, body);
   return (
     <div className="space-y-4">
-      <div>
-        <h3 className="text-sm font-medium text-muted">Estimate your energy use</h3>
-        <p className="mt-1 text-xs leading-relaxed text-muted">
-          Uses the age ({profile.age}) and sex ({profile.sex}) in your profile. Height and weight are not saved.
-        </p>
-      </div>
+      <h3 className="text-sm font-medium text-muted">Estimate your energy use</h3>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-[1fr_1fr_3fr]">
         <label className="block">
           <span className="text-sm text-muted">Height (cm)</span>
@@ -108,12 +103,11 @@ function EnergyEstimate({ profile, onUse }: { profile: Profile; onUse: (kcal: nu
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <output className="min-w-0 flex-1 basis-56 text-sm" data-testid="energy-estimate">
           {estimate === null ? (
-            <span className="text-muted">Enter a height of 100-250 cm, a weight of 30-300 kg and your activity.</span>
+            height && weight && activity && <span className="text-muted">Height must be 100-250 cm and weight 30-300 kg.</span>
           ) : (
             <>
               About <span className="font-medium tabular-nums">{formatAmount(estimate)} kcal</span>{' '}
               <span className="tabular-nums text-muted">({formatAmount(kj(estimate))} kJ)</span> a day to maintain your weight
-              <span className="mt-1 block text-xs text-muted">An estimate from the Mifflin-St Jeor equation. Your needs may differ.</span>
             </>
           )}
         </output>
@@ -132,7 +126,6 @@ export function GoalsForm({ profile }: { profile: Profile }) {
   return (
     <section id="daily-goals" className="scroll-mt-[calc(var(--safe-top)+5rem)]" data-testid="goals-form">
       <h2 className="text-sm font-medium text-muted">Daily goals</h2>
-      <p className="mt-1 text-xs leading-relaxed text-muted">Optional. My day compares what you eat with the goals you set.</p>
       <div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {GOAL_KEYS.map((key) => (
           <GoalField key={key} goalKey={key} value={goals[key]} onChange={(v) => setGoals({ ...goals, [key]: v })} />

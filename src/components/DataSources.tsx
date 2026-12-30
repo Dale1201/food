@@ -13,9 +13,16 @@ export function DataSources() {
         </a>
         . Some values are converted, combined or left out. FSANZ does not endorse this app.
       </p>
-      <p>US foods: USDA FoodData Central, SR Legacy (2018). Australian fast food menus: some come from the chain&apos;s own nutrition guide and some from a 3rd-party database. Each item says which and links to it.</p>
+      <p>US foods: USDA FoodData Central, SR Legacy (2018). Fast food: the chains&apos; own nutrition guides and a 3rd-party database.</p>
       <p>
-        Photos show an example of each type of food, from Wikimedia Commons.{' '}
+        Daily targets: Nutrient Reference Values for Australia and New Zealand, © Commonwealth of Australia. Source: National Health and Medical Research Council, used under{' '}
+        <a className={link} href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+          CC BY 4.0
+        </a>
+        .
+      </p>
+      <p>
+        Photos: Wikimedia Commons.{' '}
         <Link className={`${link} -my-2.5 inline-block py-2.5`} href="/photo-credits">
           Photo credits
         </Link>

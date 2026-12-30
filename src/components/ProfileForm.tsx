@@ -81,15 +81,11 @@ export function ProfileForm() {
             ))}
           </select>
         </label>
-        <p className="pt-2 text-xs leading-relaxed text-muted">
-          Saved on this device only. Daily targets are the NHMRC Nutrient Reference Values for Australia and New Zealand. Order reflects how commonly people
-          like you fall short.
-        </p>
       </form>
       <div className="min-w-0 space-y-10">
         <GoalsForm profile={profile} />
         <section>
-          <h2 className="mb-3 text-sm font-medium text-muted">Your vitamin and mineral order, with daily targets</h2>
+          <h2 className="mb-3 text-sm font-medium text-muted">Daily vitamin and mineral targets</h2>
           <ol className="gap-10 lg:columns-2 text-sm" data-testid="profile-order">
             {orderMicros(profile).map((k, i) => (
               <li key={k} className="flex break-inside-avoid justify-between gap-4 py-1">

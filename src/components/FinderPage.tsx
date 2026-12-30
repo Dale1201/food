@@ -106,18 +106,15 @@ function Empty({ db, params, children }: { db: Db; params: URLSearchParams; chil
     <div className="space-y-3" data-testid="finder-empty">
       <p className="text-muted">{children}</p>
       {options.length > 0 && (
-        <>
-          <p className="text-sm text-muted">Any one of these changes would list some:</p>
-          <ul className="flex flex-col items-start gap-2">
-            {options.map((o) => (
-              <li key={o.label}>
-                <button type="button" onClick={() => apply(o.label)} className="rounded-md border border-line px-3 py-1.5 text-left text-sm hover:border-accent">
-                  {o.label} <span className="whitespace-nowrap text-muted">({formatCount(o.count)})</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
+        <ul className="flex flex-col items-start gap-2">
+          {options.map((o) => (
+            <li key={o.label}>
+              <button type="button" onClick={() => apply(o.label)} className="rounded-md border border-line px-3 py-1.5 text-left text-sm hover:border-accent">
+                {o.label} <span className="whitespace-nowrap text-muted">({formatCount(o.count)})</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );
@@ -135,7 +132,7 @@ function Results({ db }: { db: Db }) {
       <div className="space-y-6">
         <h1 className="text-2xl font-semibold tracking-tight">Most nutrient-dense foods</h1>
         <FinderForm filters={filters} />
-        <p className="text-sm text-muted">Ranked by overall score (NRF9.3): nutrients you want per 100 kcal, minus saturated fat, sugar and sodium.</p>
+        <p className="text-sm text-muted">NRF9.3 score: nutrients you want per 100 kcal, minus saturated fat, sugar and sodium.</p>
         <Rows rows={rows} filters={filters} value={(row) => <span className="text-muted">score {formatAmount(row.value)}</span>} />
         {rows.length === 0 && (
           <Empty db={db} params={params}>
@@ -153,11 +150,9 @@ function Results({ db }: { db: Db }) {
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold tracking-tight">Foods highest in {title}</h1>
       <FinderForm filters={filters} />
-      {sort === 'score' && (
+      {sort === 'score' && referenceTarget(key) && (
         <p className="text-sm text-muted">
-          {referenceTarget(key)
-            ? `Foods with at least 10% of an average adult's daily ${name} (${formatAmount(minValue)} ${shownUnit(key)} ${BASIS_LABEL[basis]}), best overall grade first.`
-            : `Foods containing ${title}, best overall grade first.`}
+          Foods with at least 10% of an average adult&apos;s daily {name} ({formatAmount(minValue)} {shownUnit(key)} {BASIS_LABEL[basis]}).
         </p>
       )}
       <Rows

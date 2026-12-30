@@ -71,7 +71,7 @@ export function ProteinPairing({ db, food, grams, diet }: { db: Db; food: FoodDe
             : pairing.partners.map((p) => <Row key={p.id} id={p.id} name={p.name} />)}
         </ul>
         {/* https://www.betterhealth.vic.gov.au/health/healthyliving/vegetarian-and-vegan-eating */}
-        <p className="text-xs text-muted">Foods do not need to be eaten in the same meal. A variety of protein foods over the day is enough.</p>
+        <p className="text-xs text-muted">These do not need to be eaten in the same meal.</p>
       </div>
     </details>
   );
