@@ -159,7 +159,7 @@ test('when the old data cannot be put back either, it says so and keeps what it 
 });
 
 test('the file is named by the local date', () => {
-  expect(backupFileName(new Date(2026, 0, 5, 23, 59))).toBe('nutri-backup-2026-01-05.json');
+  expect(backupFileName(new Date(2026, 0, 5, 23, 59))).toBe('egg-backup-2026-01-05.json');
 });
 
 test('in the Android app, a key that was never saved stays that way through a backup, a restore and a failed restore', () => {

@@ -9,7 +9,7 @@ import './globals.css';
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Nutri',
+  title: 'Egg',
   description: 'Nutrition lookup for ingredients, dishes and fast food',
 };
 

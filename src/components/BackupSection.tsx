@@ -20,8 +20,8 @@ type State =
   | { kind: 'confirm'; fileName: string; backup: Backup; current: string[] };
 
 const PROBLEM: Record<BackupProblem | 'unreadable', string> = {
-  not_backup: 'This file is not a Nutri backup.',
-  newer: 'This backup is from a newer version of Nutri. Update the app, then try again.',
+  not_backup: 'This file is not an Egg backup.',
+  newer: 'This backup is from a newer version of Egg. Update the app, then try again.',
   damaged: 'This backup is damaged and cannot be restored.',
   empty: 'There is nothing in this backup to restore.',
   unreadable: 'This file could not be opened.',

@@ -1,6 +1,6 @@
 {
   "appId": "com.dale.nutri",
-  "appName": "Nutri",
+  "appName": "Egg",
   "webDir": "out",
   "plugins": {
     "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover" }
