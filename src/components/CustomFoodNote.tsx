@@ -23,7 +23,7 @@ export function CustomFoodNote({ id }: { id: string }) {
   return (
     <div className="mt-2 space-y-3">
       <p className="text-xs text-muted">
-        Typed in from a packet label and saved on this device only.
+        Copied from a packet label and saved on this device only.
         {food.serving.unit === 'mL' && ' 1\u00a0mL is counted as 1\u00a0g.'}
       </p>
       <LabelWarnings warnings={labelWarnings(food)} />

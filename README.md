@@ -48,6 +48,13 @@ Some values are converted, combined or left out, and FSANZ does not endorse this
 US foods come from USDA FoodData Central, SR Legacy (2018).
 Fast food menus come from each chain's own nutrition guide or from CalorieKing, and every item in `data/chains/` links to its source.
 
+## Label photos
+
+"Add a food" can read a Nutrition Information Panel from a photo, on the device.
+`public/ocr/` holds the two models: PP-OCRv6 tiny finds the text and PP-OCRv5 mobile (English) reads it.
+Both are by [PaddlePaddle](https://github.com/PaddlePaddle/PaddleOCR) under the Apache License 2.0, converted for ONNX Runtime by [ppu-paddle-ocr-models](https://huggingface.co/snowfluke/ppu-paddle-ocr-models/tree/b703cc4d45acb2fd6efa0f1de1abc2c6d2938730).
+`src/lib/ocr/panel.ts` turns the text into label values.
+
 ## Food photos
 
 `public/photos/` holds one small example photo per type of food, all from Wikimedia Commons under a public domain, CC0 or CC BY licence.

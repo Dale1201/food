@@ -23,8 +23,10 @@ import { saveCustomFood } from '@/lib/custom-foods-store';
 import { addItem, newItem, parseDay, type MEALS } from '@/lib/day';
 import { formatUnit } from '@/lib/format';
 import { NUTRIENT_BY_KEY, type NutrientGroup } from '@/lib/nutrients';
+import type { PanelReading } from '@/lib/ocr/panel';
 import { foodHref } from '@/lib/routes';
 import { readStore, writeStore } from '@/lib/store';
+import { LabelPhoto } from './LabelPhoto';
 import { LabelWarnings } from './LabelWarnings';
 import { toast } from './Toaster';
 
@@ -39,14 +41,36 @@ const EXTRA_GROUPS: [NutrientGroup, string][] = [
   ['other', 'Other'],
 ];
 
-const errorId = (name: DraftField) => `${name}-error`;
+const noteId = (name: DraftField) => `${name}-note`;
 
-function FieldError({ name, errors }: { name: DraftField; errors: DraftErrors }) {
-  if (!errors[name]) return null;
+function FieldNote({ name, errors, checks }: { name: DraftField; errors: DraftErrors; checks: DraftErrors }) {
+  const text = errors[name] ?? checks[name];
+  if (!text) return null;
   return (
-    <p id={errorId(name)} className="mt-1 text-xs text-danger">
-      {errors[name]}
+    <p id={noteId(name)} className={`mt-1 text-xs ${errors[name] ? 'text-danger' : 'text-warn'}`}>
+      {text}
     </p>
+  );
+}
+
+const list = (items: string[]) => new Intl.ListFormat('en-AU').format(items);
+
+function ReadingSummary({ reading: { draft, checks, mixedUp } }: { reading: PanelReading }) {
+  const missing = [
+    ...(draft.serving ? [] : ['serving size']),
+    ...(draft.energy ? [] : ['energy']),
+    ...PANEL_KEYS.filter((k) => draft.nutrients[k] === undefined).map((k) => (PANEL_NAME[k] ?? NUTRIENT_BY_KEY[k].name).toLowerCase()),
+  ];
+  return (
+    <>
+      <p>Filled in from the photo. Compare every number with the label before you save.</p>
+      {mixedUp ? (
+        <p className="mt-1 text-warn">Some rows look mixed up, which happens when the packet is curved. Try another photo, straight on and closer.</p>
+      ) : (
+        Object.keys(checks).length > 0 && <p className="mt-1 text-warn">Look twice at the ones marked in this colour.</p>
+      )}
+      {missing.length > 0 && <p className="mt-1">Not found in the photo: {list(missing)}.</p>}
+    </>
   );
 }
 
@@ -79,8 +103,23 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
   const [submitted, setSubmitted] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const [added, setAdded] = useState<LabelKey | null>(null);
+  const [reading, setReading] = useState<PanelReading | null>(null);
+  const [checks, setChecks] = useState<DraftErrors>({});
 
   const update = (patch: Partial<LabelDraft>) => setDraft((d) => ({ ...d, ...patch }));
+  const settle = (key: DraftField) => setChecks((c) => ({ ...c, [key]: undefined }));
+  const fillIn = (read: PanelReading) => {
+    // Extra lines typed before the first photo stay, unless the photo gives the other column.
+    const fill = (d: LabelDraft) => {
+      const typed = reading || d.basis !== read.draft.basis ? [] : EXTRA_KEYS.flatMap((k) => (d.nutrients[k] ? [[k, d.nutrients[k]]] : []));
+      return { ...read.draft, name: d.name, nutrients: { ...Object.fromEntries(typed), ...read.draft.nutrients } };
+    };
+    setDraft(fill);
+    setChecked(fill);
+    setAdded(null);
+    setReading(read);
+    setChecks(read.checks);
+  };
   const extras = EXTRA_KEYS.filter((k) => draft.nutrients[k] !== undefined);
   const result = parseDraft(draft);
   const errors: DraftErrors = submitted && !result.ok ? result.errors : {};
@@ -118,7 +157,7 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
     router.replace('/day');
   };
 
-  const control = (key: DraftField) => ({ name: key, 'aria-invalid': !!errors[key], 'aria-describedby': errors[key] ? errorId(key) : undefined, autoComplete: 'off' });
+  const control = (key: DraftField) => ({ name: key, 'aria-invalid': !!errors[key], 'aria-describedby': errors[key] || checks[key] ? noteId(key) : undefined, autoComplete: 'off' });
 
   const row = (key: 'energy' | LabelKey) => {
     const isEnergy = key === 'energy';
@@ -136,13 +175,16 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
             inputMode="decimal"
             autoFocus={key === added}
             value={value}
-            onChange={(e) => update(isEnergy ? { energy: e.target.value } : { nutrients: { ...draft.nutrients, [key]: e.target.value } })}
+            onChange={(e) => {
+              settle(key);
+              update(isEnergy ? { energy: e.target.value } : { nutrients: { ...draft.nutrients, [key]: e.target.value } });
+            }}
             className="w-full rounded-md border border-line bg-bg px-2 py-1.5 text-right tabular-nums aria-invalid:border-danger"
           />
           <span className="text-xs text-muted">{unit}</span>
           <span className="text-right text-xs tabular-nums text-muted">{other === null ? '-' : other.toLocaleString('en-AU', { maximumFractionDigits: other < 1 ? 2 : 1 })}</span>
         </label>
-        <FieldError name={key} errors={errors} />
+        <FieldNote name={key} errors={errors} checks={checks} />
       </div>
     );
   };
@@ -161,8 +203,9 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
             className={`${field} mt-1 block w-full placeholder:text-muted`}
           />
         </label>
-        <FieldError name="name" errors={errors} />
+        <FieldNote name="name" errors={errors} checks={checks} />
       </div>
+      <LabelPhoto onRead={fillIn} summary={reading && <ReadingSummary reading={reading} />} />
       <div>
         <label className="text-sm text-muted" htmlFor="serving-size">
           Serving size
@@ -173,7 +216,10 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
             id="serving-size"
             inputMode="decimal"
             value={draft.serving}
-            onChange={(e) => update({ serving: e.target.value })}
+            onChange={(e) => {
+              settle('serving');
+              update({ serving: e.target.value });
+            }}
             className={`${field} w-28 tabular-nums`}
           />
           <select aria-label="Serving unit" value={draft.unit} onChange={(e) => update({ unit: e.target.value === 'mL' ? 'mL' : 'g' })} className={field}>
@@ -181,7 +227,7 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
             <option value="mL">mL</option>
           </select>
         </div>
-        <FieldError name="serving" errors={errors} />
+        <FieldNote name="serving" errors={errors} checks={checks} />
         {draft.unit === 'mL' && <p className="mt-1 text-xs text-muted">The app works in grams, so 1 mL is counted as 1 g.</p>}
       </div>
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">

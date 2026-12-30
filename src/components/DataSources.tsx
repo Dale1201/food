@@ -20,6 +20,13 @@ export function DataSources() {
           Photo credits
         </Link>
       </p>
+      <p>
+        Label photos are read with PP-OCR models by PaddlePaddle, used under the{' '}
+        <a className={link} href="/ocr/LICENSE.txt" target="_blank" rel="noreferrer">
+          Apache License 2.0
+        </a>
+        .
+      </p>
     </section>
   );
 }

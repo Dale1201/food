@@ -27,6 +27,15 @@ Agreed with the user, and not visible from the code alone.
 - The "High in" list leaves out foods that contain none of the chosen nutrient.
 - Density grades use a fixed reference adult, so they do not change with the viewer's profile.
 
+## Label photos
+
+- A food can be added from a photo of its Nutrition Information Panel, or from a screenshot of a shop's page.
+  Adding from a link was rejected: a static site cannot read another site's page, and every shop lays its page out differently.
+- The photo is read on the device and is not saved with the food.
+- The photo only fills in the form. The user checks it and saves.
+- Leave a value blank when it could not be read.
+  Mark it when the per serve and per 100 g columns do not agree, or when the label only says "less than".
+
 ## Descriptions and ingredients
 
 - FSANZ describes some foods differently in AFCD and AUSNUT, and gives some of them different recipes.
