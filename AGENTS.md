@@ -2,7 +2,7 @@
 - Releases publish the app and its food data. Keep the FSANZ credit on the Profile page, and check the licence of any new data source before adding it.
 - Before calling work done, run `npm run check` and `npm run test:e2e`. `npm test` alone skips the lint rules and data tests.
 - When a test fails, fix the product, not the expectation, unless the expectation is demonstrably wrong.
-- Check UI changes in light and dark mode at 1280px and 1024px wide.
+- Check UI changes in light and dark mode at 1280px, 1024px and 360px (phone) wide.
 - Read `docs/decisions.md` before changing features or how nutrient values are shown, and `data/chains/README.md` before editing chain menus.
 
 <!-- BEGIN:nextjs-agent-rules -->
