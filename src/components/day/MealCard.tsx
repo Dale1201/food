@@ -89,7 +89,7 @@ export function MealCard({
               <input
                 autoFocus
                 aria-label="Saved meal name"
-                placeholder="Name, e.g. Usual breakfast"
+                placeholder="Name"
                 value={saving}
                 onChange={(e) => setSaving(e.target.value)}
                 onKeyDown={(e) => e.key === 'Escape' && setSaving(null)}

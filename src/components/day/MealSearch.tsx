@@ -30,7 +30,7 @@ export function MealSearch({ mealName, onPick }: { mealName: string; onPick: (fo
           setOpen(true);
         }}
         onKeyDown={(e) => e.key === 'Escape' && setQ('')}
-        placeholder={`Add food to ${mealName.toLowerCase()}…`}
+        placeholder="Add"
         aria-label={`Add food to ${mealName}`}
         className="w-full rounded-md border border-line bg-bg px-3 py-1.5 text-sm placeholder:text-muted focus:border-accent focus:outline-none"
       />

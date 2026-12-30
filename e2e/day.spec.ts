@@ -69,7 +69,7 @@ test('a stored item whose food is gone does not break the day', async ({ page })
     ),
   );
   await page.goto('/day');
-  await expect(page.getByText('food not found in the current data')).toBeVisible();
+  await expect(page.getByText('food not found')).toBeVisible();
   await expect(page.getByTestId('day-totals')).toContainText('131');
   await page.getByRole('button', { name: 'Remove Old food' }).click();
   await expect(page.getByText('Old food')).toHaveCount(0);

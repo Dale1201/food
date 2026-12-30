@@ -132,7 +132,7 @@ function NothingFits({ db, filters, onChange }: { db: Db; filters: FastFoodFilte
   return (
     <div className="space-y-3 rounded-lg border border-line bg-surface px-4 py-4 text-sm" data-testid="nothing-fits">
       <p>No menu item fits {relaxations(filters).length > 1 ? 'all of these limits' : 'this limit'}.</p>
-      {options.length > 0 ? (
+      {options.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {options.map(({ dropped, filters: relaxed, count }) => (
             <button key={dropped} type="button" onClick={() => onChange(relaxed)} className={chip}>
@@ -143,8 +143,6 @@ function NothingFits({ db, filters, onChange }: { db: Db; filters: FastFoodFilte
             </button>
           ))}
         </div>
-      ) : (
-        <p className="text-muted">Try a higher energy or sodium limit, or less protein.</p>
       )}
     </div>
   );
@@ -155,14 +153,11 @@ function Results({ rows, filters }: { rows: FastFoodRow[]; filters: FastFoodFilt
   const limited = LIMIT_KEYS.some((key) => filters[key] !== undefined);
   return (
     <div>
-      <p className="text-xs leading-relaxed text-muted">
-        {sizeRule(filters) === 'largest'
-          ? 'Shown at the largest size within your limits.'
-          : limited
-            ? 'Shown at the usual serve, or the closest size that fits.'
-            : 'Shown at the usual serve.'}
-        {limited && ' Items with no published value are left out.'}
-      </p>
+      {limited && (
+        <p className="text-xs leading-relaxed text-muted">
+          {sizeRule(filters) === 'largest' ? 'Shown at the largest size within your limits.' : 'Shown at the usual serve, or the closest size that fits.'} Items with no published value are left out.
+        </p>
+      )}
       <ol className="mt-1 divide-y divide-line" data-testid="fast-food-results">
         {(all ? rows : rows.slice(0, VISIBLE)).map((row) => (
           <Row key={row.food.id} row={row} sort={filters.sort ?? DEFAULT_SORT} />

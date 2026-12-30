@@ -225,10 +225,13 @@ test('appearance choice overrides the device and survives a reload', async ({ br
   await page.close();
 });
 
-test('the FSANZ licence credit is on the Profile page', async ({ page }) => {
+test('the FSANZ and NHMRC credits are on the Profile page', async ({ page }) => {
   await page.goto('/profile');
   await expect(page.getByTestId('data-sources')).toContainText('© Food Standards Australia New Zealand');
-  await expect(page.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
+  await expect(page.getByTestId('data-sources')).toContainText('Source: National Health and Medical Research Council');
+  const licences = page.getByTestId('data-sources').getByRole('link', { name: 'CC BY 4.0' });
+  await expect(licences).toHaveCount(2);
+  for (const licence of await licences.all()) await expect(licence).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
 });
 
 test('fast food is Australian only; estimates link out to their US source', async ({ page }) => {
@@ -291,7 +294,8 @@ test('finder lists only foods that contain the nutrient', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Foods highest in alcohol' })).toBeVisible();
   await expect(page.getByTestId('finder-results')).not.toContainText(/(^|\D)0 g/);
   await page.getByText('Overall score', { exact: true }).click();
-  await expect(page.getByText('Foods containing alcohol, best overall grade first.')).toBeVisible();
+  await expect(page).toHaveURL(/s=score/);
+  await expect(page.getByTestId('finder-results')).not.toContainText(/(^|\D)0 g/);
   await page.getByLabel('Nutrient').selectOption('Omega-6 (linoleic acid)');
   await expect(page.getByRole('heading', { name: 'Foods highest in omega-6 (linoleic acid)' })).toBeVisible();
 });

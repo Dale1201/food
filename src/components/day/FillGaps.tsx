@@ -114,17 +114,16 @@ export function FillGaps({ db, entries, eatenIds, goals }: { db: Db; entries: To
     <section className="rounded-lg border border-line bg-surface p-4 sm:px-5" data-testid="fill-gaps">
       <h2 className="font-medium">Fill my gaps</h2>
       {gaps.length === 0 ? (
-        <p className="mt-1 text-sm text-muted">No gaps left. Every nutrient with data has reached its target.</p>
+        <p className="mt-1 text-sm text-muted">No gaps left.</p>
       ) : (
         <>
-          <p className="mt-1 text-sm text-muted">The gaps that matter most for you, as % of your daily target</p>
           <ul className="mt-3 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="gap-list">
             {shownGaps.map((g) => (
               <GapRow key={g.key} gap={g} />
             ))}
           </ul>
           {foods.length === 0 ? (
-            <p className="mt-4 text-sm text-muted">No suggestions. No food on our list fills these gaps well and stays within your goals and daily limits.</p>
+            <p className="mt-4 text-sm text-muted">No food fills these gaps well within your goals and daily limits.</p>
           ) : (
             <>
               <div className="mt-5 flex items-center justify-between gap-3">
@@ -158,8 +157,8 @@ export function FillGaps({ db, entries, eatenIds, goals }: { db: Db; entries: To
       )}
       {(unknown.length > 0 || anyPartial) && (
         <div className="mt-3 space-y-1 border-t border-line pt-3 text-xs text-muted">
-          {anyPartial && <p>≥ means some foods have no data for that nutrient, so the gap may be smaller.</p>}
-          {unknown.length > 0 && <p>Not counted, because today&apos;s foods have no data: {unknown.map((k) => NUTRIENT_BY_KEY[k].name).join(', ')}.</p>}
+          {anyPartial && <p>≥ means some foods have no data, so the gap may be smaller.</p>}
+          {unknown.length > 0 && <p>Not counted, no data: {unknown.map((k) => NUTRIENT_BY_KEY[k].name).join(', ')}.</p>}
         </div>
       )}
     </section>

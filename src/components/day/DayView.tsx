@@ -81,11 +81,8 @@ export function DayView() {
             </button>
           ))}
       </header>
-      {data.status === 'failed' && <DbError message="Couldn't load food details, so there are no totals yet." retry={data.retry} />}
+      {data.status === 'failed' && <DbError message="Couldn't load food details." retry={data.retry} />}
       <DayGoals progress={progress} foods={data.status} />
-      {dayItemCount(day) === 0 && (
-        <p className="text-muted">Add foods with + in search, &ldquo;Add to My day&rdquo; on a food page, or the search box in each meal below.</p>
-      )}
       <div className="space-y-4">
         {MEALS.map((m) => (
           <MealCard

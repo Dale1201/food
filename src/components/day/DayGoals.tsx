@@ -17,9 +17,8 @@ export function DayGoals({ progress, foods }: { progress: GoalProgress[]; foods:
   if (!progress.length) {
     return (
       <p className="text-sm text-muted">
-        No daily goals set.{' '}
         <Link href="/profile#daily-goals" className="underline hover:text-ink">
-          Set goals in Profile
+          Set daily goals
         </Link>
       </p>
     );

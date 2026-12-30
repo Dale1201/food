@@ -86,8 +86,7 @@ export function LabelPhoto({ onRead, summary }: { onRead: (reading: PanelReading
         <input ref={files} aria-label="Label photo" {...input} />
       </div>
       <p className="text-xs leading-relaxed text-muted">
-        Fill the photo with the nutrition panel. A screenshot of the panel on a shop&apos;s website works too<span className="pointer-coarse:hidden">, and you can paste it here</span>. The photo is read
-        on this device and is not saved with the food.
+        Fill the photo with the nutrition panel. Screenshots work too<span className="pointer-coarse:hidden">, and you can paste them here</span>.
       </p>
       {url && !(state.kind === 'failed' && state.problem === 'not_image') && (
         <button

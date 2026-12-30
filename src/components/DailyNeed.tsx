@@ -159,10 +159,9 @@ export function DailyNeed({ food, profile, grams, onServe }: { food: FoodDetail;
           <VisualContent visual={visual} />
         </figure>
       )}
-      <p className="text-xs text-muted">
-        For this food on its own, without the rest of your day.
-        {unchecked.length > 0 && ` No data to check the upper limit for ${unchecked.length > 4 ? `${unchecked.length} nutrients` : list(unchecked)}.`}
-      </p>
+      {unchecked.length > 0 && (
+        <p className="text-xs text-muted">No data to check the upper limit for {unchecked.length > 4 ? `${unchecked.length} nutrients` : list(unchecked)}.</p>
+      )}
     </section>
   );
 }
