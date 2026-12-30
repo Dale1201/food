@@ -4,11 +4,13 @@ import type { NutrientKey } from '@/lib/nutrients';
 import { fsanzKind } from './kind';
 import { agreedDensity, defaultMeasureIndex, isLiquidCategory } from './measures';
 import { AFCD_MAP, AUSNUT_MAP, fsanzProfile, mapFsanzRow, normalizeHeader, toNum } from './maps';
+import { per100gFinished, readRecipes } from './recipes';
 import { statements } from './schema';
 import { headerRow, readSheet } from './xlsx';
 
 interface Entry {
   name: string;
+  description: string | null;
   derivation: string;
   classification: string | null;
   source: 'afcd' | 'ausnut';
@@ -16,18 +18,25 @@ interface Entry {
   raw: Record<string, number>;
 }
 
+const cleanDescription = (v: unknown) => normalizeHeader(v) || null;
+
 // AFCD and AUSNUT share the Public Food Key; AFCD values win, AUSNUT fills gaps and adds its own foods.
 export function importFsanz(db: Database.Database, rawDir: string): number {
   const file = (f: string) => path.join(rawDir, f);
-  const { insertFood, insertNutrient, insertPortion, setAminoProfile, setDensity } = statements(db);
+  const { insertFood, insertNutrient, insertPortion, insertIngredient, setAminoProfile, setDensity } = statements(db);
 
   const ausDetails = readSheet(file('ausnut/details.xlsx'), 'Food details');
   const categoryByCode = new Map<string, string>();
   const classificationByKey = new Map<string, string>();
+  const ausDescriptions = new Map<string, string | null>();
   for (const r of ausDetails.slice(headerRow(ausDetails, 'Survey ID') + 2)) {
     if (r[13] != null && r[14] != null) categoryByCode.set(String(r[13]), String(r[14]).trim());
+    if (r[2] != null) ausDescriptions.set(String(r[2]), cleanDescription(r[5]));
     if (r[2] != null && r[13] != null) classificationByKey.set(String(r[2]), String(r[13]));
   }
+
+  const afcdDetails = readSheet(file('afcd/details.xlsx'), 'Food details');
+  const afcdDescriptions = new Map(afcdDetails.slice(headerRow(afcdDetails, 'Public Food Key') + 1).map((r) => [String(r[0]), cleanDescription(r[4])]));
 
   const entries = new Map<string, Entry>();
 
@@ -37,8 +46,10 @@ export function importFsanz(db: Database.Database, rawDir: string): number {
   for (const r of afcd.slice(afcdHead + 1)) {
     if (!r[0]) continue;
     const { mapped, raw } = mapFsanzRow(afcdHeaders, r, AFCD_MAP, 4);
-    entries.set(String(r[0]), {
+    const key = String(r[0]);
+    entries.set(key, {
       name: String(r[3]).trim(),
+      description: afcdDescriptions.get(key) ?? null,
       derivation: String(r[2] ?? ''),
       classification: r[1] == null ? null : String(r[1]),
       source: 'afcd',
@@ -60,6 +71,7 @@ export function importFsanz(db: Database.Database, rawDir: string): number {
     } else {
       entries.set(key, {
         name: String(r[3]).trim(),
+        description: ausDescriptions.get(key) ?? null,
         derivation: String(r[2] ?? ''),
         classification: classificationByKey.get(key) ?? null,
         source: 'ausnut',
@@ -82,10 +94,21 @@ export function importFsanz(db: Database.Database, rawDir: string): number {
       region: 'au',
       estimate_ref: null,
       source_url: null,
+      description: e.description,
     });
     for (const [k, v] of Object.entries(e.values)) insertNutrient(id, k, v, 'measured');
     for (const [h, v] of Object.entries(e.raw)) insertNutrient(id, `raw:${h}`, v, 'measured');
     setAminoProfile(id, fsanzProfile(e.raw, e.values.protein ?? 0));
+  }
+
+  const recipes = {
+    afcd: readRecipes(readSheet(file('afcd/recipes.xlsx'), 'AFCD'), 'Public Food Key'),
+    ausnut: readRecipes(readSheet(file('ausnut/recipes.xlsx'), 'Food nutrient recipes'), 'Survey ID'),
+  };
+  for (const [key, e] of entries) {
+    const recipe = recipes[e.source].get(key);
+    if (!recipe) continue;
+    for (const i of per100gFinished(recipe)) insertIngredient(`fsanz-${key}`, `fsanz-${i.key}`, i.per100);
   }
 
   const measures = readSheet(file('ausnut/measures.xlsx'), 'AUSNUT');

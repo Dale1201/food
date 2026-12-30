@@ -18,6 +18,7 @@ const PAGES: [name: string, url: string, ready: (page: Page) => ReturnType<Page[
   ['search', '/?q=egg', (p) => p.getByTestId('section-ingredients')],
   ['food', '/food?id=kfc-au-wicked-wings', (p) => p.getByTestId('micros-mineral')],
   ['food with alcohol', '/food?id=fsanz-F009571', (p) => p.getByTestId('other-nutrients')],
+  ['food with ingredients', '/food?id=fsanz-F003806', (p) => p.getByTestId('ingredients')],
   ['incomplete protein', '/food?id=usda-168935', (p) => p.getByTestId('protein-type')],
   ['chains', '/chains', (p) => p.getByRole('heading', { name: 'Fast food' })],
   ['serving in cups', '/food?id=usda-171265', (p) => p.getByTestId('serving-visual')],

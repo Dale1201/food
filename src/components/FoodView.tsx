@@ -13,6 +13,7 @@ import { warningsFor } from '@/lib/warnings';
 import { AbsorptionTips } from './AbsorptionTips';
 import { AddToDay } from './AddToDay';
 import { DailyNeed } from './DailyNeed';
+import { Ingredients } from './Ingredients';
 import { MacroCard } from './MacroCard';
 import { ProteinPairing } from './ProteinPairing';
 import { ProteinType } from './ProteinType';
@@ -46,6 +47,7 @@ export function FoodView({ db, food, initialGrams }: { db: Db; food: FoodDetail;
       <ServingVisual food={food} grams={grams} />
       <DailyNeed food={food} profile={profile} grams={grams} onServe={(g) => setServing(servingOfGrams(g))} />
       <MacroCard amounts={amounts} qualities={qualities} warnings={warnings} proteinNote={<ProteinType food={food} />} />
+      <Ingredients ingredients={food.ingredients} grams={grams} />
       <ProteinPairing db={db} food={food} grams={grams} diet={profile.diet} />
       <MicroList rows={rows} />
       <AbsorptionTips tips={tips} />

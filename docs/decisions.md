@@ -26,6 +26,15 @@ Agreed with the user, and not visible from the code alone.
 - The "High in" list leaves out foods that contain none of the chosen nutrient.
 - Density grades use a fixed reference adult, so they do not change with the viewer's profile.
 
+## Descriptions and ingredients
+
+- FSANZ describes some foods differently in AFCD and AUSNUT, and gives some of them different recipes.
+  A food takes its description and recipe from the source its name and values come from, never from the other one.
+- Ingredient amounts are what goes in before cooking, drying or soaking, scaled to the chosen serve.
+  They can add up to more or less than the serve, and the note gives the change in weight.
+- Recipes are FSANZ's standard ones, not a brand's or a shop's, and the page says so.
+- Show no ingredients section when the source has no recipe.
+
 ## Energy and macro goals
 
 - Goals are optional and cover energy, protein, carbohydrate and fat only.

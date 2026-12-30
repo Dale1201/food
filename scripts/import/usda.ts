@@ -44,6 +44,7 @@ export function importUsda(db: Database.Database, rawDir: string): number {
       region: 'us',
       estimate_ref: null,
       source_url: `https://fdc.nal.usda.gov/food-details/${f.fdc_id}/nutrients`,
+      description: null,
     });
     const raw = nutrientsByFood.get(f.fdc_id) ?? new Map<number, number>();
     const mapped = mapUsdaNutrients(raw);

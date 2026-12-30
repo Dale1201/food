@@ -38,7 +38,17 @@ export interface FoodSummary {
   proteinPer100: number | null;
 }
 
+export interface Ingredient {
+  id: string;
+  name: string;
+  /** Grams that go into 100 g of the finished food, so a recipe rarely adds up to 100. */
+  per100: number;
+}
+
 export interface FoodDetail extends FoodSummary {
+  description: string | null;
+  /** Largest amount first. Empty when the source has no recipe. */
+  ingredients: Ingredient[];
   /** Measured essential amino acids, mg per g of protein. */
   aminoProfile: EaaProfile | null;
   sourceUrl: string | null;

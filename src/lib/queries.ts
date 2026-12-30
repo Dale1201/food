@@ -11,7 +11,7 @@ import type { Diet } from './profile';
 import { parseEaaProfile, type ProteinType } from './protein';
 import { normalizeQuery, toFtsQuery } from './search';
 import { MIN_KJ_FOR_DENSITY, scale } from './serving';
-import type { FoodDetail, FoodKind, FoodSummary, NutrientValue, Portion, Quality, Region } from './types';
+import type { FoodDetail, FoodKind, FoodSummary, Ingredient, NutrientValue, Portion, Quality, Region } from './types';
 
 const SUMMARY_COLS = `
   f.id, f.name, f.category, f.source, f.kind, f.region, f.chain, c.name AS chainName, f.grade, f.nrf,
@@ -50,20 +50,27 @@ export function searchFoods(db: Db, q: string, limit = 30): FoodSummary[] {
 export function getFood(db: Db, id: string): FoodDetail | null {
   const custom = db.custom?.find((f) => f.id === id);
   if (custom) return custom;
-  const [r] = db.all<SummaryRow & { aminoProfile: string | null; density: number | null; sourceUrl: string | null; estimateRefId: string | null; estimateName: string | null; estimateUrl: string | null }>(
-    `SELECT ${SUMMARY_COLS}, f.amino_profile AS aminoProfile, f.density, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
+  const [r] = db.all<SummaryRow & { description: string | null; aminoProfile: string | null; density: number | null; sourceUrl: string | null; estimateRefId: string | null; estimateName: string | null; estimateUrl: string | null }>(
+    `SELECT ${SUMMARY_COLS}, f.description, f.amino_profile AS aminoProfile, f.density, f.source_url AS sourceUrl, f.estimate_ref AS estimateRefId,
         f.estimate_name AS estimateName, f.estimate_url AS estimateUrl
       FROM foods f ${SUMMARY_JOINS} WHERE f.id = ?`,
     [id],
   );
   if (!r) return null;
-  const { aminoProfile, density, sourceUrl, estimateRefId, estimateName, estimateUrl, ...summary } = r;
+  const { description, aminoProfile, density, sourceUrl, estimateRefId, estimateName, estimateUrl, ...summary } = r;
   const nutrients = db.all<NutrientValue>('SELECT key, per_100g AS per100, quality FROM food_nutrients WHERE food_id = ?', [id]);
   const portions = db
     .all<Omit<Portion, 'isDefault'> & { isDefault: number }>('SELECT label, grams, is_default AS isDefault FROM portions WHERE food_id = ? ORDER BY sort', [id])
     .map((p) => ({ ...p, isDefault: p.isDefault === 1 }));
+  const ingredients = db.all<Ingredient>(
+    `SELECT f.id, f.name, i.per_100g AS per100 FROM ingredients i JOIN foods f ON f.id = i.ingredient_id
+      WHERE i.food_id = ? ORDER BY i.per_100g DESC, f.name`,
+    [id],
+  );
   return {
     ...toSummary(summary),
+    description,
+    ingredients,
     aminoProfile: parseEaaProfile(aminoProfile),
     density,
     sourceUrl,
