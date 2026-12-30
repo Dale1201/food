@@ -26,7 +26,8 @@ npm run android:apk        # prints the path of the signed APK
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 ```
 
-Your profile, goals, favourites and "My day" stay on the phone and survive updates.
+Your profile, goals, favourites, saved meals, own foods and "My day" are saved on the phone and survive updates.
+If phone backup is on, Android may also keep a copy in your Google account.
 Uninstalling the app deletes them, so save a backup from the Profile page first.
 The first build creates a signing key in `~/.config/nutri-android/`.
 Back that folder up: an installed app can only be updated by an APK signed with the same key.
@@ -45,10 +46,12 @@ sed -n 's/^storePassword=//p' ~/.config/nutri-android/keystore.properties | gh s
 Australian foods come from the Australian Food Composition Database Release 3 and AUSNUT 2023, © Food Standards Australia New Zealand, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Some values are converted, combined or left out, and FSANZ does not endorse this app.
 US foods come from USDA FoodData Central, SR Legacy (2018).
+Fast food menus come from each chain's own nutrition guide or from CalorieKing, and every item in `data/chains/` links to its source.
 
 ## Food photos
 
 `public/photos/` holds one small example photo per type of food, all from Wikimedia Commons under a public domain, CC0 or CC BY licence.
 `src/lib/photo-credits.ts` records the source, author and licence of each, and the app shows them under Profile, Photo credits.
 `src/lib/photo.ts` decides which foods get which photo.
-After adding or changing a credit, run `npx tsx scripts/photos.ts` to make the missing files.
+After adding a credit, run `npx tsx scripts/photos.ts` to make the missing files.
+After changing one, name its type, such as `npx tsx scripts/photos.ts egg`, because files that exist are otherwise skipped.

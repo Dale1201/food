@@ -11,8 +11,10 @@ import { parseProfile } from '@/lib/profile';
 import { compareHref, foodHref } from '@/lib/routes';
 import { amountsFor } from '@/lib/serving';
 import { parseSavedList, useStore } from '@/lib/store';
+import { qualitiesOf } from '@/lib/totals';
 import type { FoodDetail } from '@/lib/types';
 import { proteinTypeText } from './ProteinType';
+import { QualityMark } from './QualityMark';
 
 const MACROS: NutrientKey[] = ['energy_kj', 'protein', 'carbs', 'fat', 'sat_fat', 'sugars', 'fibre', 'sodium'];
 
@@ -24,6 +26,7 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
   const targets = targetsFor(profile);
   const grams = foods.map((f) => (mode === 'serve' ? (f.portions.find((p) => p.isDefault)?.grams ?? 100) : 100));
   const amounts = foods.map((f, i) => amountsFor(f.nutrients, grams[i]));
+  const qualities = foods.map((f) => qualitiesOf(f.nutrients));
   const keys = [...MACROS, ...orderMicros(profile)];
 
   const remove = (f: FoodDetail) => {
@@ -77,7 +80,8 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
           {keys.map((k) => {
             const values = amounts.map((a) => a[k] ?? null);
             const dir = betterDirection(k);
-            const best = dir ? bestIndex(values, dir) : null;
+            const top = dir ? bestIndex(values, dir) : null;
+            const best = top !== null && qualities[top][k] !== 'estimated' ? top : null;
             const def = NUTRIENT_BY_KEY[k];
             const t = targets[k];
             const showPct = !!t && t.kind !== 'limit';
@@ -89,10 +93,11 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
                   </th>
                   {values.map((v, i) => (
                     <td role="cell" key={i} className={`${valueCell} tabular-nums ${best === i ? 'font-semibold text-accent' : ''}`}>
-                      {v === null ? <span className="text-muted">-</span> : `${formatAmount(v)} ${formatUnit(def.unit)}`}
-                      <span className="text-xs font-normal text-muted max-sm:block sm:ml-2 sm:inline-block sm:w-10">
-                        {showPct && v !== null ? formatPct(v / t!.amount) : ''}
-                      </span>
+                      <div className="flex justify-end max-sm:flex-col max-sm:items-end sm:flex-wrap sm:items-baseline">
+                        {v === null ? <span className="text-muted">-</span> : <span>{`${formatAmount(v)} ${formatUnit(def.unit)}`}</span>}
+                        <span className="text-xs font-normal text-muted sm:ml-2 sm:w-10">{showPct && v !== null ? formatPct(v / t!.amount) : ''}</span>
+                        <QualityMark quality={qualities[i][k]} className="sm:order-first sm:mr-1.5" />
+                      </div>
                     </td>
                   ))}
                 </tr>
@@ -108,6 +113,7 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
                         className={`${valueCell} max-sm:text-xs ${f.proteinType === 'complete' ? 'text-accent' : f.proteinType ? 'text-warn' : 'text-muted'}`}
                       >
                         {proteinTypeText(f) ?? '-'}
+                        {f.proteinBasis === 'estimated' && <QualityMark quality="estimated" className="ml-1.5" />}
                         <span className="ml-2 inline-block w-10 max-sm:hidden" />
                       </td>
                     ))}

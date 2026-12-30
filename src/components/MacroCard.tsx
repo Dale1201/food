@@ -3,24 +3,9 @@ import { NUTRIENT_BY_KEY, type NutrientKey } from '@/lib/nutrients';
 import { kcal } from '@/lib/serving';
 import type { Quality } from '@/lib/types';
 import type { Warning } from '@/lib/warnings';
+import { QualityMark } from './QualityMark';
 
 const HIGH_LABEL: Partial<Record<NutrientKey, string>> = { sodium: 'sodium', sat_fat: 'saturated fat', sugars: 'sugar' };
-
-const MARKS: Partial<Record<Quality, [text: string, cls: string, title: string]>> = {
-  estimated: ['est.', 'text-warn', 'Estimated from a similar food'],
-  label: ['label', 'text-muted', 'Typed in from a packet label'],
-};
-
-function Mark({ quality }: { quality: Quality | undefined }) {
-  const mark = quality && MARKS[quality];
-  if (!mark) return null;
-  const [text, cls, title] = mark;
-  return (
-    <span className={`inline-block whitespace-nowrap align-middle text-[11px] ${cls}`} title={title}>
-      {text}
-    </span>
-  );
-}
 
 const CELLS: [string, NutrientKey][] = [
   ['Protein', 'protein'],
@@ -57,7 +42,7 @@ export function MacroCard({
         </span>
         <span className="text-muted">kcal</span>
         {amounts.energy_kj !== undefined && <span className="ml-2 text-sm text-muted">{formatAmount(amounts.energy_kj)} kJ</span>}
-        <Mark quality={qualities.energy_kj} />
+        <QualityMark quality={qualities.energy_kj} />
         {missing.energy_kj ? (
           <span className="ml-2 text-xs text-muted">
             ({missing.energy_kj} item{missing.energy_kj > 1 ? 's' : ''} no data)
@@ -86,7 +71,7 @@ export function MacroCard({
               <span className="mr-1.5 whitespace-nowrap">
                 {amounts[key] === undefined ? '-' : `${missing[key] ? '≥ ' : ''}${formatAmount(amounts[key]!)} ${NUTRIENT_BY_KEY[key].unit}`}
               </span>
-              <Mark quality={qualities[key]} />
+              <QualityMark quality={qualities[key]} className="max-sm:block max-sm:leading-tight" />
               {key === 'protein' && proteinNote}
               {missing[key] ? (
                 <span className="block text-[11px] text-muted">
