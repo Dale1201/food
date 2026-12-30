@@ -3,20 +3,23 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { formatAmount } from '@/lib/format';
 import { groupResults, type Entry, type Family, type Section } from '@/lib/group';
+import { photoForFamily } from '@/lib/photo';
 import { foodHref } from '@/lib/routes';
 import { kcal } from '@/lib/serving';
 import { FoodRow } from './FoodRow';
+import { PhotoThumb } from './PhotoThumb';
 import { QuickAdd } from './QuickAdd';
 
-const VISIBLE: Record<Section['key'], number> = { ingredients: 8, dishes: 5, fast_food: 5, us: 0 };
+const VISIBLE: Record<Section['key'], number> = { custom: 5, ingredients: 8, dishes: 5, fast_food: 5, us: 0 };
 
 function FamilyCard({ family }: { family: Family }) {
   const labelled = family.rows.some((r) => r.label);
   return (
     <div className="rounded-lg border border-line bg-surface px-4 py-3">
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="font-medium">{family.title}</span>
-        <span className="text-xs text-muted">{family.size} options</span>
+      <div className="flex items-center gap-3">
+        <PhotoThumb photo={photoForFamily(family)} />
+        <span className="min-w-0 flex-1 font-medium">{family.title}</span>
+        <span className="shrink-0 text-xs text-muted">{family.size} options</span>
       </div>
       <div className="mt-2 space-y-1.5">
         {family.rows.map((row, i) => (

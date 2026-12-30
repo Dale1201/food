@@ -29,7 +29,7 @@ test('every AU chain has at least 5 items and every item has energy', () => {
   const chains = db
     .prepare("SELECT c.slug, count(f.id) n FROM chains c LEFT JOIN foods f ON f.chain = c.slug GROUP BY c.slug")
     .all() as { slug: string; n: number }[];
-  expect(chains).toHaveLength(6);
+  expect(chains).toHaveLength(9);
   for (const c of chains) expect(c.n, c.slug).toBeGreaterThanOrEqual(5);
   const noEnergy = db
     .prepare("SELECT f.id FROM foods f WHERE f.source = 'chain' AND NOT EXISTS (SELECT 1 FROM food_nutrients n WHERE n.food_id = f.id AND n.key = 'energy_kj')")

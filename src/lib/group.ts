@@ -1,6 +1,6 @@
 import type { FoodSummary } from './types';
 
-export type SectionKey = 'ingredients' | 'dishes' | 'fast_food' | 'us';
+export type SectionKey = 'custom' | 'ingredients' | 'dishes' | 'fast_food' | 'us';
 
 export interface Chip {
   food: FoodSummary;
@@ -24,6 +24,7 @@ export interface Section {
 }
 
 const TITLES: Record<SectionKey, string> = {
+  custom: 'Your foods',
   ingredients: 'Ingredients',
   dishes: 'Dishes',
   fast_food: 'Fast food',
@@ -31,6 +32,7 @@ const TITLES: Record<SectionKey, string> = {
 };
 
 export function sectionOf(f: FoodSummary): SectionKey {
+  if (f.source === 'custom') return 'custom';
   if (f.kind === 'fast_food') return 'fast_food';
   if (f.region === 'us') return 'us';
   return f.kind === 'dish' ? 'dishes' : 'ingredients';

@@ -15,7 +15,7 @@ export interface Totals {
   qualities: Partial<Record<NutrientKey, Quality>>;
 }
 
-const CERTAINTY: Record<Quality, number> = { measured: 0, official: 1, reported: 2, estimated: 3 };
+const CERTAINTY: Record<Quality, number> = { measured: 0, official: 1, label: 2, reported: 3, estimated: 4 };
 
 export function qualitiesOf(nutrients: NutrientValue[]): Partial<Record<NutrientKey, Quality>> {
   const out: Partial<Record<NutrientKey, Quality>> = {};

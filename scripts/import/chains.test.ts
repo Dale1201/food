@@ -47,6 +47,12 @@ test('an estimate for a lighter item has more water, not less', () => {
   expect(estimateFromRef([ref[0], { key: 'water', per_100g: 4 }], { energy_kj: 1100 })).toEqual([{ key: 'water', per100: 0 }]);
 });
 
+test('estimated added sugars are never more than the sugars the menu states', () => {
+  const ref = [{ key: 'energy_kj', per_100g: 1000 }, { key: 'added_sugars', per_100g: 16 }];
+  expect(estimateFromRef(ref, { energy_kj: 1000, sugars: 7 })).toEqual([{ key: 'added_sugars', per100: 7 }]);
+  expect(estimateFromRef(ref, { energy_kj: 1000, sugars: 20 })).toEqual([{ key: 'added_sugars', per100: 16 }]);
+});
+
 test('estimates refuse a reference with a wildly different energy density', () => {
   const ref = [{ key: 'energy_kj', per_100g: 1000 }, { key: 'iron', per_100g: 2 }];
   expect(() => estimateFromRef(ref, { energy_kj: 300 })).toThrow(/energy density/);

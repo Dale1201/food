@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
-export type StoreKey = 'profile' | 'favourites' | 'recents' | 'compare' | 'day' | 'savedMeals' | 'goals' | 'appearance';
+export type StoreKey = 'profile' | 'favourites' | 'recents' | 'compare' | 'day' | 'savedMeals' | 'goals' | 'customFoods' | 'appearance';
 export interface SavedFood {
   id: string;
   name: string;
@@ -10,7 +10,10 @@ export interface SavedFood {
 declare global {
   interface Window {
     /** Set by the Android app (DeviceStorage.java), which saves to disk immediately. */
-    NutriStorage?: Pick<Storage, 'getItem' | 'setItem'>;
+    NutriStorage?: Pick<Storage, 'setItem' | 'removeItem'> & {
+      /** Android turns a Java null into undefined. */
+      getItem(key: string): string | null | undefined;
+    };
   }
 }
 
@@ -18,6 +21,8 @@ const storage = () => globalThis.window?.NutriStorage ?? localStorage;
 
 const EVENT = 'food-store';
 const storageKey = (key: StoreKey) => `food:${key}`;
+const savedText = (key: StoreKey) => storage().getItem(storageKey(key)) ?? null;
+const announce = () => globalThis.window?.dispatchEvent(new Event(EVENT));
 
 function parseJson<T>(raw: string | null, parse: (raw: unknown) => T): T {
   try {
@@ -29,7 +34,7 @@ function parseJson<T>(raw: string | null, parse: (raw: unknown) => T): T {
 
 function readRaw(key: StoreKey): string | null {
   try {
-    return storage().getItem(storageKey(key));
+    return savedText(key);
   } catch {
     return null;
   }
@@ -39,13 +44,47 @@ export function readStore<T>(key: StoreKey, parse: (raw: unknown) => T): T {
   return parseJson(readRaw(key), parse);
 }
 
-export function writeStore(key: StoreKey, value: unknown): void {
+/** Returns false when storage is unavailable or full. */
+export function writeStore(key: StoreKey, value: unknown): boolean {
+  let saved = true;
   try {
     storage().setItem(storageKey(key), JSON.stringify(value));
   } catch {
-    // storage unavailable or full; nothing else to do for a local-only app
+    saved = false;
   }
-  if (typeof window !== 'undefined') window.dispatchEvent(new Event(EVENT));
+  announce();
+  return saved;
+}
+
+export const hasSaved = (key: StoreKey) => readRaw(key) !== null;
+
+/** Replaces every given key, where null clears one. If a write fails, the old data goes back, and `mixed` means that failed too. */
+export function replaceStores(values: ReadonlyMap<StoreKey, unknown>): 'replaced' | 'unchanged' | 'mixed' {
+  const put = (key: string, text: string | null) => (text === null ? storage().removeItem(key) : storage().setItem(key, text));
+  const succeeds = (write: () => void) => {
+    try {
+      write();
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  let old: [key: string, text: string | null][];
+  try {
+    old = [...values.keys()].map((key) => [storageKey(key), savedText(key)]);
+  } catch {
+    return 'unchanged';
+  }
+  const replaced = [...values].every(([key, value]) => succeeds(() => put(storageKey(key), value === null ? null : JSON.stringify(value))));
+  if (replaced) {
+    announce();
+    return 'replaced';
+  }
+  // The old data is only sure to fit once all of the new data is gone.
+  const undo = [...old.map(([key]) => () => put(key, null)), ...old.map(([key, text]) => () => put(key, text))];
+  const undone = undo.map(succeeds).every(Boolean);
+  announce();
+  return undone ? 'unchanged' : 'mixed';
 }
 
 export function parseSavedList(raw: unknown): SavedFood[] {

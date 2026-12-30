@@ -66,7 +66,7 @@ function classifyProtein(db: Database.Database) {
       SELECT r.protein_type, r.weakest_aa, r.amino_score, CASE WHEN r.protein_type IS NULL THEN NULL ELSE 'estimated' END
       FROM foods r WHERE r.id = foods.estimate_ref
     ) WHERE source = 'chain' AND estimate_ref IS NOT NULL;
-    UPDATE foods SET protein_type = NULL, protein_basis = NULL, weakest_aa = NULL, amino_score = NULL
+    UPDATE foods SET protein_type = NULL, protein_basis = NULL, weakest_aa = NULL, amino_score = NULL, amino_profile = NULL
     WHERE coalesce((SELECT per_100g FROM food_nutrients WHERE food_id = foods.id AND key = 'protein'), 0) < ${MIN_PROTEIN_FOR_TYPE};
   `);
 }

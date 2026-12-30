@@ -1,0 +1,814 @@
+{
+  "slug": "burger-urge-au",
+  "name": "Burger Urge",
+  "aliases": [
+    "burgerurge"
+  ],
+  "items": [
+    {
+      "slug": "cali-double",
+      "name": "Cali Double",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 338
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3870,
+        "protein": 48.1,
+        "fat": 63.3,
+        "sat_fat": 23.4,
+        "carbs": 40.8,
+        "sugars": 7,
+        "sodium": 1070
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F004356",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "cali-triple",
+      "name": "Cali Triple",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 437
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 5150,
+        "protein": 68.9,
+        "fat": 87.8,
+        "sat_fat": 34.4,
+        "carbs": 42.4,
+        "sugars": 7.3,
+        "sodium": 1380
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F004356",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bacon-double-supreme",
+      "name": "Bacon Double Supreme",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 378
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 4660,
+        "protein": 54.7,
+        "fat": 67.4,
+        "sat_fat": 26.5,
+        "carbs": 58.9,
+        "sugars": 16,
+        "sodium": 1590
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F004349",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "bacon-triple-supreme",
+      "name": "Bacon Triple Supreme",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 477
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 5930,
+        "protein": 75.5,
+        "fat": 91.9,
+        "sat_fat": 37.4,
+        "carbs": 60.6,
+        "sugars": 16.4,
+        "sodium": 1890
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F004349",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "boston-cheese",
+      "name": "Boston Cheese",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 304
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3550,
+        "protein": 38.6,
+        "fat": 53.2,
+        "sat_fat": 18.3,
+        "carbs": 40.8,
+        "sugars": 7.9,
+        "sodium": 891
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F004357",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "new-yorker",
+      "name": "New Yorker",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 339
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3710,
+        "protein": 43.6,
+        "fat": 50.8,
+        "sat_fat": 20.1,
+        "carbs": 49.6,
+        "sugars": 16.1,
+        "sodium": 1260
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F004349",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "el-diablo",
+      "name": "El Diablo",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 399
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 4240,
+        "protein": 45.8,
+        "fat": 63.7,
+        "sat_fat": 22,
+        "carbs": 50.4,
+        "sugars": 8.9,
+        "sodium": 1590
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F004349",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "the-urge",
+      "name": "The Urge",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 414
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3800,
+        "protein": 44.8,
+        "fat": 49.1,
+        "sat_fat": 19.2,
+        "carbs": 57.2,
+        "sugars": 23.1,
+        "sodium": 1000
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F010491",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chonky-bacon-boi",
+      "name": "Chonky Bacon Boi",
+      "category": "Burgers",
+      "serve": {
+        "label": "1 burger",
+        "grams": 533
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 5990,
+        "protein": 80.9,
+        "fat": 102,
+        "sat_fat": 38.9,
+        "carbs": 48.6,
+        "sugars": 14.2,
+        "sodium": 2010
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F004349",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "southern-fried",
+      "name": "Southern Fried",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 270
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3100,
+        "protein": 33.6,
+        "fat": 39.9,
+        "sat_fat": 4.3,
+        "carbs": 48.6,
+        "sugars": 6.6,
+        "sodium": 1510
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F002544",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "waikiki-classic",
+      "name": "Waikiki Classic",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 360
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3870,
+        "protein": 42.1,
+        "fat": 52,
+        "sat_fat": 7.3,
+        "carbs": 57.7,
+        "sugars": 12.1,
+        "sodium": 1920
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F002544",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "sticky-hickory",
+      "name": "Sticky Hickory",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 350
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3970,
+        "protein": 42.2,
+        "fat": 52.1,
+        "sat_fat": 8.2,
+        "carbs": 63,
+        "sugars": 16.2,
+        "sodium": 2170
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F002544",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "buffalo-bill",
+      "name": "Buffalo Bill",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 334
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3700,
+        "protein": 40,
+        "fat": 50.1,
+        "sat_fat": 8.2,
+        "carbs": 54.4,
+        "sugars": 7,
+        "sodium": 2360
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F002543",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "hotel-california",
+      "name": "Hotel California",
+      "category": "Chicken",
+      "serve": {
+        "label": "1 burger",
+        "grams": 330
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2750,
+        "protein": 40.6,
+        "fat": 31.9,
+        "sat_fat": 7.4,
+        "carbs": 37.3,
+        "sugars": 5.9,
+        "sodium": 916
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F002537",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "boston-cheese-beyond",
+      "name": "Boston Cheese (Beyond patty)",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 282
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2790,
+        "protein": 28.1,
+        "fat": 34.3,
+        "sat_fat": 8,
+        "carbs": 47,
+        "sugars": 8.5,
+        "sodium": 1190
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F010502",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "new-yorker-beyond",
+      "name": "New Yorker (Beyond patty)",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 322
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2940,
+        "protein": 33.3,
+        "fat": 30.2,
+        "sat_fat": 8.2,
+        "carbs": 58.8,
+        "sugars": 16.5,
+        "sodium": 1650
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F010502",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "el-diablo-beyond",
+      "name": "El Diablo (Beyond patty)",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 377
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3360,
+        "protein": 35.5,
+        "fat": 40.4,
+        "sat_fat": 9.5,
+        "carbs": 59.4,
+        "sugars": 9,
+        "sodium": 1940
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F010502",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "the-urge-beyond",
+      "name": "The Urge (Beyond patty)",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 392
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3040,
+        "protein": 34.3,
+        "fat": 30.1,
+        "sat_fat": 9,
+        "carbs": 63.3,
+        "sugars": 23.6,
+        "sodium": 1300
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F010502",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chonky-bacon-boi-beyond",
+      "name": "Chonky Bacon Boi (Beyond patty)",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 504
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 4460,
+        "protein": 60.5,
+        "fat": 60.5,
+        "sat_fat": 15,
+        "carbs": 67.1,
+        "sugars": 15.1,
+        "sodium": 2790
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F010502",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "southern-haloumi",
+      "name": "Southern Haloumi",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 200
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2480,
+        "protein": 19.6,
+        "fat": 33.5,
+        "sat_fat": 13.8,
+        "carbs": 38.8,
+        "sugars": 7.1,
+        "sodium": 1810
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F007888",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "waikiki-haloumi",
+      "name": "Waikiki Haloumi",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 300
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3190,
+        "protein": 28.4,
+        "fat": 41.3,
+        "sat_fat": 16.3,
+        "carbs": 52.4,
+        "sugars": 13.3,
+        "sodium": 2440
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F007888",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "sticky-hickory-haloumi",
+      "name": "Sticky Hickory Haloumi",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 260
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3060,
+        "protein": 25.3,
+        "fat": 40.2,
+        "sat_fat": 15.5,
+        "carbs": 51.7,
+        "sugars": 15.9,
+        "sodium": 2430
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F007888",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "buffalo-bill-haloumi",
+      "name": "Buffalo Bill Haloumi",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 239
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2790,
+        "protein": 22.8,
+        "fat": 39.8,
+        "sat_fat": 17.2,
+        "carbs": 40.1,
+        "sugars": 6.9,
+        "sodium": 2520
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F007888",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "frickin-haloumi",
+      "name": "Frickin' Haloumi",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 229
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2600,
+        "protein": 22.7,
+        "fat": 35.7,
+        "sat_fat": 16.2,
+        "carbs": 37.7,
+        "sugars": 5.3,
+        "sodium": 1920
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F007888",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "hotel-california-haloumi",
+      "name": "Hotel California Haloumi",
+      "category": "Vegetarian",
+      "serve": {
+        "label": "1 burger",
+        "grams": 275
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2860,
+        "protein": 25.7,
+        "fat": 40,
+        "sat_fat": 15.9,
+        "carbs": 40.1,
+        "sugars": 5.6,
+        "sodium": 2120
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F007888",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "small-fries",
+      "name": "Fries (small)",
+      "category": "Sides",
+      "serve": {
+        "label": "1 small serve",
+        "grams": 160
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1850,
+        "protein": 5.7,
+        "fat": 29.6,
+        "sat_fat": 2.3,
+        "carbs": 39,
+        "sugars": 0.5,
+        "sodium": 428
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F007236",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "large-fries",
+      "name": "Fries (large)",
+      "category": "Sides",
+      "serve": {
+        "label": "1 large serve",
+        "grams": 240
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2410,
+        "protein": 8.5,
+        "fat": 34.4,
+        "sat_fat": 2.6,
+        "carbs": 58.2,
+        "sugars": 0.6,
+        "sodium": 444
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F007236",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "sweet-potato-fries",
+      "name": "Sweet Potato Fries",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve",
+        "grams": 270
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3150,
+        "protein": 4.2,
+        "fat": 47,
+        "sat_fat": 2.2,
+        "carbs": 78.4,
+        "sugars": 29.8,
+        "sodium": 1010
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F010540",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "classic-dirty-fries",
+      "name": "Classic Dirty Fries",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve",
+        "grams": 517
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 3760,
+        "protein": 24.1,
+        "fat": 54.2,
+        "sat_fat": 10,
+        "carbs": 78.8,
+        "sugars": 1.4,
+        "sodium": 1200
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F007236",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "new-york-dirty-fries",
+      "name": "New York Dirty Fries",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve",
+        "grams": 562
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 4020,
+        "protein": 24.4,
+        "fat": 54.4,
+        "sat_fat": 10,
+        "carbs": 93.2,
+        "sugars": 14.5,
+        "sodium": 1510
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F007236",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "onion-rings",
+      "name": "Onion Rings",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve",
+        "grams": 170
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2470,
+        "protein": 8.5,
+        "fat": 40.6,
+        "sat_fat": 4.3,
+        "carbs": 46.6,
+        "sugars": 8.5,
+        "sodium": 848
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "usda-170697",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-bites",
+      "name": "Chicken Bites",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve (5 bites)",
+        "grams": 150
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 1980,
+        "protein": 21.8,
+        "fat": 32.2,
+        "sat_fat": 2.6,
+        "carbs": 23.9,
+        "sugars": 0.8,
+        "sodium": 874
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F002752",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "chicken-tenders",
+      "name": "Chicken Tenders",
+      "category": "Sides",
+      "serve": {
+        "label": "1 serve (3 tenders)",
+        "grams": 210
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2270,
+        "protein": 34.4,
+        "fat": 30.8,
+        "sat_fat": 2.8,
+        "carbs": 31.2,
+        "sugars": 1.1,
+        "sodium": 1400
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "usda-173321",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "cheeseburger-tacos",
+      "name": "Cheeseburger Tacos",
+      "category": "Tacos",
+      "serve": {
+        "label": "1 serve (2 tacos)",
+        "grams": 233
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2800,
+        "protein": 30.3,
+        "fat": 45.3,
+        "sat_fat": 17.5,
+        "carbs": 35.8,
+        "sugars": 7.8,
+        "sodium": 1180
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "usda-170763",
+      "serve_grams_estimated": false
+    },
+    {
+      "slug": "vegetarian-cheeseburger-tacos",
+      "name": "Vegetarian Cheeseburger Tacos",
+      "category": "Tacos",
+      "serve": {
+        "label": "1 serve (2 tacos)",
+        "grams": 256
+      },
+      "extra_portions": [],
+      "per_serve": {
+        "energy_kj": 2570,
+        "protein": 29.6,
+        "fat": 36.9,
+        "sat_fat": 11.8,
+        "carbs": 40.5,
+        "sugars": 8.1,
+        "sodium": 1440
+      },
+      "values_source": "official",
+      "source_url": "https://burgerurge.com.au/wp-content/uploads/2026/10/burger-urge-nutrition-info-allergens-october-2026.pdf",
+      "estimate_from": "fsanz-F010548",
+      "serve_grams_estimated": false
+    }
+  ]
+}
