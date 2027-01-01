@@ -58,7 +58,7 @@ const EVIDENCE: Partial<Record<FoodGroup, [hazardRatio: number, quality: number]
   olive_oil: [0.9, 6],
   dairy: [0.975, 6],
   egg: [1.08, 3.8],
-  red_meat: [1.06, 6.5],
+  red_meat: [1.03, 6.5],
   processed_meat: [1.23, 7.5],
 };
 /** How much the evidence on whole foods counts against the nutrients. */
