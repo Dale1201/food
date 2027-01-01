@@ -43,7 +43,7 @@ export const MAP_NUTRIENTS = {
   ala: { name: 'Omega-3 ALA', short: 'Plant ω-3', symbol: 'ALA', kind: 'more', fact: 'The omega-3 in plants. The body has to get it from food.' },
   lc_omega3: { name: 'Omega-3 EPA+DHA+DPA', short: 'Fish ω-3', symbol: 'EPA', kind: 'more', fact: 'The omega-3 in fish, which is good for the heart.' },
   protein: { name: 'Protein', short: 'Protein', symbol: 'Pro', kind: 'more', fact: 'Builds and repairs muscle.' },
-  fibre: { name: 'Fibre', short: 'Fibre', symbol: 'Fib', kind: 'more', fact: 'Keeps the gut healthy. Only plant foods have it.' },
+  fibre: { name: 'Fibre', short: 'Fibre', symbol: 'Fib', kind: 'more', fact: 'Keeps the gut healthy. Animal foods have almost none.' },
   sodium: { name: 'Sodium', short: 'Sodium', symbol: 'Na', kind: 'limit', fact: 'The part of salt that raises blood pressure.' },
   sat_fat: { name: 'Saturated fat', short: 'Sat. fat', symbol: 'Sat', kind: 'limit', fact: 'Raises LDL cholesterol, which is linked to heart disease.' },
   free_sugars: { name: 'Free sugars', short: 'Sugars', symbol: 'Sug', kind: 'limit', fact: 'Added sugar, honey and juice. Sugar inside whole fruit and milk does not count.' },
@@ -124,39 +124,41 @@ export interface MapGroupSummary {
   foods: MapFood[];
   /** What the middle food of the group has. */
   typical: Record<Measure, number>;
+  sources: MapNutrient[];
   grams: number;
   energyKj: number;
 }
 
 export function summarise(foods: ReadonlyMap<MapGroup, MapFood[]>, targets: DailyTargets): MapGroupSummary[] {
-  return [...foods].map(([key, list]) => ({
-    key,
-    ...MAP_GROUPS[key],
-    foods: list,
-    typical: Object.fromEntries((['score', ...KEYS] as Measure[]).map((m) => [m, median(list.map((f) => measureOf(f, m, targets)))])) as Record<Measure, number>,
-    grams: median(list.map((f) => f.grams)),
-    energyKj: median(list.map((f) => f.amounts.energy_kj)),
-  }));
+  return [...foods].map(([key, list]) => {
+    const typical = Object.fromEntries((['score', ...KEYS] as Measure[]).map((m) => [m, median(list.map((f) => measureOf(f, m, targets)))])) as Record<Measure, number>;
+    return {
+      key,
+      ...MAP_GROUPS[key],
+      foods: list,
+      typical,
+      sources: goodSources(typical, targets),
+      grams: median(list.map((f) => f.grams)),
+      energyKj: median(list.map((f) => f.amounts.energy_kj)),
+    };
+  });
 }
 
 /** The groups with the most of something first. */
 export const rankGroups = (groups: readonly MapGroupSummary[], measure: Measure) =>
   [...groups].sort((a, b) => b.typical[measure] - a.typical[measure] || b.typical.score - a.typical.score);
 
-/** The nutrients a typical serve is a good source of: at least a quarter of a day, as food labels use it. */
-export const GOOD_SOURCE = 25;
+/** What a serve needs before a label may say "good source" (Food Standards Code, Schedule 4). Vitamins and minerals need a quarter of a day. */
+const GOOD_SOURCE: Partial<Record<MapNutrient, number>> = { lc_omega3: 60, protein: 10, fibre: 4 };
 
-export function bestNutrients(group: MapGroupSummary, count: number): MapNutrient[] {
-  return GAINS.filter((key) => group.typical[key] >= GOOD_SOURCE)
-    .sort((a, b) => group.typical[b] - group.typical[a])
-    .slice(0, count);
-}
+/** The nutrients a typical serve is a good source of, the most of a day first. */
+const goodSources = (typical: Record<Measure, number>, targets: DailyTargets) =>
+  GAINS.filter((key) => (typical[key] / 100) * targets[key] >= (GOOD_SOURCE[key] ?? targets[key] / 4)).sort((a, b) => typical[b] - typical[a]);
 
-/** The average points that each part of the score adds or takes away across a group, largest effect first. */
+/** The average points that each part of the score adds or takes away across a group, most added first. */
 export function averageParts(foods: readonly MapFood[]): { part: ScorePart; points: number }[] {
   return (Object.keys(foods[0].parts) as ScorePart[])
     .map((part) => ({ part, points: foods.reduce((sum, f) => sum + f.parts[part], 0) / foods.length }))
-    .filter(({ points }) => Math.abs(points) >= 0.5)
     .sort((a, b) => b.points - a.points);
 }
 

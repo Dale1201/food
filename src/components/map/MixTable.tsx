@@ -6,7 +6,7 @@ import type { MapGroup } from '@/lib/food-map-groups';
 import { formatAmount, formatPct } from '@/lib/format';
 import { kcal } from '@/lib/serving';
 import { goodSourceText } from './GroupDetail';
-import { groupHref, showMeasure, showMix } from './map-url';
+import { showMeasure, showMix, useGroupHref } from './map-url';
 import { useReorder } from './motion';
 import { NutrientTile } from './NutrientTile';
 
@@ -87,11 +87,12 @@ function Serves({ name, serves, onChange }: { name: string; serves: number; onCh
 
 function Row({ group, mix, measure }: { group: MapGroupSummary; mix: Mix; measure: Measure }) {
   const serves = mix[group.key] ?? 0;
+  const groupHref = useGroupHref();
   return (
     <>
       <div className="flex items-center justify-between gap-3 max-sm:mb-1.5">
         <div className="min-w-0">
-          <Link href={groupHref(measure, group.key)} className="text-sm leading-tight font-medium hover:underline">
+          <Link href={groupHref(group.key)} className="text-sm leading-tight font-medium hover:underline">
             {group.name}
           </Link>
           <p className="mt-0.5 text-xs tabular-nums text-muted">
@@ -103,7 +104,7 @@ function Row({ group, mix, measure }: { group: MapGroupSummary; mix: Mix; measur
         </div>
       </div>
       <div>
-        <p className="sr-only">{goodSourceText(group, 5)}</p>
+        <p className="sr-only">{goodSourceText(group)}</p>
         <div aria-hidden className={`${TILES} text-[10px]`}>
           {GAINS.map((key) => (
             <span key={key} title={`${MAP_NUTRIENTS[key].name}, ${formatPct(group.typical[key] / 100)} of a day`} className={`rounded ${measure === key ? 'outline-2 outline-ink' : ''}`}>

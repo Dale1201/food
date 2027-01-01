@@ -69,6 +69,7 @@ const SPLIT: [MapGroup, RegExp][] = [
   ['greens', /^(leaf vegetables|cabbage|broccoli)/i],
   ['shellfish', /crustacea|molluscs/i],
   ['organ_meat', /^(liver|kidney|other organ)/i],
+  ['dairy', /^cheese/i],
 ];
 
 /** FSANZ categories that the score has no group for. The first match counts. */
@@ -89,7 +90,7 @@ const BY_CATEGORY: [MapGroup | null, RegExp][] = [
   ['sauces', /^(savoury (sauces|pastes)|gravies|mayonnaise|vinaigrette|dairy based dips|vegetable based dips|legume based dips|other dips|vegetable-based pickles|fruit-based pickles|vinegar)/i],
   ['butter', /^(butter|cream|dairy blend|animal-based solid|vegetable-based solid|other fats|coconut)/i],
   ['oils', /margarine|^(mono|poly)unsaturated/i],
-  ['refined', /^(breads?|bread-based|english-style|grains|crumpets|breakfast cereal|porridge|pasta|filled pasta|instant noodles|savoury biscuits|rice and)/i],
+  ['refined', /^(breads?|bread-based|english-style|grains|crumpets|breakfast cereal|porridge|pasta and noodles|filled pasta|instant noodles|savoury biscuits|rice and)/i],
   ['meals', /dishes|^(salads|sandwiches|soup|sushi|savoury dumplings|stuffed|organ|vegetables and sauce)/i],
 ];
 

@@ -90,6 +90,7 @@ Agreed with the user, and not visible from the code alone.
   They are what a shopper would call them, and are not the groups the score uses.
 - "Typical" is the median of a group, so a few extreme foods do not move it.
 - Amounts are for the same usual serve as the health score, as a % of the viewer's own daily targets.
+- "Good source" means what it means on a label (Food Standards Code, Schedule 4): a quarter of a day for vitamins and minerals, 10 g of protein, 4 g of fibre or 60 mg of fish omega-3.
 - Only nutrients that the source gives for every food are on the map, which leaves out vitamin K, biotin, pantothenic acid, copper, manganese, chromium and molybdenum.
 - All clusters have the same size limit, because the number of foods in the data says nothing about how much to eat of them.
 - "Mix and match" is for learning what fills which gap.

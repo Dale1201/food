@@ -7,7 +7,7 @@ import { gradeFor } from '@/lib/score';
 import { DotCanvas } from './DotCanvas';
 import { clusterDots } from './layout';
 import { Legend } from './Legend';
-import { groupHref } from './map-url';
+import { useGroupHref } from './map-url';
 import { MeasureSelect, MeasureTiles } from './MeasurePicker';
 import { useReorder } from './motion';
 
@@ -17,8 +17,9 @@ function Cluster({ group, measure, targets }: { group: MapGroupSummary; measure:
   const dots = useMemo(() => clusterDots(group.foods, measure, targets, CLUSTER_SIZE), [group, measure, targets]);
   const gathered = useMemo(() => dots.map((d) => ({ ...d, x: CLUSTER_SIZE / 2, y: CLUSTER_SIZE / 2, r: 0 })), [dots]);
   const typical = group.typical[measure];
+  const groupHref = useGroupHref();
   return (
-    <Link href={groupHref(measure, group.key)} className="group flex h-full flex-col items-center rounded-lg pb-2 text-center">
+    <Link href={groupHref(group.key)} className="group flex h-full flex-col items-center rounded-lg pb-2 text-center">
       <span className="transition-transform duration-200 group-hover:scale-108 motion-reduce:transition-none">
         <DotCanvas dots={dots} from={gathered} width={CLUSTER_SIZE} height={CLUSTER_SIZE} />
       </span>

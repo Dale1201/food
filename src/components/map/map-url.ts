@@ -1,3 +1,4 @@
+import { useSearchParams } from 'next/navigation';
 import { formatMix, isMeasure, parseMapGroup, parseMix, type Measure, type Mix } from '@/lib/food-map';
 import type { MapGroup } from '@/lib/food-map-groups';
 
@@ -30,4 +31,9 @@ const apply = (patch: MapPatch) => window.history.replaceState(null, '', mapHref
 export const showMeasure = (measure: Measure) => apply({ m: measure === 'score' ? '' : measure });
 export const showMix = (mix: Mix) => apply({ p: formatMix(mix) });
 export const showMixing = (mixing: boolean) => apply({ v: mixing ? 'mix' : '' });
-export const groupHref = (measure: Measure, group: MapGroup | null) => mapHref('', { g: group ?? '', m: measure === 'score' ? '' : measure });
+
+/** Links to a group, or back to the map, that keep the nutrient and the mix. */
+export function useGroupHref(): (group: MapGroup | null) => string {
+  const search = useSearchParams().toString();
+  return (group) => mapHref(search, { g: group ?? '' });
+}

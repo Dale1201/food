@@ -39,6 +39,8 @@ test.each([
   ['Yoghurt, coconut, fruit or flavoured, with additions', 'plant_milk'],
   ['Flat white, cappuccino or latte with soy milk', 'milk_drinks'],
   ['Cream cheese', 'dairy'],
+  ['Flavoured cheddar cheese', 'dairy'],
+  ['Homemade beef lasagne', 'meals'],
 ])('%s is in %s', (name, group) => {
   expect(groupOf(name)).toBe(group);
 });
@@ -66,6 +68,14 @@ test('the map teaches what nutrition guides say', () => {
   expect(top('fibre', 2)).toContain('legumes');
   expect(top('calcium', 3)).toEqual(expect.arrayContaining(['yoghurt', 'dairy']));
   expect(top('free_sugars', 1)).toEqual(['soft_drinks']);
+});
+
+test('a group is called a good source only when a label could say so', () => {
+  const sourcesOf = (key: MapGroup) => groups.find((g) => g.key === key)!.sources;
+  expect(groups.filter((g) => g.sources.includes('lc_omega3')).map((g) => g.key).sort()).toEqual(['eggs', 'fish', 'shellfish']);
+  expect(sourcesOf('legumes')).toEqual(expect.arrayContaining(['fibre', 'iron']));
+  expect(sourcesOf('red_meat')).toEqual(expect.arrayContaining(['protein', 'vit_b12']));
+  expect(sourcesOf('soft_drinks')).toEqual([]);
 });
 
 test('plants alone leave vitamin B12 empty, and adding fish fills it', () => {

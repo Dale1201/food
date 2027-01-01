@@ -77,6 +77,10 @@ test('mixing plants leaves vitamin B12 empty until an animal food goes in', asyn
   await page.getByRole('button', { name: 'Add a serve of Shellfish' }).click();
   await expect(totals.getByRole('button', { name: /^Vitamin B12, 1\d\d% of a day$/ })).toBeVisible();
 
+  await page.getByRole('link', { name: 'Shellfish' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Shellfish' })).toBeVisible();
+  await page.getByRole('link', { name: '‹ Food map' }).click();
+  await expect(page.getByRole('group', { name: 'Serves of Shellfish' })).toContainText('1');
   await page.reload();
   await expect(page.getByRole('group', { name: 'Serves of Shellfish' })).toContainText('1');
   await page.getByRole('button', { name: 'Clear' }).click();
