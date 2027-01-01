@@ -133,7 +133,7 @@ const EXPECTED = [
   ['Beef, rump steak, lean, raw', 'AB'],
   ['Beef, rump steak, lean, grilled, no added fat', 'AB'],
   ['Beef, mince, regular fat, raw', 'BC'],
-  ['Beef, mince, higher fat, raw', 'CD'],
+  ['Beef, mince, higher fat, raw', 'BCD'],
   ['Lamb, leg roast, untrimmed, raw', 'BC'],
   ['Chicken, breast, lean flesh, raw', 'AB'],
   ['Chicken, breast, lean flesh, baked, no added fat', 'AB'],

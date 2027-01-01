@@ -63,7 +63,8 @@ Agreed with the user, and not visible from the code alone.
   The ranges in `tests/data/score.test.ts` only catch broken serves and groups.
 - Sources for the hazard ratios, scaled to the serve used here:
   - Vegetables, fruit, whole grains, nuts and evidence quality: Fadnes 2022, doi 10.1371/journal.pmed.1003889.
-  - Processed and red meat: Schwingshackl 2017, PMID 28446499.
+  - Processed meat: Schwingshackl 2017, PMID 28446499.
+  - Red meat, 1.10 per daily serve: the same review. PURE found no clear link (PMID 33787869) and a 2022 review called the evidence weak (PMID 36216940), so the app uses half the effect.
   - Legumes, 0.94 per 50 g: Zargarzadeh 2023, PMID 36811595.
   - Yoghurt, 0.89 per 200 g: PMC12873575. Milk and cheese, 0.98 per 200 g: Fadnes 2022. Guo 2017 found no clear effect (PMID 28374228).
   - Fish, 0.92 per 100 g: PMC7490170. Only fatty fish clearly helps: PMID 35108375.
