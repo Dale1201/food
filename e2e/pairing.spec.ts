@@ -23,7 +23,7 @@ test('a partner opens its own page, which has no pairing when it is complete', a
   await page.goto(RICE);
   await pairing(page).getByText('Complete the protein').click();
   await pairing(page).getByRole('link', { name: /Cooked lentils/ }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lentil, dried, boiled, drained');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Boiled lentils');
   await expect(page.getByTestId('kcal')).toBeVisible();
   await expect(pairing(page)).toHaveCount(0);
 });

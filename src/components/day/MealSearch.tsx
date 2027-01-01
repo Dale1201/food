@@ -46,7 +46,7 @@ export function MealSearch({ mealName, onPick }: { mealName: string; onPick: (fo
                 }}
                 className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-bg max-sm:min-h-11"
               >
-                <span className="min-w-0 flex-1 truncate">{f.name}</span>
+                <span className="min-w-0 flex-1 truncate">{f.plainName}</span>
                 {f.source === 'custom' && <Badge kind="custom" />}
                 <span className="shrink-0 text-xs text-muted">{f.chainName ?? f.defaultPortion?.label ?? '100 g'}</span>
               </button>

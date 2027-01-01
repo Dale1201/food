@@ -22,6 +22,17 @@ Agreed with the user, and not visible from the code alone.
 - Show text only when it is useful and not obvious from the screen around it.
   Do not explain what a page or field is for, or repeat a heading in a placeholder.
 
+## Food names
+
+- Australian foods show an everyday name, such as "Poached egg" for "Egg, chicken, whole, poached".
+  The food's own page also shows the official name, and search matches both.
+  US and fast food names stay as they are.
+- `src/lib/plain-name.ts` makes the names at import, and `src/lib/plain-names-by-hand.ts` overrides the ones it cannot word well.
+- Anything that changes the nutrition stays in the name: raw or cooked, skin and fat, added or no added salt, sugar or fat, reduced fat or salt, and added vitamins.
+  Other details go, unless two foods would then look the same.
+- Name a brand only when the source does. Otherwise say "style", as in "Bran sticks (All-Bran style)".
+- Scores, photos, diets and tips read the official name, because their rules are written for its wording.
+
 ## Showing nutrient values
 
 - Missing is not zero. Show an absent value as "-" or "no data", never as 0, and keep it out of "best" highlighting. Do not highlight an estimated value as best either. Mark a sum with missing parts "≥".

@@ -63,12 +63,12 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
             {foods.map((f, i) => (
               <th role="columnheader" key={f.id} className="text-right font-medium max-sm:min-w-0 sm:py-2 sm:pl-4">
                 <Link href={foodHref(f.id)} className="line-clamp-3 hyphens-auto break-words hover:underline max-sm:text-[11px] sm:line-clamp-2">
-                  {f.name}
+                  {f.plainName}
                 </Link>
                 <div className="mt-1 text-xs font-normal text-muted">
                   {mode === 'serve' ? `${formatAmount(grams[i])} g` : '100 g'}
                   <span className="max-sm:hidden"> · </span>
-                  <button aria-label={`Remove ${f.name}`} className="hover:text-danger max-sm:block max-sm:w-full max-sm:text-right" onClick={() => remove(f)}>
+                  <button aria-label={`Remove ${f.plainName}`} className="hover:text-danger max-sm:block max-sm:w-full max-sm:text-right" onClick={() => remove(f)}>
                     remove
                   </button>
                 </div>

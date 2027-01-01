@@ -7,20 +7,20 @@ test('search groups egg results into families with preparation chips', async ({ 
   await page.goto('/');
   await page.getByLabel('Search foods').fill('egg');
   const ingredients = page.getByTestId('section-ingredients');
-  await expect(ingredients.getByText('Egg, chicken', { exact: true })).toBeVisible();
-  await expect(ingredients.getByRole('link', { name: 'Egg, chicken, whole, poached', exact: true })).toHaveText('poached');
+  await expect(ingredients.getByText('Egg', { exact: true })).toBeVisible();
+  await expect(ingredients.getByRole('link', { name: 'Poached egg', exact: true })).toHaveText('poached');
   await expect(page.getByTestId('section-dishes')).toBeVisible();
 });
 
 test('quick add from search, edit quantity, totals update', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Search foods').fill('egg');
-  await page.getByRole('button', { name: 'Add Egg, chicken, whole, poached to My day' }).click();
-  await expect(page.getByRole('status')).toContainText('Added Egg, chicken, whole, poached');
+  await page.getByRole('button', { name: 'Add Poached egg to My day' }).click();
+  await expect(page.getByRole('status')).toContainText('Added Poached egg');
   await page.goto('/day');
   await expect(page.getByTestId('day-item').filter({ hasText: 'poached' }).getByTestId('item-kcal')).toContainText('kcal');
   const one = await kcalOf(page, 'poached');
-  const qty = page.getByLabel('Quantity of Egg, chicken, whole, poached');
+  const qty = page.getByLabel('Quantity of Poached egg');
   await qty.fill('2');
   await qty.blur();
   await expect.poll(() => kcalOf(page, 'poached')).toBeCloseTo(one * 2, 0);

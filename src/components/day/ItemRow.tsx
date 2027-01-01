@@ -20,6 +20,7 @@ export function ItemRow({
   onChange: (patch: { qty?: number; portion?: ItemPortion }) => void;
   onRemove: () => void;
 }) {
+  const name = food?.plainName ?? item.name;
   const [draft, setDraft] = useState<string | null>(null);
   const commit = () => {
     const q = draft === null ? null : parseQty(draft);
@@ -31,7 +32,7 @@ export function ItemRow({
   const unique = options.filter((o, i) => options.findIndex((x) => portionKey(x) === portionKey(o)) === i);
   const kj = food?.nutrients.find((n) => n.key === 'energy_kj')?.per100;
   const remove = (
-    <button onClick={onRemove} aria-label={`Remove ${item.name}`} className="-mr-3 grid size-10 shrink-0 sm:mr-0 place-items-center sm:order-last sm:size-7 rounded-full text-muted hover:bg-danger/10 hover:text-danger">
+    <button onClick={onRemove} aria-label={`Remove ${name}`} className="-mr-3 grid size-10 shrink-0 sm:mr-0 place-items-center sm:order-last sm:size-7 rounded-full text-muted hover:bg-danger/10 hover:text-danger">
       ×
     </button>
   );
@@ -48,11 +49,11 @@ export function ItemRow({
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-1.5 py-2 text-sm sm:flex-nowrap" data-testid="day-item">
       <Link href={foodHref(item.foodId)} className="line-clamp-2 min-w-0 flex-1 basis-3/4 hover:underline sm:block sm:basis-0 sm:truncate">
-        {item.name}
+        {name}
       </Link>
       {remove}
       <input
-        aria-label={`Quantity of ${item.name}`}
+        aria-label={`Quantity of ${name}`}
         inputMode="decimal"
         value={draft ?? String(item.qty)}
         onChange={(e) => setDraft(e.target.value)}
@@ -61,7 +62,7 @@ export function ItemRow({
         className="w-16 rounded-md border border-line bg-bg px-2 py-1 text-right tabular-nums"
       />
       <select
-        aria-label={`Portion of ${item.name}`}
+        aria-label={`Portion of ${name}`}
         value={portionKey(item.portion)}
         onChange={(e) => {
           const portion = unique.find((o) => portionKey(o) === e.target.value)!;

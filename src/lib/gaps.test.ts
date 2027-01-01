@@ -20,7 +20,7 @@ const dayOf = (eaten: Amounts, goals: Goals = {}): DayContext => ({
   targets: targetsFor(DEFAULT_PROFILE),
   gaps: gapsOf([entry(eaten)], {}, goals).gaps,
 });
-const food = (id: string, kind: GapFoodKind, amounts: Amounts): Candidate => ({ id, name: id, kind, portion: { label: '1 serve', grams: 100 }, amounts });
+const food = (id: string, kind: GapFoodKind, amounts: Amounts): Candidate => ({ id, plainName: id, kind, portion: { label: '1 serve', grams: 100 }, amounts });
 const idsOf = (day: DayContext, foods: Candidate[], eaten: string[] = [], shown: string[] = [], count?: number) =>
   suggestFoods(day, foods, new Set(eaten), shown, count).map((s) => s.food.id);
 

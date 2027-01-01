@@ -19,7 +19,7 @@ import {
 
 let n = 0;
 const ids = () => `id${++n}`;
-const egg = newItem({ id: 'fsanz-egg', name: 'Egg' }, { label: '1 large egg', grams: 52 }, 2, () => 'u1');
+const egg = newItem({ id: 'fsanz-egg', plainName: 'Egg' }, { label: '1 large egg', grams: 52 }, 2, () => 'u1');
 
 describe('parseDay', () => {
   test('garbage gives an empty day', () => {

@@ -25,7 +25,7 @@ export function FoodRow({ food, action, card = false, badge }: Props) {
       <Link href={foodHref(food.id)} className={`flex min-w-0 flex-1 items-center gap-3 py-2 sm:px-3 ${card ? 'px-3' : ''}`}>
         <PhotoThumb photo={photoFor(food)} />
         <span className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
-          <span className="line-clamp-2 min-w-0 sm:block sm:flex-1 sm:truncate">{food.name}</span>
+          <span className="line-clamp-2 min-w-0 sm:block sm:flex-1 sm:truncate">{food.plainName}</span>
           <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 sm:contents">
             {badge ?? <Badge kind={food.source} label={food.chainName ?? undefined} />}
             <span className="min-w-0 text-xs tabular-nums text-muted sm:w-52 sm:shrink-0 sm:text-right sm:text-sm">

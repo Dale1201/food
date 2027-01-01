@@ -73,7 +73,7 @@ function Rows({ rows, filters, value, proteinBadge = false }: { rows: FinderRow[
           <div className="min-w-0 flex-1">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
               <Link href={foodHref(row.food.id)} className="line-clamp-2 min-w-0 hover:underline sm:block sm:flex-1 sm:truncate">
-                {row.food.name}
+                {row.food.plainName}
               </Link>
               <span className="flex flex-wrap items-center gap-2 empty:hidden">
                 {row.food.chainName && <Badge kind="chain" label={row.food.chainName} />}

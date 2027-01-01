@@ -39,7 +39,8 @@ function Food({ db, id, grams }: { db: Db; id: string; grams?: number }) {
         <div className="flex min-w-0 flex-1 items-start gap-4">
           {photo && <FoodPhoto photo={photo} />}
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-semibold tracking-tight">{food.name}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">{food.plainName}</h1>
+            {food.plainName !== food.name && <p className="mt-1 text-sm text-muted">{food.name}</p>}
             <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
               <Badge kind={food.source} label={food.chainName ?? undefined} />
               {food.category && <span>{food.category}</span>}
@@ -76,7 +77,7 @@ function Food({ db, id, grams }: { db: Db; id: string; grams?: number }) {
             {food.source === 'custom' && <CustomFoodNote id={food.id} />}
           </div>
         </div>
-        <FoodActions id={food.id} name={food.name} />
+        <FoodActions id={food.id} name={food.plainName} />
       </header>
       <FoodView db={db} food={food} initialGrams={grams} />
     </article>

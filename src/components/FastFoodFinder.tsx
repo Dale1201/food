@@ -88,7 +88,7 @@ function Row({ row: { food, portion, amounts }, sort }: { row: FastFoodRow; sort
     <li className="flex items-center gap-1 sm:gap-3">
       <Link href={foodHref(food.id, portion.grams)} className="group flex min-w-0 flex-1 flex-col gap-1.5 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-2.5">
         <span className="min-w-0 sm:flex-1">
-          <span className="line-clamp-2 group-hover:underline sm:line-clamp-1">{food.name}</span>
+          <span className="line-clamp-2 group-hover:underline sm:line-clamp-1">{food.plainName}</span>
           <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted sm:mt-1">
             <Badge kind="chain" label={food.chainName ?? undefined} />
             {shared && shared !== 'measured' && <Badge kind={shared} />}

@@ -71,8 +71,7 @@ test('a food without a category has no photo', () => {
 test('a family shows the photo most of its foods have, the first if tied', () => {
   const family = (...foods: [category: string, name: string][]): Family => ({
     title: '',
-    size: foods.length,
-    rows: [{ label: '', chips: foods.map(([category, name]) => ({ label: name, food: { category, name, chain: null } as FoodSummary })) }],
+    chips: foods.map(([category, name]) => ({ label: name, food: { category, name, chain: null } as FoodSummary })),
   });
   const raw: [string, string] = ['Eggs, chicken', 'Egg, chicken, whole, raw'];
   const poached: [string, string] = ['Eggs, chicken', 'Egg, chicken, whole, poached'];

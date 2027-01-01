@@ -30,7 +30,7 @@ export interface Gaps {
 
 export interface Candidate {
   id: string;
-  name: string;
+  plainName: string;
   kind: GapFoodKind;
   portion: ItemPortion;
   /** Measured amounts in the serve. */

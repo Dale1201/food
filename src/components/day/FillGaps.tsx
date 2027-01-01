@@ -61,7 +61,7 @@ function SuggestionRow({ food, fills, onAdd }: Suggestion & { onAdd: () => void 
     <li className="flex items-center gap-3 py-3" data-testid="gap-food">
       <div key={food.id} className="min-w-0 flex-1 transition-opacity duration-300 starting:opacity-0">
         <Link href={foodHref(food.id, food.portion.grams)} className="block text-sm hover:underline">
-          {food.name}
+          {food.plainName}
         </Link>
         <p className="mt-0.5 text-xs tabular-nums text-muted">
           {food.portion.label === grams ? grams : `${food.portion.label} (${grams})`} · {kj === undefined ? '-' : formatAmount(kcal(kj))} kcal
@@ -80,7 +80,7 @@ function SuggestionRow({ food, fills, onAdd }: Suggestion & { onAdd: () => void 
           lastAdd.current = e.timeStamp;
           onAdd();
         }}
-        aria-label={`Add ${food.name} to My day`}
+        aria-label={`Add ${food.plainName} to My day`}
         className="shrink-0 rounded-md border border-line px-3 py-1.5 text-sm hover:border-accent hover:text-accent"
       >
         Add

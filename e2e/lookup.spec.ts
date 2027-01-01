@@ -121,7 +121,7 @@ test('expanded US section resets for a new search; chips have full-name labels',
   await page.getByLabel('Search foods').fill('milk');
   await expect(page.getByRole('button', { name: /results from US data/ })).toBeVisible();
   await page.getByLabel('Search foods').fill('egg');
-  await expect(page.getByRole('link', { name: 'Egg, chicken, whole, poached' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Poached egg' })).toBeVisible();
 });
 
 test('finder can sort a nutrient by overall score', async ({ page }) => {
@@ -186,11 +186,11 @@ test('food page lists vitamins, minerals and omega-3 fats separately', async ({ 
 test('going back from a food returns to the same search, and Search clears it', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Search foods').fill('egg');
-  await page.getByRole('link', { name: 'Egg, chicken, whole, poached', exact: true }).click();
+  await page.getByRole('link', { name: 'Poached egg', exact: true }).click();
   await expect(page).toHaveURL(/\/food\?id=/);
   await page.goBack();
   await expect(page.getByLabel('Search foods')).toHaveValue('egg');
-  await expect(page.getByTestId('results').getByRole('link', { name: 'Egg, chicken, whole, poached', exact: true })).toBeVisible();
+  await expect(page.getByTestId('results').getByRole('link', { name: 'Poached egg', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Search', exact: true }).click();
   await expect(page.getByLabel('Search foods')).toHaveValue('');
 });

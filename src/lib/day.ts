@@ -81,8 +81,8 @@ export function mealForHour(h: number): MealId {
   return 'snacks';
 }
 
-export function newItem(food: { id: string; name: string }, portion: ItemPortion, qty = 1, makeId = defaultId): DayItem {
-  return { uid: makeId(), foodId: food.id, name: food.name, qty, portion };
+export function newItem(food: { id: string; plainName: string }, portion: ItemPortion, qty = 1, makeId = defaultId): DayItem {
+  return { uid: makeId(), foodId: food.id, name: food.plainName, qty, portion };
 }
 
 export const addItem = (d: Day, meal: MealId, item: DayItem): Day => ({ ...d, [meal]: [...d[meal], item] });

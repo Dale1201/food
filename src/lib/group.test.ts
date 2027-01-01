@@ -1,30 +1,29 @@
 import { expect, test } from 'vitest';
-import { groupResults, splitName, type Section } from './group';
+import { familyOf, groupResults, type Section } from './group';
 import type { FoodSummary } from './types';
 
 let i = 0;
 const food = (name: string, o: Partial<FoodSummary> = {}): FoodSummary => ({
-  id: `f${++i}`, name, category: null, source: 'afcd', kind: 'ingredient', region: 'au', chain: null, chainName: null, grade: null, score: null, proteinType: null, proteinBasis: null, weakestAa: null, aminoScore: null,
+  id: `f${++i}`, name, plainName: name, category: null, source: 'afcd', kind: 'ingredient', region: 'au', chain: null, chainName: null, grade: null, score: null, proteinType: null, proteinBasis: null, weakestAa: null, aminoScore: null,
   defaultPortion: null, energyKjPer100: null, proteinPer100: null, ...o,
 });
 
 test.each([
-  ['Egg, chicken, whole, poached', { family: 'Egg, chicken', row: 'whole', chip: 'poached' }],
-  ['Egg, chicken, whole, fried, added fat', { family: 'Egg, chicken', row: 'whole', chip: 'fried, added fat' }],
-  ['Egg, chicken, scotch', { family: 'Egg, chicken', row: null, chip: 'scotch' }],
-  ['Kale, raw', { family: 'Kale', row: null, chip: 'raw' }],
-  ['Tofu', { family: 'Tofu', row: null, chip: 'Tofu' }],
-])('splitName(%j)', (name, want) => {
-  expect(splitName(name)).toEqual(want);
+  ['Egg, chicken, whole, poached', 'Egg, chicken'],
+  ['Egg, chicken, scotch', 'Egg, chicken'],
+  ['Kale, raw', 'Kale'],
+  ['Tofu', 'Tofu'],
+])('%j is one of the %j foods', (name, family) => {
+  expect(familyOf(name)).toBe(family);
 });
 
 const eggs = [
-  food('Egg, chicken, whole, raw'),
-  food('Egg, chicken, whole, poached'),
-  food('Egg, chicken, yolk, raw'),
+  food('Egg, chicken, whole, raw', { plainName: 'Raw egg' }),
+  food('Egg, chicken, whole, poached', { plainName: 'Poached egg' }),
+  food('Egg, chicken, yolk, raw', { plainName: 'Raw egg yolk' }),
   food('Egg, duck, whole, raw'),
   food('Custard, egg, vanilla, homemade', { kind: 'dish' }),
-  food('Egg, chicken, whole, hard-boiled'),
+  food('Egg, chicken, whole, hard-boiled', { plainName: 'Hard-boiled egg' }),
   food('Egg, whole, preserved'),
   food('Eggs, Grade A, Large, egg whole', { source: 'usda', region: 'us' }),
   food('Bacon & Egg McMuffin', { source: 'chain', kind: 'fast_food', chain: 'mcdonalds-au', chainName: "McDonald's" }),
@@ -33,7 +32,7 @@ const eggs = [
 
 const ids = (sections: Section[]) =>
   sections.flatMap((s) =>
-    s.entries.flatMap((e) => (e.type === 'food' ? [e.food.id] : e.family.rows.flatMap((r) => r.chips.map((c) => c.food.id)))),
+    s.entries.flatMap((e) => (e.type === 'food' ? [e.food.id] : e.family.chips.map((c) => c.food.id))),
   );
 
 test('egg results group into sections and families', () => {
@@ -44,12 +43,8 @@ test('egg results group into sections and families', () => {
   const chicken = ing.entries[0];
   expect(chicken.type).toBe('family');
   if (chicken.type !== 'family') return;
-  expect(chicken.family.title).toBe('Egg, chicken');
-  expect(chicken.family.size).toBe(4);
-  expect(chicken.family.rows.map((r) => [r.label, r.chips.map((c) => c.label)])).toEqual([
-    ['whole', ['raw', 'poached', 'hard-boiled']],
-    ['yolk', ['raw']],
-  ]);
+  expect(chicken.family.title).toBe('Egg');
+  expect(chicken.family.chips.map((c) => c.label)).toEqual(['raw', 'poached', 'raw yolk', 'hard-boiled']);
   expect(ing.entries[1]).toEqual({ type: 'food', food: eggs[3] });
   expect(ing.entries[2]).toEqual({ type: 'food', food: eggs[6] });
   expect(s[1].entries.map((e) => e.type)).toEqual(['food', 'food']);
@@ -72,4 +67,21 @@ test('sections follow best rank, US data always last', () => {
 
 test('empty input gives no sections', () => {
   expect(groupResults([])).toEqual([]);
+});
+
+const family = (foods: FoodSummary[]) => {
+  const [entry] = groupResults(foods)[0].entries;
+  return entry.type === 'family' ? [entry.family.title, ...entry.family.chips.map((c) => c.label)] : null;
+};
+
+test('a family is titled with the words its names share', () => {
+  const steak = (official: string, plainName: string) => food(`Beef, rump steak, ${official}`, { plainName });
+  expect(family([steak('lean, raw', 'Raw beef rump steak, lean'), steak('untrimmed, grilled', 'Grilled beef rump steak, untrimmed')])).toEqual(['Beef rump steak', 'raw, lean', 'grilled, untrimmed']);
+  expect(family([food('Onions, raw'), food('Onions, dehydrated flakes')])).toEqual(['Onions', 'raw', 'dehydrated flakes']);
+});
+
+test('a family with brand names, or with nothing shared, shows each name in full', () => {
+  const bran = (official: string, plainName: string) => food(`Breakfast cereal, wheat bran, ${official}`, { plainName });
+  expect(family([bran('pellets', "Kellogg's All Bran"), bran('flakes', 'Bran flakes')])).toEqual(['Breakfast cereal, wheat bran', "Kellogg's All Bran", 'Bran flakes']);
+  expect(family([bran('pellets', 'Raw sticks'), bran('flakes', 'Raw flakes')])).toEqual(['Breakfast cereal, wheat bran', 'Raw sticks', 'Raw flakes']);
 });
