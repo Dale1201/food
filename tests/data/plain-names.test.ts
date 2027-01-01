@@ -59,7 +59,6 @@ test.each([
   ['weet-bix', /Weet.Bix/],
   ['milk', /^Milk$/],
   ['bread', /^Bread$/],
-
 ])('searching %j finds it first', (q, want) => {
   expect(searchFoods(db, q)[0].plainName).toMatch(want);
 });

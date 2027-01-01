@@ -99,9 +99,11 @@ test('profile banner disappears once a profile is saved', async ({ page }) => {
   await expect(page.getByText('Targets use a default adult profile.')).toHaveCount(0);
 });
 
-test('finder dropdown matches the resolved nutrient and labels the serve', async ({ page }) => {
+test('finder dropdown matches the resolved ranking and labels the serve', async ({ page }) => {
   await page.goto('/finder?n=bogus&b=serve');
-  await expect(page.getByLabel('Nutrient')).toHaveValue('iron');
+  await expect(page.getByLabel('Nutrient')).toHaveValue('overall');
+  await page.getByLabel('Nutrient').selectOption('iron');
+  await expect(page.getByRole('heading', { name: 'Foods highest in iron' })).toBeVisible();
   await expect(page.getByTestId('finder-results').locator('li').first()).toContainText('per ');
   await expect(page.getByTestId('finder-results').locator('li').first()).not.toContainText('per serve');
 });
@@ -135,9 +137,9 @@ test('finder can sort a nutrient by overall score', async ({ page }) => {
   await expect(page.getByText('at least 10% of an average adult')).toBeVisible();
 });
 
-test('finder lists the healthiest foods overall', async ({ page }) => {
+test('finder opens on the healthiest foods overall', async ({ page }) => {
   await page.goto('/finder');
-  await page.getByLabel('Nutrient').selectOption('overall');
+  await expect(page.getByLabel('Nutrient')).toHaveValue('overall');
   await expect(page.getByRole('heading', { name: 'Healthiest foods overall' })).toBeVisible();
   await expect(page.getByLabel('Basis')).toHaveCount(0);
   await expect(page.getByTestId('finder-grade').first()).toHaveText('A');

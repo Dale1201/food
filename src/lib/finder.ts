@@ -33,9 +33,9 @@ export function patchParams(params: URLSearchParams, patch: FinderPatch): URLSea
 
 function parseRanking(params: URLSearchParams): Ranking {
   const n = params.get('n') ?? '';
-  if (n === 'overall') return { by: 'overall' };
   const proteinType = n === 'protein_complete' ? 'complete' : n === 'protein_incomplete' ? 'incomplete' : undefined;
-  const key = proteinType ? 'protein' : isNutrientKey(n) && n !== 'energy_kj' ? n : 'iron';
+  const key = proteinType ? 'protein' : n;
+  if (!isNutrientKey(key) || key === 'energy_kj') return { by: 'overall' };
   const sort = params.get('s') === 'score' ? 'score' : 'amount';
   return { by: 'nutrient', key, proteinType, sort, minValue: sort === 'score' ? (referenceTarget(key) ?? 0) * SOURCE_SHARE : 0 };
 }
