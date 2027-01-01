@@ -57,7 +57,7 @@ function SectionView({ section }: { section: Section }) {
       </h2>
       <div className="space-y-2">
         {shown.map((e) => (
-          <EntryView key={e.type === 'family' ? `fam:${e.family.title}` : e.food.id} entry={e} />
+          <EntryView key={e.type === 'family' ? e.family.chips[0].food.id : e.food.id} entry={e} />
         ))}
       </div>
       {hidden > 0 && (

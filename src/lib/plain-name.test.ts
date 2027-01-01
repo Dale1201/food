@@ -15,6 +15,11 @@ test.each([
   ['Breakfast cereal, wheat bran, pellets, unfortified', 'Bran sticks (All-Bran style)'],
   ["Breakfast cereal, wheat bran, pellets, added vitamins & minerals (Kellogg's All Bran)", "Kellogg's All Bran"],
   ['Bread, white, commercial, added fibre & vitamins B1, B3, B6 & E, Fe & Zn, toasted', 'Toasted white bread with added vitamins, minerals & fibre'],
+  ['Rice, wild, uncooked', 'Uncooked wild rice'],
+  ['Chicken, processed luncheon meat', 'Chicken, processed luncheon meat'],
+  ['Lamb, fillet, lean, raw', 'Raw lamb fillet, lean'],
+  ['Salmon, Atlantic, fillet, raw', 'Raw Atlantic salmon'],
+  ['Dim sim, purchased frozen, microwaved or steamed', 'Steamed frozen dim sim'],
   ['Essence, all types (except vanilla)', 'Essence (except vanilla)'],
 ])('%s -> %s', (official, want) => {
   expect(plain(official)).toEqual([want]);

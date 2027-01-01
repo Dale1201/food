@@ -122,7 +122,7 @@ const COOKING = new Set(
 
 /** Left out unless they tell two foods apart. None of them changes what is in the food much. */
 const MINOR =
-  /^(fresh|aquacultured|drained|undrained|fillet|regular fat|heated|no added fat|no fat added|peeled|common|mature|fluid|commercial|as purchased|not further defined|flesh|wild|plain|natural|cow|cow's|chicken egg|all flavours|all types|all varieties|regular|unflavoured|dry powder|uncoated|wheat|dairy|processed meat|processed luncheon meat|all cuts|composite|unfilled|uniced|unfortified|ready to eat|standard dilution|recommended dilution|commercially packaged|pre-packaged|packaged|prepared|grain|bread roll|hulled|boneless or bone-in|energy controlled portion|ready to drink|blended oil|all meats|all fillings|cooked unfilled pasta|biscuit base)$/;
+  /^(fresh|aquacultured|drained|undrained|fillet|regular fat|heated|no added fat|no fat added|peeled|common|mature|fluid|commercial|as purchased|not further defined|flesh|plain|natural|cow|cow's|chicken egg|all flavours|all types|all varieties|regular|unflavoured|dry powder|uncoated|wheat|dairy|processed meat|processed luncheon meat|all cuts|composite|unfilled|uniced|unfortified|ready to eat|standard dilution|recommended dilution|commercially packaged|pre-packaged|packaged|prepared|grain|bread roll|hulled|boneless or bone-in|energy controlled portion|ready to drink|blended oil|all meats|all fillings|cooked unfilled pasta|biscuit base)$/;
 
 const FRONT = new Set(
   `full cream|homemade|sweet|savoury|flavoured|lactose free|gluten free|dairy free|organic|dried|frozen|canned|pickled|stewed|mashed|ground|instant|skim|evaporated|condensed|sweetened|sugar sweetened|artificially sweetened|baby|white|wholemeal|mixed grain|salted|unsalted|decaffeinated|alcohol-free|crumbed|battered|coated|marinated|whipped|iced|sparkling|takeaway|fast food|reduced fat|low fat|high fat|reduced salt|reduced sugar|lean|diced|sourdough|whole|puffed|glazed|cured|thickened|plant based|whey based|soy based|reduced alcohol|chocolate-coated|milk chocolate-coated|dark chocolate-coated`.split('|'),
@@ -153,7 +153,7 @@ const COMPLETE =
   /^(cheesecake|brownie\b.*|lamington|eel|cabanossi|chorizo|bratwurst|rosella|mettwurst|coconut ice|rocky road|truffle|almond meal|damper|focaccia|ciabatta|naan|pita|pumpernickel|watermelon|rockmelon|honey dew|nashi|hummus|taramosalata|tzatziki|bircher|muesli|california roll|liverwurst|scone|tabasco|aioli|tahini|caramels|lasagne|chicken egg|gingerbread|shortbread|lollies|butterscotch|marshmallow|ghee|margarine|copha|dripping|lard|edamame|allsorts|creaming soda|mocha|espresso|macchiato|long black|short black|scallopini|kabana|bruschetta|lemonade|dry ginger ale.*|energy drink, v|lucozade|tonic water|soda water)$/i;
 
 const PLURAL: Record<string, string> = Object.fromEntries(
-  `Bean,Pea,Chickpea,Lentil,Prawn,Scallop,Mussel,Oyster,Olive,Cherry,Grape,Blueberry,Raspberry,Strawberry,Blackberry,Cranberry,Mulberry,Seed,Snow pea,Sugar snap pea,Brussels sprout,Sprout,Currant,Almond,Cashew,Hazelnut,Macadamia,Peanut,Pecan,Pistachio,Walnut,Chestnut,Lupin,Sausage,Dumpling,Goji berry,Vine leaf,Onion ring,Raisin,Sultana,Potato,Carrot,Mushroom,Sardine,Nut`
+  `Bean,Pea,Chickpea,Lentil,Prawn,Scallop,Mussel,Oyster,Olive,Cherry,Grape,Blueberry,Raspberry,Strawberry,Blackberry,Cranberry,Mulberry,Seed,Snow pea,Sugar snap pea,Brussels sprout,Sprout,Currant,Almond,Cashew,Hazelnut,Macadamia,Peanut,Pecan,Pistachio,Walnut,Chestnut,Lupin,Sausage,Dumpling,Goji berry,Vine leaf,Onion ring,Raisin,Sultana,Potato,Carrot,Mushroom,Sardine,Nut,Noodle`
     .split(',')
     .map((w) => [w.toLowerCase(), w.replace(/([^aeiou])y$/, '$1ie').replace(/(to)$/, '$1e').replace(/leaf$/, 'leave').replace(/$/, 's').toLowerCase()]),
 );
@@ -222,13 +222,14 @@ const split = (name: string) => name.split(/, (?![^(]*\))/).map((s) => s.trim())
 const isAdjective = (s: string) => s.split(' ').length <= (s.includes('&') ? 5 : 3) && !/\d|[()]|\b(with|without|added|from|in|and|or|for|of|made|no|only|free|flavours|centre|filling|filled|sauce|oil|topped|containing|various|type|brand)\b/i.test(s);
 
 function parse(name: string): Part[] {
-  const text = REWORDED.reduce((s, [from, to]) => s.replace(from, to), name.replace(DRY_HEAT, dryHeat).replace(MOIST_HEAT, 'boiled or steamed'));
+  const text = REWORDED.reduce((s, [from, to]) => s.replace(from, to), name.replace(DRY_HEAT, dryHeat).replace(MOIST_HEAT, (methods) => (/boiled/.test(methods) ? 'boiled or steamed' : 'steamed')));
   const canned = text.match(/^(\w+(?: salad)?), (?:(\w+), )?canned in (.+), (syrup|juice) only$/);
   if (canned) return [{ text: `${canned[4]} from ${canned[2] ? `${canned[2]} ` : ''}${canned[1].toLowerCase()} canned in ${canned[3]}`, place: 'head' }];
   const [first, ...rest] = split(text);
   const isEgg = first === 'Egg';
   const segments = joinNutrients(rest);
   const isMeat = MEAT.test(first);
+  const isMinor = (s: string) => MINOR.test(s) && !(isMeat && /^(fillet|processed luncheon meat)$/.test(s));
   const isPulse = /^(bean|pea|chickpea|lentil)$/i.test(first) && segments.some((s) => COOKING.has(s) && s !== 'raw' && s !== 'uncooked');
   const parts: Part[] = [{ text: first, place: 'head' }];
   let named = false;
@@ -254,10 +255,10 @@ function parse(name: string): Part[] {
       parts.push({ text: s.replace(' (albumen)', ''), place: 'head' });
     } else if (isEgg && (s === 'chicken' || s === 'whole')) add('hidden');
     else if (/^yoghurt$/i.test(first) && s === 'natural') add('front');
-    else if (isMeat && named && CUT.test(parts[1]?.place === 'head' ? parts[1].text : '') && isAdjective(s) && !FRONT.has(s) && !MINOR.test(s) && !/^(untrimmed|semi-trimmed|boneless|fat only|rind)/.test(s)) {
+    else if (isMeat && named && CUT.test(parts[1]?.place === 'head' ? parts[1].text : '') && isAdjective(s) && !FRONT.has(s) && !isMinor(s) && !/^(untrimmed|semi-trimmed|boneless|fat only|rind)/.test(s)) {
       parts[1].text = `${s} ${parts[1].text}`;
-    } else if (MINOR.test(s) || (isPulse && s === 'dried')) add('hidden');
-    else if (isMeat && !named && isAdjective(s) && !FRONT.has(s) && !MINOR.test(s) && !/^(with|fat only|untrimmed|semi-trimmed|boneless|all |wild caught|farmed|processed|fully-trimmed)/.test(s)) {
+    } else if (isMinor(s) || (isPulse && s === 'dried')) add('hidden');
+    else if (isMeat && !named && isAdjective(s) && !FRONT.has(s) && !isMinor(s) && !/^(with|fat only|untrimmed|semi-trimmed|boneless|all |wild caught|farmed|processed|fully-trimmed)/.test(s)) {
       named = true;
       parts.push({ text: s, place: 'head' });
     } else if (KIND_ONLY.test(first) && !named) {

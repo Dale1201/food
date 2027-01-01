@@ -80,6 +80,12 @@ test('a family is titled with the words its names share', () => {
   expect(family([food('Onions, raw'), food('Onions, dehydrated flakes')])).toEqual(['Onions', 'raw', 'dehydrated flakes']);
 });
 
+test('a family is titled with the food, not with a detail its names share', () => {
+  const yoghurt = (official: string, plainName: string) => food(`Yoghurt, coconut, ${official}`, { plainName });
+  expect(family([yoghurt('natural', 'Natural coconut yoghurt'), yoghurt('flavoured, with additions', 'Yoghurt, coconut, flavoured')])).toEqual(['Yoghurt', 'natural coconut', 'coconut, flavoured']);
+  expect(family([food('Nut, cashew, raw', { plainName: 'Raw cashews' }), food('Nut, cashew, roasted', { plainName: 'Roasted cashews' })])).toEqual(['Cashews', 'raw', 'roasted']);
+});
+
 test('a family with brand names, or with nothing shared, shows each name in full', () => {
   const bran = (official: string, plainName: string) => food(`Breakfast cereal, wheat bran, ${official}`, { plainName });
   expect(family([bran('pellets', "Kellogg's All Bran"), bran('flakes', 'Bran flakes')])).toEqual(['Breakfast cereal, wheat bran', "Kellogg's All Bran", 'Bran flakes']);
