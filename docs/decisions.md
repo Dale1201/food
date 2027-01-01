@@ -73,11 +73,29 @@ Agreed with the user, and not visible from the code alone.
 - The evidence is from observational studies, so the score is a guide and not a measurement.
   The balance between nutrients and food type is a judgement, as are the points for each nutrient.
 - Shark, swordfish, marlin and other fish high in mercury, and liver (several times the daily limit of vitamin A), never get an A.
-- "Healthiest foods overall" shows one row per food, at most 8 from one type of food, and only foods that are eaten as they are.
+- "Healthiest foods overall" shows one row per food, and only foods that are eaten as they are.
+  It has two views, because a varied list cannot also be a ranking.
+  "Mixed" shows 50 foods with at most 8 from one type of food, and no rank numbers.
   Without that limit, the top is mostly kinds of fish and beans.
+  "All by score" ranks every food, and its scores never go back up further down the list.
 - A food with unknown sugars gets no score when added sugar is likely.
 - Additives, how processed a food is and its glycaemic index are not in the source data, so they do not count.
 - After changing a weight, run `npm run import` and `npm run test:data`.
+
+## Food map
+
+- The map has every Australian food that has a score and is eaten as it is.
+  US foods would repeat them, and the vitamins of menu items are estimates.
+- Its groups are in `src/lib/food-map-groups.ts`.
+  They are what a shopper would call them, and are not the groups the score uses.
+- "Typical" is the median of a group, so a few extreme foods do not move it.
+- Amounts are for the same usual serve as the health score, as a % of the viewer's own daily targets.
+- "Good source" uses the amounts for labels (Food Standards Code, Schedule 4): 10 g of protein, 4 g of fibre, 60 mg of fish omega-3, or a quarter of a day for vitamins and minerals.
+  That day is the viewer's own and not the label's fixed one, so the text never disagrees with the tiles below it.
+- Only nutrients that the source gives for every food are on the map, which leaves out vitamin K, biotin, pantothenic acid, copper, manganese, chromium and molybdenum.
+- All clusters have the same size limit, because the number of foods in the data says nothing about how much to eat of them.
+- "Mix and match" is for learning what fills which gap.
+  It is separate from "My day", and nothing in it is saved except in the link.
 
 ## Label photos
 

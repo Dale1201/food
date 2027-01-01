@@ -184,16 +184,30 @@ export function findHigh(db: Db, o: FindOptions): FinderRow[] {
       WHERE n.key = @key AND n.quality != 'estimated' AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region)
         AND (@ptype IS NULL OR f.protein_type = @ptype)
         AND value > 0 AND value >= @min ${o.sort === 'score' ? 'AND f.score IS NOT NULL' : ''} ${c.where}
-      ORDER BY ${o.sort === 'score' ? 'f.score DESC, value DESC' : 'value DESC'} LIMIT @limit`,
+      ORDER BY ${o.sort === 'score' ? 'f.score DESC, value DESC' : 'value DESC'}, f.id LIMIT @limit`,
     { key: o.key, kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? FINDER_LIMIT, min: o.minValue ?? 0, ptype: o.proteinType ?? null, ...c.params },
   );
   return rows.map(({ value, quality, met, ...r }) => ({ food: toSummary(r), value, quality, met: JSON.parse(met) }));
 }
 
-/** At most this share of the list comes from one food group, unless the filters leave too little else. */
-const GROUP_SHARE = 0.16;
+/** At most this many foods in the varied list come from one food group, unless the filters leave too little else. */
+const GROUP_MAX = 8;
 
-export function findBestOverall(db: Db, o: FilterOptions & { basis?: Basis }): FinderRow[] {
+/** The best of every group in the order given, so that fish and beans do not take every place. */
+function varied<T extends { foodGroup: string | null }>(foods: T[], limit: number): T[] {
+  const taken = new Map<string | null, number>();
+  const [first, rest]: [T[], T[]] = [[], []];
+  for (const food of foods) {
+    const n = taken.get(food.foodGroup) ?? 0;
+    taken.set(food.foodGroup, n + 1);
+    (n < GROUP_MAX ? first : rest).push(food);
+  }
+  const picked = new Set([...first, ...rest].slice(0, limit));
+  return foods.filter((food) => picked.has(food));
+}
+
+/** Foods by health score, one row for each name. `mixed` limits how many come from one food group. */
+export function findBestOverall(db: Db, o: FilterOptions & { basis?: Basis; mixed?: boolean }): FinderRow[] {
   const c = conditionsSql(o.conditions ?? [], o.basis ?? '100kcal');
   const limit = o.limit ?? FINDER_LIMIT;
   const best = db.all<SummaryRow & { met: string; foodGroup: string | null }>(
@@ -201,18 +215,10 @@ export function findBestOverall(db: Db, o: FilterOptions & { basis?: Basis }): F
       SELECT ${SUMMARY_COLS}, f.food_group AS foodGroup, ${c.col}, row_number() OVER (PARTITION BY f.list_name ORDER BY f.score DESC, f.id) AS variant
       FROM foods f ${SUMMARY_JOINS} ${ENERGY_JOIN} ${c.joins}
       WHERE f.score IS NOT NULL AND f.list_name IS NOT NULL AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region) ${c.where}
-    ) WHERE variant = 1 ORDER BY score DESC LIMIT 1000`,
-    { kind: o.kind ?? null, region: o.region ?? null, ...c.params },
+    ) WHERE variant = 1 ORDER BY score DESC, id LIMIT @limit`,
+    { kind: o.kind ?? null, region: o.region ?? null, limit: o.mixed ? 1000 : limit, ...c.params },
   );
-  const taken = new Map<string | null, number>();
-  const [varied, rest] = [[], []] as (typeof best)[];
-  for (const row of best) {
-    const n = taken.get(row.foodGroup) ?? 0;
-    taken.set(row.foodGroup, n + 1);
-    (n < Math.ceil(limit * GROUP_SHARE) ? varied : rest).push(row);
-  }
-  const rows = [...varied, ...rest].slice(0, limit).sort((a, b) => b.score! - a.score!);
-  return rows.map((row) => ({ food: toSummary(row), value: row.score!, quality: 'measured', met: JSON.parse(row.met) }));
+  return (o.mixed ? varied(best, limit) : best).map((row) => ({ food: toSummary(row), value: row.score!, quality: 'measured', met: JSON.parse(row.met) }));
 }
 
 export interface FastFoodRow {

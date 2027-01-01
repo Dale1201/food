@@ -9,7 +9,7 @@ import type { FoodKind, Region } from './types';
 const BASES: Basis[] = ['100kcal', '100g', 'serve'];
 const KINDS: FoodKind[] = ['ingredient', 'dish', 'fast_food'];
 
-type Ranking = { by: 'overall' } | { by: 'nutrient'; key: NutrientKey; proteinType?: ProteinType; sort: 'amount' | 'score'; minValue: number };
+type Ranking = { by: 'overall'; mixed: boolean } | { by: 'nutrient'; key: NutrientKey; proteinType?: ProteinType; sort: 'amount' | 'score'; minValue: number };
 
 export interface FinderFilters {
   ranking: Ranking;
@@ -17,13 +17,16 @@ export interface FinderFilters {
   kind?: FoodKind;
   region?: Region;
   conditions: Condition[];
+  limit: number;
 }
 
 /** Changes to the finder's URL parameters. An empty value removes the parameter. */
-export type FinderPatch = Partial<Record<'n' | 'b' | 's' | 'k' | 'r' | 'c', string>>;
+export type FinderPatch = Partial<Record<'n' | 'b' | 's' | 'k' | 'r' | 'c' | 'l', string>>;
 
 export function patchParams(params: URLSearchParams, patch: FinderPatch): URLSearchParams {
   const next = new URLSearchParams(params);
+  // Any other change makes a different list, which starts at its usual length.
+  next.delete('l');
   for (const [k, v] of Object.entries(patch)) {
     if (v) next.set(k, v);
     else next.delete(k);
@@ -35,9 +38,13 @@ function parseRanking(params: URLSearchParams): Ranking {
   const n = params.get('n') ?? '';
   const proteinType = n === 'protein_complete' ? 'complete' : n === 'protein_incomplete' ? 'incomplete' : undefined;
   const key = proteinType ? 'protein' : n;
-  if (!isNutrientKey(key) || key === 'energy_kj') return { by: 'overall' };
+  if (!isNutrientKey(key) || key === 'energy_kj') return { by: 'overall', mixed: params.get('s') !== 'all' };
   const sort = params.get('s') === 'score' ? 'score' : 'amount';
   return { by: 'nutrient', key, proteinType, sort, minValue: sort === 'score' ? (referenceTarget(key) ?? 0) * SOURCE_SHARE : 0 };
+}
+
+function parseLimit(l: string | null): number {
+  return l && /^\d{1,5}$/.test(l) ? Math.max(FINDER_LIMIT, Number(l)) : FINDER_LIMIT;
 }
 
 export function parseFinder(params: URLSearchParams): FinderFilters {
@@ -49,11 +56,19 @@ export function parseFinder(params: URLSearchParams): FinderFilters {
     kind,
     region: kind === 'fast_food' ? 'au' : r === 'all' ? undefined : r === 'us' ? 'us' : 'au',
     conditions: parseConditions(params.get('c')),
+    limit: parseLimit(params.get('l')),
   };
 }
 
 export function findFoods(db: Db, { ranking, ...filters }: FinderFilters): FinderRow[] {
-  return ranking.by === 'overall' ? findBestOverall(db, filters) : findHigh(db, { ...filters, ...ranking });
+  return ranking.by === 'overall' ? findBestOverall(db, ranking.mixed ? { ...filters, mixed: true, limit: FINDER_LIMIT } : filters) : findHigh(db, { ...filters, ...ranking });
+}
+
+/** The change that lists more foods, or null when the list is already complete. */
+export function showMore(db: Db, filters: FinderFilters): FinderPatch | null {
+  const { limit, ranking } = filters;
+  if (ranking.by === 'overall' && ranking.mixed) return null;
+  return findFoods(db, { ...filters, limit: limit + 1 }).length > limit ? { l: String(limit + FINDER_LIMIT) } : null;
 }
 
 export interface Loosening {

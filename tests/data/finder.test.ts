@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import type { Condition } from '@/lib/conditions';
 import { openDb } from '@/lib/db';
-import { findFoods, loosenings, parseFinder, patchParams } from '@/lib/finder';
+import { findFoods, loosenings, parseFinder, patchParams, showMore } from '@/lib/finder';
 import { NUTRIENTS, type NutrientKey } from '@/lib/nutrients';
 import { findBestOverall, findHigh, getFood, type Basis } from '@/lib/queries';
 import { kj } from '@/lib/serving';
@@ -108,4 +108,31 @@ test('data that only US foods have is offered as a region change', () => {
   const params = new URLSearchParams('n=iron&b=100g&k=dish&c=vit_k-min-20');
   expect(findFoods(db, parseFinder(params))).toEqual([]);
   expect(loosenings(db, params).map((o) => o.label)).toContain('Include US data');
+});
+
+test.each(['n=iron&b=100g', 'n=iron&b=100g&s=score', 'n=overall&s=all', 'n=vit_c&r=all'])('showing more only adds to the end of the list: %s', (query) => {
+  const short = parseFinder(new URLSearchParams(query));
+  const long = parseFinder(patchParams(new URLSearchParams(query), showMore(db, short)!));
+  const before = findFoods(db, short).map((r) => r.food.id);
+  const after = findFoods(db, long).map((r) => r.food.id);
+  expect(before.length).toBe(50);
+  expect(new Set(after).size).toBe(100);
+  expect(after.slice(0, 50)).toEqual(before);
+});
+
+test('there is no more to show once every match is listed', () => {
+  const filters = parseFinder(new URLSearchParams('n=iron&b=100g&c=protein-min-5'));
+  const total = findFoods(db, { ...filters, limit: 99_999 }).length;
+  expect(total).toBeGreaterThan(50);
+  expect(showMore(db, { ...filters, limit: total - 1 })).not.toBeNull();
+  expect(showMore(db, { ...filters, limit: total })).toBeNull();
+});
+
+test('the mixed health list never grows, and the full one only goes down', () => {
+  const mixed = parseFinder(new URLSearchParams('n=overall&l=200'));
+  expect(findFoods(db, mixed)).toHaveLength(50);
+  expect(showMore(db, mixed)).toBeNull();
+  const scores = findFoods(db, { ...parseFinder(new URLSearchParams('n=overall&s=all')), limit: 99_999 }).map((r) => r.value);
+  expect(scores.length).toBeGreaterThan(1000);
+  expect(scores).toEqual([...scores].sort((a, b) => b - a));
 });

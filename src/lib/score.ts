@@ -70,7 +70,7 @@ function groupPoints(group: FoodGroup | null): number {
 }
 
 /** Daily limits that `referenceTarget` has no value for, in grams, with sodium in mg. */
-const LIMIT = { sat_fat: 24, trans_fat: 2.2, free_sugars: 50, sodium: 2000, alcohol: 20 };
+export const LIMIT = { sat_fat: 24, trans_fat: 2.2, free_sugars: 50, sodium: 2000, alcohol: 20 };
 
 const MIDDLE = 6;
 const SPREAD = 6.5;
@@ -92,8 +92,10 @@ const LIMITED_SCORE = 79;
 
 const isDairy = (group: FoodGroup | null) => group === 'dairy' || group === 'sweetened_dairy' || group === 'yoghurt';
 
-/** How good one serve of a food is for health, from 0 to 100. */
-export function healthScore(food: ScoredFood): number | null {
+export type ScorePart = 'micros' | 'protein' | 'fibre' | 'omega3' | 'unsaturated' | 'evidence' | 'saturated' | 'trans' | 'sugar' | 'sodium' | 'alcohol' | 'starch';
+
+/** What one serve of a food gains and loses, in points, or null when it cannot be scored. */
+export function scoreParts(food: ScoredFood): Record<ScorePart, number> | null {
   const { name, category, per100, group, proteinType, fortified } = food;
   const energyKj = per100.energy_kj;
   if (energyKj === undefined || energyKj < MIN_KJ_FOR_DENSITY) return null;
@@ -113,21 +115,30 @@ export function healthScore(food: ScoredFood): number | null {
   // The trans fat in milk and beef occurs naturally.
   const trans = isDairy(group) || group === 'red_meat' ? 0 : grams('trans_fat');
 
-  const good =
-    POINTS.micros * micros * (fortified && !isDairy(group) && group !== 'plant_milk' ? ADDED_MICROS : 1) +
-    POINTS.protein * share('protein', CAP.protein) * (proteinType === 'complete' ? 1 : 0.7) +
-    POINTS.fibre * share('fibre', CAP.fibre) +
-    POINTS.omega3 * share('lc_omega3', CAP.omega3) +
-    UNSATURATED * Math.min(MAX_UNSATURATED, unsaturated);
-  const bad =
-    POINTS.saturated * (isDairy(group) ? DAIRY_SATURATED : 1) * (grams('sat_fat') / LIMIT.sat_fat) * 100 +
-    POINTS.trans * (trans / LIMIT.trans_fat) * 100 +
-    POINTS.sugar * ((sugar * factor) / LIMIT.free_sugars) * 100 +
-    POINTS.sodium * Math.min(CAP.sodium, (grams('sodium') / LIMIT.sodium) * 100) +
-    POINTS.alcohol * (grams('alcohol') / LIMIT.alcohol) * 100 +
-    STARCH * starch;
-  const score = toScore(good - bad + groupPoints(group) * serve.share);
-  const limited = HIGH_MERCURY.test(name) || LIVER.test(name) || grams('retinol') > RETINOL_LIMIT;
+  return {
+    micros: POINTS.micros * micros * (fortified && !isDairy(group) && group !== 'plant_milk' ? ADDED_MICROS : 1),
+    protein: POINTS.protein * share('protein', CAP.protein) * (proteinType === 'complete' ? 1 : 0.7),
+    fibre: POINTS.fibre * share('fibre', CAP.fibre),
+    omega3: POINTS.omega3 * share('lc_omega3', CAP.omega3),
+    unsaturated: UNSATURATED * Math.min(MAX_UNSATURATED, unsaturated),
+    evidence: groupPoints(group) * serve.share,
+    saturated: -POINTS.saturated * (isDairy(group) ? DAIRY_SATURATED : 1) * (grams('sat_fat') / LIMIT.sat_fat) * 100,
+    trans: -POINTS.trans * (trans / LIMIT.trans_fat) * 100,
+    sugar: -POINTS.sugar * ((sugar * factor) / LIMIT.free_sugars) * 100,
+    sodium: -POINTS.sodium * Math.min(CAP.sodium, (grams('sodium') / LIMIT.sodium) * 100),
+    alcohol: -POINTS.alcohol * (grams('alcohol') / LIMIT.alcohol) * 100,
+    starch: -STARCH * starch,
+  };
+}
+
+/** How good one serve of a food is for health, from 0 to 100. */
+export function healthScore(food: ScoredFood): number | null {
+  const parts = scoreParts(food);
+  if (!parts) return null;
+  const score = toScore(Object.values(parts).reduce((sum, points) => sum + points, 0));
+  const { name, category, per100, group } = food;
+  const retinol = ((per100.retinol ?? 0) * usualServe(group, name, category, per100.energy_kj!).grams) / 100;
+  const limited = HIGH_MERCURY.test(name) || LIVER.test(name) || retinol > RETINOL_LIMIT;
   return limited ? Math.min(LIMITED_SCORE, score) : score;
 }
 
@@ -139,7 +150,7 @@ const VEGETABLE_SUGARS = 3;
  * Sugars that are not part of whole fruit, vegetables, grains or milk, or null when that is unknown.
  * USDA and the chains have only total sugars, so those are estimated.
  */
-function freeSugars({ name, per100, group, category, freeSugars: stated }: ScoredFood): number | null {
+export function freeSugars({ name, per100, group, category, freeSugars: stated }: ScoredFood): number | null {
   if (stated !== undefined) return stated;
   const mayHaveAdded = group === null || ADDED_IN.includes(group) || isBakedBeans(name) || isSweetened(name);
   if (per100.sugars === undefined && mayHaveAdded && (per100.carbs ?? 0) > 5) return null;
