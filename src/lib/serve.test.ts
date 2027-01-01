@@ -12,6 +12,8 @@ test.each([
   [null, 'Capers, pickled, canned', 'Pickles', 100, 15],
   [null, 'Spread, yeast, vegemite', 'Yeast extracts', 700, 5],
   [null, 'Soft drink, cola', 'Soft drinks', 170, 353],
+  ['nut', 'Seed, sesame, unsalted', null, 2500, 15],
+  [null, 'Bread or bread roll, topped/mixed with olives', null, 1200, 50],
   [null, 'Big Mac', null, 1070, 56],
 ] as const)('%s: %s', (group, name, category, kj, grams) => {
   expect(Math.round(usualServe(group, name, category, kj).grams)).toBe(grams);

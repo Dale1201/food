@@ -140,10 +140,10 @@ const VEGETABLE_SUGARS = 3;
  * USDA and the chains have only total sugars, so those are estimated.
  */
 function freeSugars({ name, per100, group, category, freeSugars: stated }: ScoredFood): number | null {
+  if (stated !== undefined) return stated;
   const mayHaveAdded = group === null || ADDED_IN.includes(group) || isBakedBeans(name) || isSweetened(name);
   if (per100.sugars === undefined && mayHaveAdded && (per100.carbs ?? 0) > 5) return null;
   const sugars = per100.sugars ?? 0;
-  if (stated !== undefined) return stated;
   if (group === 'juice' || /^honey/i.test(category ?? '')) return sugars;
   if (per100.added_sugars !== undefined) return per100.added_sugars;
   if (group === 'sweetened_fruit') return Math.max(0, sugars - 9);

@@ -117,7 +117,7 @@ export function foodGroup(category: string | null, name: string): FoodGroup | nu
 
 const FORTIFIED_CATEGORY =
   /(?<!un)fortified|fortification|^(energy drinks|breakfast cereal beverages|meal replacement|biscuit and bar meal|sport and protein|supplementary|electrolyte|infant|toddler)/i;
-const FORTIFIED_NAME = /(?<!un)fortified|(?<!un)enriched|added (vitamin|ca\b|calcium|iron|minerals)|ready-to-eat|formulated bar|supplement|energy drink|diet drink|protein powder|shake|\bmilo\b|ovaltine/i;
+const FORTIFIED_NAME = /(?<!un)fortified|(?<!un)enriched|added (vitamin|ca\b|calcium|iron|minerals)|^cereals,? ready-to-eat|formulated bar|supplement|energy drink|diet drink|protein powder|shake|\bmilo\b|ovaltine/i;
 
 /** Whether many of the vitamins and minerals were added by the maker. */
 export const isFortified = (category: string | null, name: string) => FORTIFIED_CATEGORY.test(category ?? '') || FORTIFIED_NAME.test(name);

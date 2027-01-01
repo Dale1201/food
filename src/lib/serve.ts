@@ -37,7 +37,7 @@ const SMALLER: { category?: RegExp; name?: RegExp; grams: number }[] = [
   { name: /\b(baking powder|baking soda|leavening agents)\b/i, grams: 5 },
   { name: /^(oil|margarine)\b/i, grams: 14 },
   {
-    name: /^(?!.*\b(toast|bread|on soy|cheese|milk|bar|roll|crispbread|cereal)\b).*\b(bran, (unprocessed|crude)|wheat germ|chia|linseed|flaxseed|poppy|sesame seeds?|hemp seeds?|psyllium|wattle seed|yeast,.*\b(dry|dried|compressed)|lecithin|cocoa powder|cocoa, dry powder|baobab|maca)\b/i,
+    name: /^(?!.*\b(toast|bread|on soy|cheese|milk|bar|roll|crispbread|cereal)\b).*\b(bran, (unprocessed|crude)|wheat germ|chia|linseed|flaxseed|poppy|seeds?, (sesame|hemp)|tahini|psyllium|wattle seed|yeast,.*\b(dry|dried|compressed)|lecithin|cocoa powder|cocoa, dry powder|baobab|maca)\b/i,
     grams: 15,
   },
   { category: /^(yeast extracts|stock cubes|essences|vegetable and meat extracts|dry gravy|chemical raising|gelatine|other additives|intense sweeteners)/i, grams: 5 },
@@ -46,7 +46,7 @@ const SMALLER: { category?: RegExp; name?: RegExp; grams: number }[] = [
   { category: /^(vinegar|savoury sauces|mayonnaise|vinaigrette|honey|sugar$|jams|sweet spreads|toppings|butter|cream|dairy blend|frostings|savoury pastes)/i, name: /^(?!sauce, (pasta|white|cheese)|pasta|curry|salsa, tomato|.*homemade)/i, grams: 20 },
   { name: /tomato(es)?\b.*\b(paste|concentrate)|^(catsup|ketchup)|^(sauce|gravy|salad dressing|mustard(?! (greens|cabbage|spinach))|relish)(?!.*(pasta|marinara|spaghetti))/i, grams: 20 },
   { category: /^(vegetable-based pickles|fruit-based pickles)/i, grams: 30 },
-  { name: /\b(pickled|pickles?|sauerkraut|olives?)\b/i, grams: 30 },
+  { name: /\b(pickled|pickles?|sauerkraut)\b|^olives?\b(?! (garden|loaf))/i, grams: 30 },
   { category: /^(dairy based dips|vegetable based dips|legume based dips|other dips)/i, grams: 40 },
   { name: /\bhumm?us\b/i, grams: 40 },
   { name: /^cheese\b(?!.*(cottage|ricotta)| fruit)/i, grams: 40 },

@@ -43,5 +43,6 @@ test.each([
 test('fortified foods are told apart from unfortified ones', () => {
   expect(isFortified('Breakfast cereal, wheat based, fortified', 'Flakes')).toBe(true);
   expect(isFortified('Breakfast cereal, wheat based', 'Flakes, unfortified')).toBe(false);
+  expect(isFortified('Sweets', 'Puddings, rice, ready-to-eat')).toBe(false);
   expect(isFortified(null, 'Noodles, egg, dry, unenriched')).toBe(false);
 });
