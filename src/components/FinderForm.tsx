@@ -8,6 +8,15 @@ const field = 'rounded-md border border-line bg-surface px-3 py-2 text-sm';
 
 const set = (k: keyof FinderPatch, v: string) => applyFinder({ [k]: v });
 
+const SORTS = [
+  { value: '', label: 'Amount' },
+  { value: 'score', label: 'Overall score' },
+];
+const VIEWS = [
+  { value: '', label: 'Mixed' },
+  { value: 'all', label: 'All by score' },
+];
+
 function rankingValue(r: FinderFilters['ranking']): string {
   if (r.by === 'overall') return 'overall';
   return r.proteinType ? `protein_${r.proteinType}` : r.key;
@@ -15,6 +24,7 @@ function rankingValue(r: FinderFilters['ranking']): string {
 
 export function FinderForm({ filters: { ranking, basis, kind, region, conditions } }: { filters: FinderFilters }) {
   const sort = ranking.by === 'nutrient' ? ranking.sort : null;
+  const chosen = ranking.by === 'nutrient' ? (ranking.sort === 'score' ? 'score' : '') : ranking.mixed ? '' : 'all';
   // The overall score has no basis of its own, but conditions need one.
   const showBasis = sort !== null || conditions.length > 0;
   return (
@@ -58,17 +68,15 @@ export function FinderForm({ filters: { ranking, basis, kind, region, conditions
             <option value="all">Both</option>
           </select>
         )}
-        {sort && (
-          <fieldset className="flex max-sm:col-span-2 min-h-11 items-center sm:min-h-0 gap-1 rounded-md border border-line p-0.5 text-sm">
-            <legend className="sr-only">Sort by</legend>
-            {(['amount', 'score'] as const).map((s) => (
-              <label key={s} className={`cursor-pointer rounded px-3 py-2 max-sm:flex-1 max-sm:text-center sm:py-1.5 ${sort === s ? 'bg-accent/15 text-accent' : 'text-muted hover:text-ink'}`}>
-                <input type="radio" name="sort" value={s} checked={sort === s} onChange={() => set('s', s === 'amount' ? '' : s)} className="sr-only" />
-                {s === 'amount' ? 'Amount' : 'Overall score'}
-              </label>
-            ))}
-          </fieldset>
-        )}
+        <fieldset className="flex max-sm:col-span-2 min-h-11 items-center sm:min-h-0 gap-1 rounded-md border border-line p-0.5 text-sm">
+          <legend className="sr-only">{sort ? 'Sort by' : 'Show'}</legend>
+          {(sort ? SORTS : VIEWS).map(({ value, label }) => (
+            <label key={value} className={`cursor-pointer rounded px-3 py-2 max-sm:flex-1 max-sm:text-center sm:py-1.5 ${chosen === value ? 'bg-accent/15 text-accent' : 'text-muted hover:text-ink'}`}>
+              <input type="radio" name="sort" value={value} checked={chosen === value} onChange={() => set('s', value)} className="sr-only" />
+              {label}
+            </label>
+          ))}
+        </fieldset>
       </div>
       <FinderConditions conditions={conditions} mainKey={ranking.by === 'nutrient' ? ranking.key : null} basis={basis} />
     </div>

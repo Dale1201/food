@@ -58,8 +58,8 @@ test('best overall lists foods by score with filters applied', () => {
   expect(scores).toEqual([...scores].sort((a, b) => b - a));
 });
 
-test('best overall is varied: one row per food and no group takes over', () => {
-  const ids = findBestOverall(db, { region: 'au' }).map((r) => r.food.id);
+test('the mixed list is varied: one row per food and no group takes over', () => {
+  const ids = findBestOverall(db, { region: 'au', mixed: true }).map((r) => r.food.id);
   const rows = db.all<{ name: string | null; grp: string | null }>(
     'SELECT list_name AS name, food_group AS grp FROM foods WHERE id IN (SELECT value FROM json_each(@ids))',
     { ids: JSON.stringify(ids) },

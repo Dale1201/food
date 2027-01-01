@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { useMemo, type ReactNode } from 'react';
 import { conditionBasis, shownUnit } from '@/lib/conditions';
 import type { Db } from '@/lib/db';
-import { findFoods, formatCount, loosenings, parseFinder, type FinderFilters } from '@/lib/finder';
+import { findFoods, formatCount, loosenings, parseFinder, showMore, type FinderFilters } from '@/lib/finder';
 import { formatAmount, inSentence } from '@/lib/format';
 import { shownAmount } from '@/lib/goals';
 import { referenceTarget } from '@/lib/nrv';
@@ -64,12 +64,12 @@ function MetConditions({ filters, row }: { filters: FinderFilters; row: FinderRo
   );
 }
 
-function Rows({ rows, filters, value, proteinBadge = false }: { rows: FinderRow[]; filters: FinderFilters; value: (row: FinderRow) => ReactNode; proteinBadge?: boolean }) {
+function Rows({ rows, ranked = true, filters, value, proteinBadge = false }: { rows: FinderRow[]; ranked?: boolean; filters: FinderFilters; value: (row: FinderRow) => ReactNode; proteinBadge?: boolean }) {
   return (
     <ol className="divide-y divide-line" data-testid="finder-results">
       {rows.map((row, i) => (
         <li key={row.food.id} className="flex items-center gap-3 py-2.5 text-sm sm:py-2">
-          <span className="w-6 shrink-0 self-start text-right tabular-nums text-muted">{i + 1}</span>
+          {ranked && <span className="min-w-7 shrink-0 self-start text-right tabular-nums text-muted">{i + 1}</span>}
           <div className="min-w-0 flex-1">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
               <Link href={foodHref(row.food.id)} className="line-clamp-2 min-w-0 hover:underline sm:block sm:flex-1 sm:truncate">
@@ -92,6 +92,16 @@ function Rows({ rows, filters, value, proteinBadge = false }: { rows: FinderRow[
         </li>
       ))}
     </ol>
+  );
+}
+
+function ShowMore({ db, filters }: { db: Db; filters: FinderFilters }) {
+  const more = useMemo(() => showMore(db, filters), [db, filters]);
+  if (!more) return null;
+  return (
+    <button type="button" onClick={() => applyFinder(more)} className="w-full rounded-md border border-line px-3 py-2.5 text-sm hover:border-accent">
+      Show more
+    </button>
   );
 }
 
@@ -132,8 +142,15 @@ function Results({ db }: { db: Db }) {
       <div className="space-y-6">
         <h1 className="text-2xl font-semibold tracking-tight">Healthiest foods overall</h1>
         <FinderForm filters={filters} />
-        <p className="text-sm text-muted">One usual serve of each food, scored out of 100 on vitamins, minerals, protein, fibre, fats, sugar, sodium and the type of food.</p>
-        <Rows rows={rows} filters={filters} value={(row) => <span className="text-muted">score {Math.round(row.value)}</span>} />
+        <p className="text-sm text-muted">
+          One usual serve of each food, scored out of 100 on vitamins, minerals, protein, fibre, fats, sugar, sodium and the type of food.{' '}
+          {ranking.mixed && 'At most 8 come from one type of food. '}
+          <Link href="/map" className="whitespace-nowrap text-accent underline">
+            See every group on the food map
+          </Link>
+        </p>
+        <Rows rows={rows} ranked={!ranking.mixed} filters={filters} value={(row) => <span className="text-muted">score {Math.round(row.value)}</span>} />
+        <ShowMore db={db} filters={filters} />
         {rows.length === 0 && (
           <Empty db={db} params={params}>
             No foods match all of these filters.
@@ -169,6 +186,7 @@ function Results({ db }: { db: Db }) {
           </>
         )}
       />
+      <ShowMore db={db} filters={filters} />
       {rows.length === 0 && (
         <Empty db={db} params={params}>
           No foods {conditions.length ? `match all of these filters and have a measured amount of ${title}` : `have a measured amount of ${title} with these filters`}.

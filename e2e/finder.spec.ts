@@ -178,3 +178,44 @@ test('four long conditions fit a 360px phone with finger-sized controls', async 
     expect(problems, url).toEqual([]);
   }
 });
+
+test('showing more keeps the longer list after opening a food, and a new filter starts again', async ({ page }) => {
+  await page.goto('/finder?n=iron&b=100g');
+  await expect(results(page)).toHaveCount(50);
+  const before = await results(page).allInnerTexts();
+  const more = page.getByRole('button', { name: 'Show more' });
+  await more.click();
+  await expect(results(page)).toHaveCount(100);
+  expect((await results(page).allInnerTexts()).slice(0, 50)).toEqual(before);
+  await more.click();
+  await expect(results(page)).toHaveCount(150);
+
+  await results(page).nth(120).getByRole('link').click();
+  await expect(page.getByTestId('micros-mineral')).toBeVisible();
+  await page.goBack();
+  await expect(results(page)).toHaveCount(150);
+  await expect(results(page).nth(120)).toBeInViewport();
+
+  await page.getByLabel('Kind').selectOption('dish');
+  await expect(results(page)).toHaveCount(50);
+});
+
+test('the health score has a mixed view without ranks and a full ranking that only goes down', async ({ page }) => {
+  await page.goto('/finder');
+  await expect(results(page)).toHaveCount(50);
+  await expect(results(page).first()).not.toHaveText(/^1/);
+  await expect(page.getByRole('button', { name: 'Show more' })).toHaveCount(0);
+
+  await page.getByText('All by score', { exact: true }).click();
+  await expect(results(page).first()).toHaveText(/^1/);
+  const more = page.getByRole('button', { name: 'Show more' });
+  const last = results(page).nth(49);
+  await more.scrollIntoViewIfNeeded();
+  const place = async () => ({ text: await last.innerText(), top: (await last.boundingBox())!.y });
+  const before = await place();
+  await more.click();
+  await expect(results(page)).toHaveCount(100);
+  expect(await place()).toEqual(before);
+  const scores = (await results(page).allInnerTexts()).map((text) => Number(text.match(/score (\d+)/)![1]));
+  expect(scores).toEqual([...scores].sort((a, b) => b - a));
+});

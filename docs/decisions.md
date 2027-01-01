@@ -73,8 +73,11 @@ Agreed with the user, and not visible from the code alone.
 - The evidence is from observational studies, so the score is a guide and not a measurement.
   The balance between nutrients and food type is a judgement, as are the points for each nutrient.
 - Shark, swordfish, marlin and other fish high in mercury, and liver (several times the daily limit of vitamin A), never get an A.
-- "Healthiest foods overall" shows one row per food, at most 8 from one type of food, and only foods that are eaten as they are.
+- "Healthiest foods overall" shows one row per food, and only foods that are eaten as they are.
+  It has two views, because a varied list cannot also be a ranking.
+  "Mixed" shows 50 foods with at most 8 from one type of food, and no rank numbers.
   Without that limit, the top is mostly kinds of fish and beans.
+  "All by score" ranks every food, and its scores never go back up further down the list.
 - A food with unknown sugars gets no score when added sugar is likely.
 - Additives, how processed a food is and its glycaemic index are not in the source data, so they do not count.
 - After changing a weight, run `npm run import` and `npm run test:data`.
