@@ -142,9 +142,9 @@ export function CustomFoodForm({ food, name, meal }: { food?: CustomFood; name: 
       done.current = true;
       return router.replace(foodHref(id));
     }
-    const { defaultPortion } = toFoodDetail(saved);
-    const { label, grams } = defaultPortion!;
-    if (!writeStore('day', addItem(readStore('day', parseDay), meal.id, newItem(saved, { label, grams })))) {
+    const food = toFoodDetail(saved);
+    const { label, grams } = food.defaultPortion!;
+    if (!writeStore('day', addItem(readStore('day', parseDay), meal.id, newItem(food, { label, grams })))) {
       setFailure(`The food is saved, but storage is full, so it is not in ${meal.name.toLowerCase()}.`);
       return;
     }

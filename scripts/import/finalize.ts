@@ -2,6 +2,8 @@ import type Database from 'better-sqlite3';
 import { foodGroup, isFortified } from '@/lib/food-group';
 import { listName } from '@/lib/list-name';
 import type { NutrientKey } from '@/lib/nutrients';
+import { plainNames } from '@/lib/plain-name';
+import { BY_HAND } from '@/lib/plain-names-by-hand';
 import { MIN_PROTEIN_FOR_TYPE, typicalProteinType, type ProteinType } from '@/lib/protein';
 import { gradeFor, healthScore } from '@/lib/score';
 
@@ -44,14 +46,19 @@ export function finalize(db: Database.Database): number {
     setScore.run(score, gradeFor(score), group, listName(f.category, f.name, group), f.id);
   }
 
+  const setPlainName = db.prepare('UPDATE foods SET plain_name = ? WHERE id = ?');
+  const australian = foods.filter((f) => f.source === 'afcd' || f.source === 'ausnut');
+  for (const [id, plain] of plainNames(australian, BY_HAND)) setPlainName.run(plain, id);
+
   dropUsFastFood(db);
 
   // Apostrophes are stripped so "McDONALD'S" indexes as "mcdonalds", matching normalizeQuery.
   db.exec(`
-    INSERT INTO foods_fts (food_id, name, category, terms)
+    INSERT INTO foods_fts (food_id, name, category, terms, plain_name)
     SELECT f.id, replace(replace(f.name, '''', ''), '’', ''), coalesce(f.category, ''),
       trim(replace(coalesce(c.name, ''), '''', '') || ' ' || coalesce(c.aliases, '') ||
-        CASE WHEN f.kind = 'fast_food' THEN ' fast food takeaway' ELSE '' END)
+        CASE WHEN f.kind = 'fast_food' THEN ' fast food takeaway' ELSE '' END),
+      replace(replace(coalesce(f.plain_name, f.name), '''', ''), '’', '')
     FROM foods f LEFT JOIN chains c ON c.slug = f.chain;
     INSERT INTO foods_fts (foods_fts) VALUES ('optimize');
   `);

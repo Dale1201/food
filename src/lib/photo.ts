@@ -590,7 +590,7 @@ export function photoFor(food: { name: string; category: string | null; chain: s
 /** One photo for a group of foods: the kind most of them have, the first of these if tied. */
 export function photoForFamily(family: Family): PhotoType | null {
   const counts = new Map<PhotoType, number>();
-  for (const { food } of family.rows.flatMap((r) => r.chips)) {
+  for (const { food } of family.chips) {
     const photo = photoFor(food);
     if (photo) counts.set(photo, (counts.get(photo) ?? 0) + 1);
   }

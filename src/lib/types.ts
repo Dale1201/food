@@ -20,7 +20,10 @@ export interface NutrientValue {
 
 export interface FoodSummary {
   id: string;
+  /** The source's own name. Rules for photos, scores and diets read this one. */
   name: string;
+  /** The name to show. */
+  plainName: string;
   category: string | null;
   source: FoodSource;
   kind: FoodKind;
@@ -40,7 +43,7 @@ export interface FoodSummary {
 
 export interface Ingredient {
   id: string;
-  name: string;
+  plainName: string;
   /** Grams that go into 100 g of the finished food, so a recipe rarely adds up to 100. */
   per100: number;
 }

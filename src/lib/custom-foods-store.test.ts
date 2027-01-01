@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from 'vitest';
-import { parseCustomFoods, type CustomFood } from './custom-foods';
+import { parseCustomFoods, toFoodDetail, type CustomFood } from './custom-foods';
 import { deleteCustomFood, saveCustomFood } from './custom-foods-store';
 import { addItem, emptyDay, newItem, parseDay, parseSavedMeals, saveMeal } from './day';
 import { parseSavedList, readStore, writeStore } from './store';
@@ -35,8 +35,8 @@ test('says when the device could not keep the food', () => {
 
 test('a new name reaches saved lists, My day and saved meals, and logged grams stay', () => {
   saveCustomFood(food);
-  const item = newItem(food, { label: '1 serve', grams: 35 }, 2);
-  const egg = newItem({ id: 'fsanz-egg', name: 'Egg' }, { label: '100 g', grams: 100 });
+  const item = newItem(toFoodDetail(food), { label: '1 serve', grams: 35 }, 2);
+  const egg = newItem({ id: 'fsanz-egg', plainName: 'Egg' }, { label: '100 g', grams: 100 });
   writeStore('favourites', [{ id: 'fsanz-egg', name: 'Egg' }, { id: food.id, name: food.name }]);
   writeStore('day', addItem(addItem(emptyDay(), 'lunch', item), 'lunch', egg));
   writeStore('savedMeals', saveMeal([], 'Usual', [item]));
@@ -49,7 +49,7 @@ test('a new name reaches saved lists, My day and saved meals, and logged grams s
 test('deleting forgets the food in saved lists but leaves the logged item', () => {
   saveCustomFood(food);
   writeStore('favourites', [{ id: food.id, name: food.name }]);
-  writeStore('day', addItem(emptyDay(), 'lunch', newItem(food, { label: '1 serve', grams: 35 })));
+  writeStore('day', addItem(emptyDay(), 'lunch', newItem(toFoodDetail(food), { label: '1 serve', grams: 35 })));
   expect(deleteCustomFood(food.id)).toBe(true);
   expect(stored()).toEqual([]);
   expect(readStore('favourites', parseSavedList)).toEqual([]);

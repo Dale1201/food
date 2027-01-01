@@ -3,8 +3,8 @@ import { parseFinder, patchParams } from './finder';
 
 const parse = (q: string) => parseFinder(new URLSearchParams(q));
 
-test('an empty or unknown link falls back to iron in Australian foods per 100 kcal', () => {
-  const start = { ranking: { by: 'nutrient', key: 'iron', sort: 'amount', minValue: 0 }, basis: '100kcal', region: 'au', conditions: [] };
+test('an empty or unknown link falls back to the health score of Australian foods', () => {
+  const start = { ranking: { by: 'overall' }, basis: '100kcal', region: 'au', conditions: [] };
   expect(parse('')).toEqual(start);
   expect(parse('n=bogus&b=cup&s=x&k=y&r=z&c=%25%25')).toEqual(start);
 });

@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { GAP_FOODS } from '../src/lib/gap-foods';
+import { plainNames } from '../src/lib/plain-name';
+import { BY_HAND } from '../src/lib/plain-names-by-hand';
 
 const item = (foodId: string, grams: number) => ({ uid: foodId, foodId, name: foodId, qty: 1, portion: { label: `${grams} g`, grams } });
 const FAST_FOOD = { lunch: [item('mcdonalds-au-big-mac', 201), item('mcdonalds-au-fries-medium', 113)] };
@@ -76,7 +78,7 @@ test('a result that rests on missing data is marked as a minimum, like the amoun
 
 test('a suggestion opens at the serve it shows, listed for that food or not', async ({ page }) => {
   await openDay(page, { day: FAST_FOOD });
-  for (const [name, grams] of [['Kale, fried', 72], ['Sardine, canned', 125]] as const) {
+  for (const [name, grams] of [['Fried kale', 72], ['Sardines canned', 125]] as const) {
     const row = page.getByTestId('gap-food').filter({ hasText: name });
     await expect(row).toContainText(`(${grams} g)`);
     const kcal = /(\d+) kcal/.exec((await row.textContent())!)![1];
@@ -100,7 +102,8 @@ test('"Show others" swaps the whole list and comes back round', async ({ page })
 });
 
 test('a food passed over with "Show others" and then eaten still counts as its kind', async ({ page }) => {
-  const kindOf = (name: string) => GAP_FOODS.find((f) => f.name === name)!.kind;
+  const shown = plainNames(GAP_FOODS.map(({ name }) => ({ id: name, name })), BY_HAND);
+  const kindOf = (name: string) => GAP_FOODS.find((f) => shown.get(f.name) === name)!.kind;
   await openDay(page, { day: FAST_FOOD });
   await expect(page.getByTestId('gap-food')).toHaveCount(5);
   const passedOver = await page.getByTestId('gap-food').getByRole('link').evaluateAll((links) =>
@@ -125,7 +128,7 @@ test('a vegan is offered no animal foods', async ({ page }) => {
   await openDay(page, { day: { breakfast: [item('fsanz-F001463', 66)] }, profile: { age: 35, sex: 'female', lifeStage: 'none', diet: 'vegan' } });
   for (let i = 0; i < 6; i++) {
     await expect(page.getByTestId('gap-food').first()).toBeVisible();
-    for (const name of await namesOf(page)) expect(name).not.toMatch(/egg,|milk, cow|yoghurt|cheese|fillet|canned in water|sardine|mussel|beef|lamb|pork|chicken|honey/i);
+    for (const name of await namesOf(page)) expect(name).not.toMatch(/\begg\b|(reduced fat|skim|full cream) milk|yoghurt|cheese|fillet|canned in water|sardine|mussel|beef|lamb|pork|chicken|honey/i);
     await page.getByRole('button', { name: 'Show others' }).click();
   }
 });

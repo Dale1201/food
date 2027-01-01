@@ -21,7 +21,7 @@ const australian = db.all<DietFacts & { id: string; retinol: number; b12: number
 
 test('every listed food is in the database once, with energy and measured values', () => {
   const all = gapCandidates(db, 'omnivore');
-  expect(all.map((c) => c.name)).toEqual(GAP_FOODS.map((f) => f.name));
+  expect(all.map((c) => getFood(db, c.id)!.name)).toEqual(GAP_FOODS.map((f) => f.name));
   expect(new Set(all.map((c) => c.id)).size).toBe(all.length);
   expect(all.filter((c) => !c.amounts.energy_kj)).toEqual([]);
 });
@@ -106,7 +106,7 @@ test.each(Object.entries(MENU))('suggestions for a %s day keep to the diet, goal
             for (const f of fills) expect(f.from).toBeLessThan(1);
             if (diet !== 'omnivore') expect(['seafood', 'red_meat', 'pork', 'poultry']).not.toContain(food.kind);
             if (diet === 'vegan') expect(['egg', 'yoghurt', 'cheese', 'bread']).not.toContain(food.kind);
-            if (diet === 'vegan') expect(food.name).not.toMatch(/^milk/i);
+            if (diet === 'vegan') expect(food.plainName).not.toMatch(/^milk/i);
           }
           if (grams < 500) expect(suggestions.length).toBeGreaterThan(2);
         }

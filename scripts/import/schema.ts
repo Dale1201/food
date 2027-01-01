@@ -6,7 +6,7 @@ export function createSchema(db: Database.Database) {
   db.exec(`
     CREATE TABLE chains (slug TEXT PRIMARY KEY, name TEXT NOT NULL, aliases TEXT NOT NULL);
     CREATE TABLE foods (
-      id TEXT PRIMARY KEY, source TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL,
+      id TEXT PRIMARY KEY, source TEXT NOT NULL, name TEXT NOT NULL, plain_name TEXT, kind TEXT NOT NULL,
       category TEXT, chain TEXT REFERENCES chains(slug), region TEXT NOT NULL,
       estimate_ref TEXT, estimate_name TEXT, estimate_url TEXT, source_url TEXT, score REAL, grade TEXT, food_group TEXT, list_name TEXT,
       protein_type TEXT, protein_basis TEXT, weakest_aa TEXT, amino_score REAL, amino_profile TEXT, density REAL, description TEXT
@@ -26,7 +26,7 @@ export function createSchema(db: Database.Database) {
       PRIMARY KEY (food_id, ingredient_id)
     ) WITHOUT ROWID;
     CREATE VIRTUAL TABLE foods_fts USING fts5(
-      food_id UNINDEXED, name, category, terms, tokenize = 'porter unicode61 remove_diacritics 2', prefix = '2 3'
+      food_id UNINDEXED, name, category, terms, plain_name, tokenize = 'porter unicode61 remove_diacritics 2', prefix = '2 3'
     );
   `);
 }

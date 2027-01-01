@@ -10,10 +10,10 @@ test('coated chicken thigh lists what goes into 100 g of it, largest first', () 
   const food = getFood(db, 'fsanz-F002800')!;
   expect(food.description).toBe('Flesh from the thigh portion of a chicken. Coated in breadcrumbs or batter and cooked with added fat.');
   expect(food.ingredients.map((i) => i.id)).toEqual(['fsanz-F002809', 'fsanz-F000407', 'fsanz-F010047', 'fsanz-F003806']);
-  expect(food.ingredients.map((i) => i.name).slice(0, 3)).toEqual([
-    'Chicken, thigh, lean flesh, skin & fat, raw',
-    'Batter for coating food, uncooked',
-    'Breadcrumbs for coating food, uncooked',
+  expect(food.ingredients.map((i) => i.plainName).slice(0, 3)).toEqual([
+    'Raw chicken thigh with skin & fat',
+    'Uncooked batter for coating food',
+    'Uncooked breadcrumbs for coating food',
   ]);
   [104, 12.667, 12.667, 4].forEach((grams, i) => expect(food.ingredients[i].per100).toBeCloseTo(grams, 3));
 });

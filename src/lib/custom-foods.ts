@@ -82,6 +82,7 @@ export function toFoodDetail(food: CustomFood): FoodDetail {
   return {
     id: food.id,
     name: food.name,
+    plainName: food.name,
     source: 'custom',
     kind: 'ingredient',
     region: 'au',

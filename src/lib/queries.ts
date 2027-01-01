@@ -13,8 +13,9 @@ import { normalizeQuery, toFtsQuery } from './search';
 import { MIN_KJ_FOR_DENSITY, scale } from './serving';
 import type { FoodDetail, FoodKind, FoodSummary, Ingredient, NutrientValue, Portion, Quality, Region } from './types';
 
+const PLAIN_NAME = 'coalesce(f.plain_name, f.name)';
 const SUMMARY_COLS = `
-  f.id, f.name, f.category, f.source, f.kind, f.region, f.chain, c.name AS chainName, f.grade, f.score,
+  f.id, f.name, ${PLAIN_NAME} AS plainName, f.category, f.source, f.kind, f.region, f.chain, c.name AS chainName, f.grade, f.score,
   f.protein_type AS proteinType, f.protein_basis AS proteinBasis, f.weakest_aa AS weakestAa, f.amino_score AS aminoScore,
   p.label AS pLabel, p.grams AS pGrams,
   (SELECT per_100g FROM food_nutrients WHERE food_id = f.id AND key = 'energy_kj') AS energyKjPer100,
@@ -39,10 +40,12 @@ export function searchFoods(db: Db, q: string, limit = 30): FoodSummary[] {
       FROM foods_fts JOIN foods f ON f.id = foods_fts.food_id ${SUMMARY_JOINS}
       WHERE foods_fts MATCH @fts
       ORDER BY
-        CASE WHEN lower(foods_fts.name) = @norm THEN 0 WHEN lower(foods_fts.name) LIKE @prefix THEN 1 ELSE 2 END,
-        bm25(foods_fts, 0, 10.0, 2.0, 6.0) + CASE f.region WHEN 'au' THEN 0 ELSE 3 END
+        CASE WHEN @norm IN (lower(foods_fts.name), lower(foods_fts.plain_name)) THEN 0
+          WHEN replace(lower(foods_fts.name), ',', '') || ' ' LIKE @prefix
+            OR (@norm LIKE '% %' AND replace(lower(foods_fts.plain_name), ',', '') || ' ' LIKE @prefix) THEN 1 ELSE 2 END,
+        bm25(foods_fts, 0, 5.0, 2.0, 6.0, 5.0) + CASE f.region WHEN 'au' THEN 0 ELSE 3 END
       LIMIT @limit`,
-    { fts, norm, prefix: `${norm}%`, limit },
+    { fts, norm, prefix: `${norm} %`, limit },
   );
   return mergeResults<FoodSummary>(searchCustomFoods(db.custom ?? [], q), rows.map(toSummary), limit);
 }
@@ -63,8 +66,8 @@ export function getFood(db: Db, id: string): FoodDetail | null {
     .all<Omit<Portion, 'isDefault'> & { isDefault: number }>('SELECT label, grams, is_default AS isDefault FROM portions WHERE food_id = ? ORDER BY sort', [id])
     .map((p) => ({ ...p, isDefault: p.isDefault === 1 }));
   const ingredients = db.all<Ingredient>(
-    `SELECT f.id, f.name, i.per_100g AS per100 FROM ingredients i JOIN foods f ON f.id = i.ingredient_id
-      WHERE i.food_id = ? ORDER BY i.per_100g DESC, f.name`,
+    `SELECT f.id, ${PLAIN_NAME} AS plainName, i.per_100g AS per100 FROM ingredients i JOIN foods f ON f.id = i.ingredient_id
+      WHERE i.food_id = ? ORDER BY i.per_100g DESC, plainName`,
     [id],
   );
   return {
@@ -78,6 +81,12 @@ export function getFood(db: Db, id: string): FoodDetail | null {
     portions,
     estimateRef: estimateName ? { id: estimateRefId, name: estimateName, url: estimateUrl } : null,
   };
+}
+
+/** Saved lists keep a copy of the name, which can be older than the data. */
+export function plainNamesOf(db: Db, ids: string[]): Map<string, string> {
+  const rows = db.all<{ id: string; plainName: string }>(`SELECT f.id, ${PLAIN_NAME} AS plainName FROM foods f WHERE f.id IN (SELECT value FROM json_each(?))`, [JSON.stringify(ids)]);
+  return new Map(rows.map((r) => [r.id, r.plainName]));
 }
 
 export function getFoods(db: Db, ids: string[]): FoodDetail[] {
@@ -262,8 +271,8 @@ export function findFastFood(db: Db, f: FastFoodFilters): FastFoodRow[] {
 
 /** The curated foods that suit the diet, with measured amounts in one serve. */
 export function gapCandidates(db: Db, diet: Diet): Candidate[] {
-  const rows = db.all<{ id: string; name: string; category: string | null; per100: string }>(
-    `SELECT f.id, f.name, f.category, json_group_object(n.key, n.per_100g) AS per100
+  const rows = db.all<{ id: string; name: string; plainName: string; category: string | null; per100: string }>(
+    `SELECT f.id, f.name, ${PLAIN_NAME} AS plainName, f.category, json_group_object(n.key, n.per_100g) AS per100
       FROM foods f JOIN food_nutrients n ON n.food_id = f.id AND n.quality = 'measured' AND n.key NOT LIKE 'raw:%'
       WHERE f.region = 'au' AND f.kind != 'fast_food' AND f.name IN (SELECT value FROM json_each(?))
       GROUP BY f.id`,
@@ -276,6 +285,6 @@ export function gapCandidates(db: Db, diet: Diet): Candidate[] {
     const per100: Amounts = JSON.parse(row.per100);
     if (!suitsDiet(diet, { ...row, cholesterol: per100.cholesterol })) return [];
     const amounts = Object.fromEntries(Object.entries(per100).map(([key, v]) => [key, scale(v, portion.grams)]));
-    return [{ id: row.id, name, kind, portion, amounts }];
+    return [{ id: row.id, plainName: row.plainName, kind, portion, amounts }];
   });
 }

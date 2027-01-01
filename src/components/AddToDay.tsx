@@ -4,14 +4,14 @@ import { addItem, MEALS, mealForHour, newItem, parseDay, type ItemPortion, type 
 import { readStore, useIsClient, writeStore } from '@/lib/store';
 import { toast } from './Toaster';
 
-export function AddToDay({ food, portion, qty }: { food: { id: string; name: string }; portion: ItemPortion; qty: number }) {
+export function AddToDay({ food, portion, qty }: { food: { id: string; plainName: string }; portion: ItemPortion; qty: number }) {
   const isClient = useIsClient();
   const [chosen, setChosen] = useState<MealId | null>(null);
   const meal = chosen ?? (isClient ? mealForHour(new Date().getHours()) : 'breakfast');
   const add = () => {
     writeStore('day', addItem(readStore('day', parseDay), meal, newItem(food, portion, qty)));
     const amount = portion.label === 'g' ? `${qty} g` : portion.label;
-    toast(`Added ${food.name} (${amount}) to ${MEALS.find((m) => m.id === meal)!.name}`);
+    toast(`Added ${food.plainName} (${amount}) to ${MEALS.find((m) => m.id === meal)!.name}`);
   };
   return (
     <div className="flex items-center gap-2 max-sm:w-full">

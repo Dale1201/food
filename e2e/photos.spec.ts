@@ -7,7 +7,7 @@ const expectFits = async (page: Page) => expect(await page.evaluate(() => docume
 test('a food page shows an example photo that leads to its credit', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Search foods').fill('egg poached');
-  await page.getByRole('link', { name: /^Egg, chicken, whole, poached/ }).first().click();
+  await page.getByRole('link', { name: /^Poached egg/ }).first().click();
   const photo = page.getByTestId('food-photo');
   await expect(photo).toContainText('Example photo');
   await loaded(photo.getByRole('img', { name: 'Example of this type of food: Poached eggs' }));

@@ -22,7 +22,7 @@ export function Ingredients({ ingredients, grams }: { ingredients: Ingredient[];
         {ingredients.map((i) => (
           <li key={i.id} className="flex items-baseline justify-between gap-4">
             <Link href={foodHref(i.id)} className="min-w-0 flex-1 underline decoration-line underline-offset-4 max-md:py-3">
-              {i.name}
+              {i.plainName}
             </Link>
             <span className="shrink-0 tabular-nums text-muted">{formatAmount(scale(i.per100, grams))} g</span>
           </li>

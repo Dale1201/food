@@ -13,34 +13,26 @@ import { QuickAdd } from './QuickAdd';
 const VISIBLE: Record<Section['key'], number> = { custom: 5, ingredients: 8, dishes: 5, fast_food: 5, us: 0 };
 
 function FamilyCard({ family }: { family: Family }) {
-  const labelled = family.rows.some((r) => r.label);
   return (
     <div className="rounded-lg border border-line bg-surface px-4 py-3">
       <div className="flex items-center gap-3">
         <PhotoThumb photo={photoForFamily(family)} />
         <span className="min-w-0 flex-1 font-medium">{family.title}</span>
-        <span className="shrink-0 text-xs text-muted">{family.size} options</span>
+        <span className="shrink-0 text-xs text-muted">{family.chips.length} options</span>
       </div>
-      <div className="mt-2 space-y-1.5">
-        {family.rows.map((row, i) => (
-          <div key={i} className="flex flex-col gap-1 sm:flex-row sm:items-start sm:gap-3">
-            {labelled && <span className="w-24 shrink-0 truncate pt-1 text-xs text-muted">{row.label ?? 'other'}</span>}
-            <div className="flex flex-wrap gap-1.5">
-              {row.chips.map(({ food, label }) => (
-                <span key={food.id} className="inline-flex items-center rounded-full border border-line pl-3 text-sm hover:border-accent">
-                  <Link
-                    href={foodHref(food.id)}
-                    aria-label={food.name}
-                    className="py-2.5 leading-5 sm:py-0.5"
-                    title={food.energyKjPer100 != null ? `${food.name} · ${formatAmount(kcal(food.energyKjPer100))} kcal per 100 g` : food.name}
-                  >
-                    {label}
-                  </Link>
-                  <QuickAdd food={food} className="sm:ml-1 sm:mr-0.5" />
-                </span>
-              ))}
-            </div>
-          </div>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {family.chips.map(({ food, label }) => (
+          <span key={food.id} className="inline-flex items-center rounded-full border border-line pl-3 text-sm hover:border-accent">
+            <Link
+              href={foodHref(food.id)}
+              aria-label={food.plainName}
+              className="py-2.5 leading-5 sm:py-0.5"
+              title={food.energyKjPer100 != null ? `${food.plainName} · ${formatAmount(kcal(food.energyKjPer100))} kcal per 100 g` : food.plainName}
+            >
+              {label}
+            </Link>
+            <QuickAdd food={food} className="sm:ml-1 sm:mr-0.5" />
+          </span>
         ))}
       </div>
     </div>
@@ -55,7 +47,7 @@ function SectionView({ section }: { section: Section }) {
   const [open, setOpen] = useState(false);
   const limit = VISIBLE[section.key];
   const shown = open ? section.entries : section.entries.slice(0, limit);
-  const size = (e: Entry) => (e.type === 'family' ? e.family.size : 1);
+  const size = (e: Entry) => (e.type === 'family' ? e.family.chips.length : 1);
   const hidden = section.count - shown.reduce((n, e) => n + size(e), 0);
   return (
     <section data-testid={`section-${section.key}`}>
@@ -65,7 +57,7 @@ function SectionView({ section }: { section: Section }) {
       </h2>
       <div className="space-y-2">
         {shown.map((e) => (
-          <EntryView key={e.type === 'family' ? `fam:${e.family.title}` : e.food.id} entry={e} />
+          <EntryView key={e.type === 'family' ? e.family.chips[0].food.id : e.food.id} entry={e} />
         ))}
       </div>
       {hidden > 0 && (
