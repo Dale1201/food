@@ -86,7 +86,7 @@ function Rows({ rows, filters, value, proteinBadge = false }: { rows: FinderRow[
             </div>
             <MetConditions filters={filters} row={row} />
           </div>
-          <span className="w-6 shrink-0 text-center font-semibold text-muted" title="Overall nutrient density grade" data-testid="finder-grade">
+          <span className="w-6 shrink-0 text-center font-semibold text-muted" title="Health grade" data-testid="finder-grade">
             {row.food.grade ?? '-'}
           </span>
         </li>
@@ -130,10 +130,10 @@ function Results({ db }: { db: Db }) {
   if (ranking.by === 'overall') {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Most nutrient-dense foods</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Healthiest foods overall</h1>
         <FinderForm filters={filters} />
-        <p className="text-sm text-muted">NRF9.3 score: nutrients you want per 100 kcal, minus saturated fat, sugar and sodium.</p>
-        <Rows rows={rows} filters={filters} value={(row) => <span className="text-muted">score {formatAmount(row.value)}</span>} />
+        <p className="text-sm text-muted">One usual serve of each food, scored out of 100 on vitamins, minerals, protein, fibre, fats, sugar, sodium and the type of food.</p>
+        <Rows rows={rows} filters={filters} value={(row) => <span className="text-muted">score {Math.round(row.value)}</span>} />
         {rows.length === 0 && (
           <Empty db={db} params={params}>
             No foods match all of these filters.

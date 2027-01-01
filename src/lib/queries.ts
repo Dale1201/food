@@ -14,7 +14,7 @@ import { MIN_KJ_FOR_DENSITY, scale } from './serving';
 import type { FoodDetail, FoodKind, FoodSummary, Ingredient, NutrientValue, Portion, Quality, Region } from './types';
 
 const SUMMARY_COLS = `
-  f.id, f.name, f.category, f.source, f.kind, f.region, f.chain, c.name AS chainName, f.grade, f.nrf,
+  f.id, f.name, f.category, f.source, f.kind, f.region, f.chain, c.name AS chainName, f.grade, f.score,
   f.protein_type AS proteinType, f.protein_basis AS proteinBasis, f.weakest_aa AS weakestAa, f.amino_score AS aminoScore,
   p.label AS pLabel, p.grams AS pGrams,
   (SELECT per_100g FROM food_nutrients WHERE food_id = f.id AND key = 'energy_kj') AS energyKjPer100,
@@ -174,22 +174,36 @@ export function findHigh(db: Db, o: FindOptions): FinderRow[] {
       FROM food_nutrients n JOIN foods f ON f.id = n.food_id ${SUMMARY_JOINS} ${ENERGY_JOIN} ${c.joins}
       WHERE n.key = @key AND n.quality != 'estimated' AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region)
         AND (@ptype IS NULL OR f.protein_type = @ptype)
-        AND value > 0 AND value >= @min ${o.sort === 'score' ? 'AND f.nrf IS NOT NULL' : ''} ${c.where}
-      ORDER BY ${o.sort === 'score' ? 'f.nrf DESC, value DESC' : 'value DESC'} LIMIT @limit`,
+        AND value > 0 AND value >= @min ${o.sort === 'score' ? 'AND f.score IS NOT NULL' : ''} ${c.where}
+      ORDER BY ${o.sort === 'score' ? 'f.score DESC, value DESC' : 'value DESC'} LIMIT @limit`,
     { key: o.key, kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? FINDER_LIMIT, min: o.minValue ?? 0, ptype: o.proteinType ?? null, ...c.params },
   );
   return rows.map(({ value, quality, met, ...r }) => ({ food: toSummary(r), value, quality, met: JSON.parse(met) }));
 }
 
+/** At most this share of the list comes from one food group, unless the filters leave too little else. */
+const GROUP_SHARE = 0.16;
+
 export function findBestOverall(db: Db, o: FilterOptions & { basis?: Basis }): FinderRow[] {
   const c = conditionsSql(o.conditions ?? [], o.basis ?? '100kcal');
-  const rows = db.all<SummaryRow & { met: string }>(
-    `SELECT ${SUMMARY_COLS}, ${c.col} FROM foods f ${SUMMARY_JOINS} ${ENERGY_JOIN} ${c.joins}
-      WHERE f.nrf IS NOT NULL AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region) ${c.where}
-      ORDER BY f.nrf DESC LIMIT @limit`,
-    { kind: o.kind ?? null, region: o.region ?? null, limit: o.limit ?? FINDER_LIMIT, ...c.params },
+  const limit = o.limit ?? FINDER_LIMIT;
+  const best = db.all<SummaryRow & { met: string; foodGroup: string | null }>(
+    `SELECT * FROM (
+      SELECT ${SUMMARY_COLS}, f.food_group AS foodGroup, ${c.col}, row_number() OVER (PARTITION BY f.list_name ORDER BY f.score DESC, f.id) AS variant
+      FROM foods f ${SUMMARY_JOINS} ${ENERGY_JOIN} ${c.joins}
+      WHERE f.score IS NOT NULL AND f.list_name IS NOT NULL AND (@kind IS NULL OR f.kind = @kind) AND (@region IS NULL OR f.region = @region) ${c.where}
+    ) WHERE variant = 1 ORDER BY score DESC LIMIT 1000`,
+    { kind: o.kind ?? null, region: o.region ?? null, ...c.params },
   );
-  return rows.map(({ met, ...r }) => ({ food: toSummary(r), value: r.nrf!, quality: 'measured', met: JSON.parse(met) }));
+  const taken = new Map<string | null, number>();
+  const [varied, rest] = [[], []] as (typeof best)[];
+  for (const row of best) {
+    const n = taken.get(row.foodGroup) ?? 0;
+    taken.set(row.foodGroup, n + 1);
+    (n < Math.ceil(limit * GROUP_SHARE) ? varied : rest).push(row);
+  }
+  const rows = [...varied, ...rest].slice(0, limit).sort((a, b) => b.score! - a.score!);
+  return rows.map((row) => ({ food: toSummary(row), value: row.score!, quality: 'measured', met: JSON.parse(row.met) }));
 }
 
 export interface FastFoodRow {

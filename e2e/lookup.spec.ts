@@ -135,10 +135,10 @@ test('finder can sort a nutrient by overall score', async ({ page }) => {
   await expect(page.getByText('at least 10% of an average adult')).toBeVisible();
 });
 
-test('finder lists the most nutrient-dense foods overall', async ({ page }) => {
+test('finder lists the healthiest foods overall', async ({ page }) => {
   await page.goto('/finder');
   await page.getByLabel('Nutrient').selectOption('overall');
-  await expect(page.getByRole('heading', { name: 'Most nutrient-dense foods' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Healthiest foods overall' })).toBeVisible();
   await expect(page.getByLabel('Basis')).toHaveCount(0);
   await expect(page.getByTestId('finder-grade').first()).toHaveText('A');
 });

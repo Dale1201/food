@@ -8,7 +8,7 @@ export function createSchema(db: Database.Database) {
     CREATE TABLE foods (
       id TEXT PRIMARY KEY, source TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL,
       category TEXT, chain TEXT REFERENCES chains(slug), region TEXT NOT NULL,
-      estimate_ref TEXT, estimate_name TEXT, estimate_url TEXT, source_url TEXT, nrf REAL, grade TEXT,
+      estimate_ref TEXT, estimate_name TEXT, estimate_url TEXT, source_url TEXT, score REAL, grade TEXT, food_group TEXT, list_name TEXT,
       protein_type TEXT, protein_basis TEXT, weakest_aa TEXT, amino_score REAL, amino_profile TEXT, density REAL, description TEXT
     );
     CREATE TABLE food_nutrients (
