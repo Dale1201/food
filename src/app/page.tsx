@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { MapLink } from '@/components/MapLink';
 import { ProfileBanner } from '@/components/ProfileBanner';
 import { SavedLists } from '@/components/SavedLists';
 import { SearchBox, SearchInput } from '@/components/SearchBox';
@@ -10,6 +11,7 @@ export default function Home() {
       <Suspense fallback={<SearchInput value="" />}>
         <SearchBox />
       </Suspense>
+      <MapLink />
       <SavedLists />
     </div>
   );

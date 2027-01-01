@@ -12,6 +12,17 @@
   --danger: light-dark(#b42318, #f07167);
   --food: light-dark(#d9a566, #c08d50);
 
+  /* A to E differ in lightness as well as hue, so they stay apart for colour-blind readers. */
+  --grade-a: light-dark(#0a6570, #45d3bb);
+  --grade-b: light-dark(#4ba6a4, #2b8c83);
+  --grade-c: light-dark(#cfcdc0, #4d5256);
+  --grade-d: light-dark(#ec9040, #a85a2e);
+  --grade-e: light-dark(#ad3520, #ff7350);
+  --yolk: light-dark(#cf7f00, #ffc145);
+  --yolk-fill: light-dark(#f7c75e, #80590c);
+  --limit-fill: light-dark(#f0b3a4, #7c3526);
+  --dot-empty: light-dark(#e4e2d8, #2e3236);
+
   /* Capacitor sets --safe-area-inset-* on Android, where env() can report 0. */
   --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
@@ -38,6 +49,9 @@
   --color-warn: var(--warn);
   --color-danger: var(--danger);
   --color-food: var(--food);
+  --color-dot-empty: var(--dot-empty);
+  --color-yolk-fill: var(--yolk-fill);
+  --color-limit-fill: var(--limit-fill);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 

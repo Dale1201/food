@@ -79,6 +79,19 @@ Agreed with the user, and not visible from the code alone.
 - Additives, how processed a food is and its glycaemic index are not in the source data, so they do not count.
 - After changing a weight, run `npm run import` and `npm run test:data`.
 
+## Food map
+
+- The map has every Australian food that has a score and is eaten as it is.
+  US foods would repeat them, and the vitamins of menu items are estimates.
+- Its groups are in `src/lib/food-map-groups.ts`.
+  They are what a shopper would call them, and are not the groups the score uses.
+- "Typical" is the median of a group, so a few extreme foods do not move it.
+- Amounts are for the same usual serve as the health score, as a % of the viewer's own daily targets.
+- Only nutrients that the source gives for every food are on the map, which leaves out vitamin K, biotin, pantothenic acid, copper, manganese, chromium and molybdenum.
+- All clusters have the same size limit, because the number of foods in the data says nothing about how much to eat of them.
+- "Mix and match" is for learning what fills which gap.
+  It is separate from "My day", and nothing in it is saved except in the link.
+
 ## Label photos
 
 - A food can be added from a photo of its Nutrition Information Panel, or from a screenshot of a shop's page.
