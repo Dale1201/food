@@ -21,7 +21,7 @@ export function FinderForm({ filters: { ranking, basis, kind, region, conditions
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
         <select aria-label="Nutrient" className={`${field} max-sm:col-span-2`} value={rankingValue(ranking)} onChange={(e) => set('n', e.target.value)}>
-          <option value="overall">Overall score (all nutrients)</option>
+          <option value="overall">Health score</option>
           {NUTRIENTS.filter((n) => n.key !== 'energy_kj' && n.key !== 'retinol').flatMap((n) => [
             <option key={n.key} value={n.key}>
               {n.name}

@@ -44,7 +44,7 @@ function Food({ db, id, grams }: { db: Db; id: string; grams?: number }) {
               <Badge kind={food.source} label={food.chainName ?? undefined} />
               {food.category && <span>{food.category}</span>}
               {food.grade && (
-                <span title="Nutrient density grade (NRF9.3). A is the most nutrient-dense per calorie." className="rounded bg-line px-1.5 font-semibold text-ink">
+                <span title={`Health score ${Math.round(food.score!)} out of 100`} className="rounded bg-line px-1.5 font-semibold text-ink">
                   Grade {food.grade}
                 </span>
               )}

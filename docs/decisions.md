@@ -31,7 +31,42 @@ Agreed with the user, and not visible from the code alone.
 - Estimated values for fast food scale with energy, except water.
   Water takes up what the scaled food leaves, because a lighter item holds more of it.
 - The "High in" list leaves out foods that contain none of the chosen nutrient.
-- Density grades use a fixed reference adult, so they do not change with the viewer's profile.
+- Health scores and grades use a fixed reference adult, so they do not change with the viewer's profile.
+
+## Food score
+
+- Every food gets a score from 0 to 100, and a grade with fixed cutoffs at 80, 60, 40 and 20.
+  The grade does not depend on which other foods are in the data.
+- A food is scored on one usual serve, never per calorie or per 100 g.
+  Scoring per calorie, as NRF9.3 did, puts watery vegetables above everything else.
+- Serves come from the Australian Dietary Guidelines, with smaller ones for condiments, spreads and seasonings.
+  Vegetables that are not leaves count as two serves (150 g).
+- Treats, drinks and mixed dishes are compared at 600 kJ.
+  A whole meal would look worse on sodium and better on vitamins only because it is bigger.
+- Points come from vitamins and minerals (weighted by how often Australians fall short), protein, fibre, omega-3 and unsaturated fat.
+  Saturated and trans fat, free sugars, sodium, alcohol and refined starch take points away.
+- The type of food adds or removes points, because diet studies find effects that nutrients alone do not explain.
+  They are calculated as -ln(hazard ratio of early death for one serve a day) times the quality of the evidence.
+  Change a hazard ratio only when better evidence turns up, never to move a food to a grade.
+- No food has an agreed grade.
+  The ranges in `tests/data/score.test.ts` only catch broken serves and groups.
+- Sources for the hazard ratios, scaled to the serve used here:
+  - Vegetables, fruit, whole grains, nuts and evidence quality: Fadnes 2022, doi 10.1371/journal.pmed.1003889.
+  - Processed and red meat: Schwingshackl 2017, PMID 28446499.
+  - Legumes, 0.94 per 50 g: Zargarzadeh 2023, PMID 36811595.
+  - Yoghurt, 0.89 per 200 g: PMC12873575. Milk and cheese, 0.98 per 200 g: Fadnes 2022. Guo 2017 found no clear effect (PMID 28374228).
+  - Fish, 0.92 per 100 g: PMC7490170. Only fatty fish clearly helps: PMID 35108375.
+  - Eggs, 1.07 per daily egg: PMID 35711545. Another review found no difference between eating many and few (PMID 35396834), so the app uses half the effect.
+  - Olive oil, 0.92 per 10 g: doi 10.1039/d4fo04161e.
+  - Juice and potato have no clear effect, so only their nutrients count.
+- The evidence is from observational studies, so the score is a guide and not a measurement.
+  The balance between nutrients and food type is a judgement, as are the points for each nutrient.
+- Shark, swordfish, marlin and other fish high in mercury, and liver (several times the daily limit of vitamin A), never get an A.
+- "Healthiest foods overall" shows one row per food, at most 8 from one type of food, and only foods that are eaten as they are.
+  Without that limit, the top is mostly kinds of fish and beans.
+- A food with unknown sugars gets no score when added sugar is likely.
+- Additives, how processed a food is and its glycaemic index are not in the source data, so they do not count.
+- After changing a weight, run `npm run import` and `npm run test:data`.
 
 ## Label photos
 

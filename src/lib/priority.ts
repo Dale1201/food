@@ -2,7 +2,7 @@ import { MICRO_KEYS, type NutrientKey } from './nutrients';
 import type { Profile } from './profile';
 
 // Base weights follow Australian Health Survey 2011-12 inadequate-intake prevalence for adults.
-const BASE: Record<string, number> = {
+export const SHORTFALL_WEIGHTS: Record<string, number> = {
   calcium: 90, vit_d: 85, magnesium: 75, zinc: 60, vit_b6: 55, iron: 55, iodine: 55, folate: 50,
   lc_omega3: 50, potassium: 50, vit_a: 45, vit_b12: 40, vit_e: 35, selenium: 35, riboflavin: 30,
   vit_c: 30, thiamin: 25, niacin: 20, vit_k: 20, ala: 20, phosphorus: 15, pantothenic: 10, biotin: 10,
@@ -10,7 +10,7 @@ const BASE: Record<string, number> = {
 };
 
 export function priorityWeights(p: Profile): Record<NutrientKey, number> {
-  const w = { ...BASE };
+  const w = { ...SHORTFALL_WEIGHTS };
   const set = (k: string, v: number) => (w[k] = Math.max(w[k], v));
   const add = (k: string, v: number) => (w[k] = Math.min(100, w[k] + v));
 

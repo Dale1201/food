@@ -28,7 +28,7 @@ export interface FoodSummary {
   chain: string | null;
   chainName: string | null;
   grade: string | null;
-  nrf: number | null;
+  score: number | null;
   proteinType: ProteinType | null;
   proteinBasis: ProteinBasis | null;
   weakestAa: EaaGroup | null;

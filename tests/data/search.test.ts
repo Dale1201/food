@@ -31,7 +31,7 @@ test('finder iron per 100 kcal skips zero-energy foods', () => {
   expect(rows.every((r) => (r.food.energyKjPer100 ?? 0) >= 40)).toBe(true);
 });
 
-test('raw spinach has a density grade', () => {
+test('raw spinach has a health grade', () => {
   expect(getFood(db, 'fsanz-F008761')!.grade).toMatch(/^[A-E]$/);
 });
 
@@ -45,7 +45,7 @@ test('score sort keeps only real sources and orders by overall score', () => {
   const rows = findHigh(db, { key: 'iron', basis: 'serve', sort: 'score', minValue: 1.3 });
   expect(rows.length).toBeGreaterThan(10);
   expect(rows.every((r) => r.value >= 1.3)).toBe(true);
-  const scores = rows.map((r) => r.food.nrf!);
+  const scores = rows.map((r) => r.food.score!);
   expect(scores.every((x) => typeof x === 'number')).toBe(true);
   expect(scores).toEqual([...scores].sort((a, b) => b - a));
 });
@@ -56,6 +56,18 @@ test('best overall lists foods by score with filters applied', () => {
   expect(rows.every((r) => r.food.kind === 'fast_food' && r.food.region === 'au')).toBe(true);
   const scores = rows.map((r) => r.value);
   expect(scores).toEqual([...scores].sort((a, b) => b - a));
+});
+
+test('best overall is varied: one row per food and no group takes over', () => {
+  const ids = findBestOverall(db, { region: 'au' }).map((r) => r.food.id);
+  const rows = db.all<{ name: string | null; grp: string | null }>(
+    'SELECT list_name AS name, food_group AS grp FROM foods WHERE id IN (SELECT value FROM json_each(@ids))',
+    { ids: JSON.stringify(ids) },
+  );
+  expect(rows.length).toBe(50);
+  expect(rows.every((r) => r.name)).toBe(true);
+  expect(new Set(rows.map((r) => r.name)).size).toBe(50);
+  expect(Math.max(...Object.values(Object.groupBy(rows, (r) => r.grp ?? 'mixed')).map((g) => g!.length))).toBeLessThanOrEqual(8);
 });
 
 test.each(['complete', 'incomplete'] as const)('protein finder can be limited to %s protein', (proteinType) => {

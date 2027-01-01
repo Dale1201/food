@@ -88,7 +88,7 @@ export function toFoodDetail(food: CustomFood): FoodDetail {
     chain: null,
     chainName: null,
     grade: null,
-    nrf: null,
+    score: null,
     proteinType: null,
     proteinBasis: null,
     weakestAa: null,

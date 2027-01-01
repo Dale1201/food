@@ -1,7 +1,9 @@
 import type Database from 'better-sqlite3';
+import { foodGroup, isFortified } from '@/lib/food-group';
+import { listName } from '@/lib/list-name';
 import type { NutrientKey } from '@/lib/nutrients';
-import { MIN_PROTEIN_FOR_TYPE, typicalProteinType } from '@/lib/protein';
-import { gradeCutoffs, gradeFor, nrf93 } from '@/lib/score';
+import { MIN_PROTEIN_FOR_TYPE, typicalProteinType, type ProteinType } from '@/lib/protein';
+import { gradeFor, healthScore } from '@/lib/score';
 
 export function finalize(db: Database.Database): number {
   const values = new Map<string, Partial<Record<NutrientKey, number>>>();
@@ -17,11 +19,30 @@ export function finalize(db: Database.Database): number {
   }
   classifyProtein(db);
 
-  const scores = new Map<string, number | null>();
-  for (const id of db.prepare('SELECT id FROM foods').pluck().all() as string[]) scores.set(id, nrf93(values.get(id) ?? {}));
-  const cutoffs = gradeCutoffs([...scores.values()].filter((s): s is number => s !== null));
-  const upd = db.prepare('UPDATE foods SET nrf = ?, grade = ? WHERE id = ?');
-  for (const [id, s] of scores) upd.run(s, gradeFor(s, cutoffs), id);
+  const setScore = db.prepare('UPDATE foods SET score = ?, grade = ?, food_group = ?, list_name = ? WHERE id = ?');
+  const foods = db.prepare('SELECT id, name, category, source, protein_type AS proteinType FROM foods').all() as {
+    id: string;
+    name: string;
+    category: string | null;
+    source: string;
+    proteinType: ProteinType | null;
+  }[];
+  const freeSugars = new Map(db.prepare("SELECT food_id, per_100g FROM food_nutrients WHERE key = 'raw:Free sugars (g)'").raw().all() as [string, number][]);
+  for (const f of foods) {
+    // A chain's categories are menu headings, so "Chicken" there is a burger and not a cut of meat.
+    const category = f.source === 'chain' ? null : f.category;
+    const group = foodGroup(category, f.name);
+    const score = healthScore({
+      name: f.name,
+      category,
+      freeSugars: freeSugars.get(f.id),
+      per100: values.get(f.id) ?? {},
+      group,
+      proteinType: f.proteinType,
+      fortified: isFortified(category, f.name),
+    });
+    setScore.run(score, gradeFor(score), group, listName(f.category, f.name, group), f.id);
+  }
 
   dropUsFastFood(db);
 

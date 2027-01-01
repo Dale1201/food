@@ -35,7 +35,7 @@ export function FoodRow({ food, action, card = false, badge }: Props) {
             </span>
           </span>
         </span>
-        <span className="w-6 shrink-0 text-center text-sm font-semibold text-muted" title="Nutrient density grade">
+        <span className="w-6 shrink-0 text-center text-sm font-semibold text-muted" title="Health grade">
           {food.grade ?? '-'}
         </span>
       </Link>
