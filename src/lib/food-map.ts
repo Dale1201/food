@@ -148,8 +148,8 @@ export function summarise(foods: ReadonlyMap<MapGroup, MapFood[]>, targets: Dail
 export const rankGroups = (groups: readonly MapGroupSummary[], measure: Measure) =>
   [...groups].sort((a, b) => b.typical[measure] - a.typical[measure] || b.typical.score - a.typical.score);
 
-/** What a serve needs before a label may say "good source" (Food Standards Code, Schedule 4). Vitamins and minerals need a quarter of a day. */
-const GOOD_SOURCE: Partial<Record<MapNutrient, number>> = { lc_omega3: 60, protein: 10, fibre: 4 };
+/** What a serve needs before a label may say "good source" (Food Standards Code, Schedule 4). Plant omega-3 never counts. Vitamins and minerals need a quarter of the viewer's own day. */
+const GOOD_SOURCE: Partial<Record<MapNutrient, number>> = { lc_omega3: 60, ala: Infinity, protein: 10, fibre: 4 };
 
 /** The nutrients a typical serve is a good source of, the most of a day first. */
 const goodSources = (typical: Record<Measure, number>, targets: DailyTargets) =>

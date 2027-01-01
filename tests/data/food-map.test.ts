@@ -76,6 +76,9 @@ test('a group is called a good source only when a label could say so', () => {
   expect(sourcesOf('legumes')).toEqual(expect.arrayContaining(['fibre', 'iron']));
   expect(sourcesOf('red_meat')).toEqual(expect.arrayContaining(['protein', 'vit_b12']));
   expect(sourcesOf('soft_drinks')).toEqual([]);
+
+  const woman = summarise(foods, dailyTargets({ ...DEFAULT_PROFILE, sex: 'female' }));
+  expect(woman.filter((g) => g.sources.includes('ala')).map((g) => g.key)).toEqual([]);
 });
 
 test('plants alone leave vitamin B12 empty, and adding fish fills it', () => {
