@@ -15,6 +15,7 @@ npm run dev          # http://localhost:3000
 
 On an Android phone, download [Yolk.apk](https://github.com/Dale1201/food/releases/latest/download/Yolk.apk), open it, and allow the install.
 Every push to `master` publishes a new release, which installs over the previous one and keeps your data.
+Only the newest 3 releases are kept.
 
 ### Build it yourself
 
