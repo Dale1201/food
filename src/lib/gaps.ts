@@ -82,7 +82,8 @@ const CEILINGS: NutrientKey[] = ['sodium', 'sat_fat', 'sugars'];
 /** Share of a daily limit that a serve may add once the day is over it. */
 const SMALL_SHARE = 0.1;
 /** What a serve may still add when a goal is used up, so a light food can fill a gap. */
-const LIGHT_SERVE = { energy_kj: kj(60), carbs: 10, fat: 3 };
+export const LIGHT_SERVE_KCAL = 60;
+const LIGHT_SERVE = { energy_kj: kj(LIGHT_SERVE_KCAL), carbs: 10, fat: 3 };
 const REFERENCE_DAY_KJ = 8700;
 /** Score lost for a serve with a whole day of energy. An average food fills about this much. */
 const ENERGY_COST = 3;

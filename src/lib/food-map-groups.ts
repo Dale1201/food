@@ -1,7 +1,7 @@
 import type { FoodGroup } from './food-group';
 
 // The score compares meals at 600 kJ, so that a big plate does not look worse only because it is big.
-const PART_OF_A_PLATE = 'Meals are compared in serves of 600 kJ, so a whole plate is often three or four.';
+const PART_OF_A_PLATE = 'Meals are compared in serves of 600 kJ, so a whole plate is often three or four serves.';
 
 /** The groups on the food map. Examples are foods people buy, so the name alone never has to explain the group. */
 export const MAP_GROUPS = {

@@ -24,5 +24,5 @@ function Comparison({ db, ids }: { db: Db; ids: string }) {
     if (saved.length) router.replace(compareHref(saved));
   }, [ids, router]);
   if (foods.length) return <CompareView foods={foods} />;
-  return <p className="text-muted">Add foods with &ldquo;+ Compare&rdquo; on any food page (up to 4).</p>;
+  return <p className="text-muted">Add foods with &quot;+ Compare&quot; on any food page (up to 4).</p>;
 }

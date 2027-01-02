@@ -135,7 +135,7 @@ test('a vegan is offered no animal foods', async ({ page }) => {
 
 test('past the energy goal, only light serves are offered', async ({ page }) => {
   await openDay(page, { day: FAST_FOOD, goals: { energy_kj: 3000 } });
-  await expect(page.getByTestId('fill-gaps')).toContainText('Your energy goal is reached');
+  await expect(page.getByTestId('fill-gaps')).toContainText('You have reached your energy goal, so each serve here has 60 kcal or less.');
   const text = await page.getByTestId('gap-food').allInnerTexts();
   expect(text.length).toBeGreaterThan(0);
   for (const t of text) expect(Number(/(\d+) kcal/.exec(t)![1])).toBeLessThanOrEqual(60);
@@ -143,7 +143,7 @@ test('past the energy goal, only light serves are offered', async ({ page }) => 
 
 test('says so when no gaps are left, and when nothing suitable fills the last one', async ({ page }) => {
   await openDay(page, { day: { lunch: FULL_DAY } });
-  await expect(page.getByTestId('fill-gaps')).toContainText('No food fills these gaps well');
+  await expect(page.getByTestId('fill-gaps')).toContainText('No food fills enough of these gaps');
   await openDay(page, { day: { lunch: [...FULL_DAY, PEANUTS] } });
   await expect(page.getByTestId('fill-gaps')).toContainText('No gaps left');
   await expect(page.getByTestId('fill-gaps')).toContainText('no data: Vitamin K');

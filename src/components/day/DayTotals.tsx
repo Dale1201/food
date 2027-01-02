@@ -24,7 +24,7 @@ export function DayTotals({ totals, protein }: { totals: Totals; protein: { comp
         warnings={warnings}
         missing={totals.missing}
         proteinNote={
-          <span data-testid="protein-split" className="block text-[11px] leading-snug text-muted" title="Protein grams by source: complete = all 9 essential amino acids">
+          <span data-testid="protein-split" className="block text-[11px] leading-snug text-muted" title="Complete protein has enough of all 9 essential amino acids.">
             {(
               [
                 ['Complete', protein.complete, 'text-accent'],

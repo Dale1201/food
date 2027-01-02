@@ -28,16 +28,16 @@ const PART_NAME: Record<ScorePart, string> = {
 
 const listed = new Intl.ListFormat('en-AU');
 export const goodSourceText = ({ sources }: MapGroupSummary) =>
-  sources.length ? `Good source of ${listed.format(sources.slice(0, 5).map((key) => inSentence(MAP_NUTRIENTS[key].name)))}` : null;
+  sources.length ? `This group is a good source of ${listed.format(sources.slice(0, 5).map((key) => inSentence(MAP_NUTRIENTS[key].name)))}` : null;
 
 function ScoreReasons({ foods }: { foods: readonly MapFood[] }) {
   const parts = useMemo(() => averageParts(foods), [foods]);
   const most = Math.max(...parts.map((p) => Math.abs(p.points)));
-  const total = parts.reduce((sum, p) => sum + p.points, 0);
+  const total = Math.round(parts.reduce((sum, p) => sum + p.points, 0));
   return (
     <section>
-      <h2 className="font-medium">What makes the score</h2>
-      <p className="mt-1 text-sm text-muted">Average points for one serve, about {Math.round(total)} in total. An A needs 15.</p>
+      <h2 className="font-medium">What makes up the score</h2>
+      <p className="mt-1 text-sm text-muted">One serve gets about {total} {total === 1 ? 'point' : 'points'} on average. An A needs 15.</p>
       <ul className="mt-3 space-y-1.5 text-sm" data-testid="score-reasons">
         {parts.filter(({ points }) => Math.abs(points) >= 0.5).map(({ part, points }) => (
           <li key={part} className="grid grid-cols-[9.5rem_1fr_2.25rem] items-center gap-2">
@@ -128,7 +128,7 @@ export function GroupDetail({ group, groups, measure, targets }: { group: MapGro
 
       <section>
         <h2 className="font-medium">In one serve, about {Math.round(group.grams / 5) * 5} g</h2>
-        <p className="mt-1 mb-4 text-sm text-muted">{source ? `${source}. ` : ''}A full tile is a whole day.{group.note && ` ${group.note}`}</p>
+        <p className="mt-1 mb-4 text-sm text-muted">{source ? `${source}. ` : ''}A full tile is a whole day&apos;s target or limit.{group.note && ` ${group.note}`}</p>
         <MeasureTiles measure={measure} percents={group.typical} />
       </section>
 

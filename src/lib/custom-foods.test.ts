@@ -147,7 +147,7 @@ describe('labelWarnings', () => {
     expect(labelWarnings({ ...bar, energy: { amount: 406, unit: 'kJ' } })[0]).toMatch(/looks like kcal, not kJ/);
     expect(labelWarnings({ ...bar, energy: { amount: 1700, unit: 'kcal' } })[0]).toMatch(/looks like kJ, not kcal/);
     expect(labelWarnings({ ...bar, energy: { amount: 170, unit: 'kJ' } })).toEqual(['Energy does not match the protein, fat and carbohydrate. Fibre, alcohol or sweeteners can explain a gap.']);
-    expect(labelWarnings({ ...bar, energy: { amount: 17000, unit: 'kJ' }, nutrients: {} })).toEqual(['Energy is higher than pure fat.']);
+    expect(labelWarnings({ ...bar, energy: { amount: 17000, unit: 'kJ' }, nutrients: {} })).toEqual(['Energy is higher than in pure fat.']);
   });
 });
 

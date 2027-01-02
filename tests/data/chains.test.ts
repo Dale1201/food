@@ -44,6 +44,13 @@ test('chain energy densities are plausible (catches unit or gram typos)', () => 
   expect(bad).toEqual([]);
 });
 
+test('every third-party value is from CalorieKing, as the app says', () => {
+  const others = db
+    .prepare("SELECT DISTINCT f.id FROM foods f JOIN food_nutrients n ON n.food_id = f.id WHERE n.quality = 'reported' AND coalesce(f.source_url, '') NOT LIKE 'https://www.calorieking.com/%'")
+    .all();
+  expect(others).toEqual([]);
+});
+
 test('a portion can be marked default: McNuggets default to 6', () => {
   expect(db.prepare("SELECT label FROM portions WHERE food_id = 'mcdonalds-au-chicken-mcnuggets' AND is_default = 1").pluck().all()).toEqual(['6 nuggets']);
 });

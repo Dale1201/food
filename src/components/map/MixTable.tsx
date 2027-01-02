@@ -127,7 +127,7 @@ export function MixTable({ groups, measure, mix, energyTarget }: { groups: reado
   return (
     <div className="space-y-4">
       <p className="max-w-prose text-sm">
-        {measure === 'score' ? 'Add serves and watch the tiles fill. A full tile is a whole day. Press one to see which groups have the most.' : MAP_NUTRIENTS[measure].fact}
+        {measure === 'score' ? "Add serves to fill the tiles. A full tile is a whole day's target. Press a tile to see which groups have the most of that nutrient." : MAP_NUTRIENTS[measure].fact}
       </p>
       <div className="flex flex-wrap gap-2 text-sm">
         {EXAMPLES.map(([name, example]) => (

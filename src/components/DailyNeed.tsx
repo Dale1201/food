@@ -38,7 +38,7 @@ function limitText({ key, kind, amount, max }: PassedLimit): string {
       return `${amountOf(key, amount)}, recommended limit ${amountOf(key, max)} a day`;
     case 'alcohol': {
       const drinks = `${formatAmount(amount / STANDARD_DRINK_G)} standard drinks`;
-      return max === 0 ? `${drinks}, the guideline for you is none` : `${drinks} a day, the guideline is at most 10 a week`;
+      return max === 0 ? `${drinks}, recommended limit 0 a day` : `${drinks} a day, recommended limit 10 a week`;
     }
   }
 }
@@ -92,7 +92,7 @@ function TooMuch({ need, qualities }: { need: Extract<Need, { kind: 'too_much' }
             <Energy need={need} qualities={qualities} />{' '}
           </>
         )}
-        {need.limits.length > 0 && <>It would also pass the limit for {list(need.limits.map((l) => l.key))}. </>}
+        {need.limits.length > 0 && <>It would also go over the limit for {list(need.limits.map((l) => l.key))}. </>}
         {need.serving && (
           <>
             {portion(need.serving)} has {formatPct(need.serving.fraction)} of your daily {nameOf(need.key)}.
@@ -160,7 +160,7 @@ export function DailyNeed({ food, profile, grams, onServe }: { food: FoodDetail;
         </figure>
       )}
       {unchecked.length > 0 && (
-        <p className="text-xs text-muted">No data to check the upper limit for {unchecked.length > 4 ? `${unchecked.length} nutrients` : list(unchecked)}.</p>
+        <p className="text-xs text-muted">There is no data to check the upper limit for {unchecked.length > 4 ? `${unchecked.length} nutrients` : list(unchecked)}.</p>
       )}
     </section>
   );

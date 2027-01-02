@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
 import type { Db } from '@/lib/db';
 import { formatAmount, formatPct } from '@/lib/format';
-import { findGaps, suggestFoods, type Fill, type Gap, type Suggestion } from '@/lib/gaps';
+import { findGaps, LIGHT_SERVE_KCAL, suggestFoods, type Fill, type Gap, type Suggestion } from '@/lib/gaps';
 import type { Goals } from '@/lib/goals';
 import { targetsFor } from '@/lib/nrv';
 import { NUTRIENT_BY_KEY } from '@/lib/nutrients';
@@ -123,7 +123,7 @@ export function FillGaps({ db, entries, eatenIds, goals }: { db: Db; entries: To
             ))}
           </ul>
           {foods.length === 0 ? (
-            <p className="mt-4 text-sm text-muted">No food fills these gaps well within your goals and daily limits.</p>
+            <p className="mt-4 text-sm text-muted">No food fills enough of these gaps without going over your goals or daily limits.</p>
           ) : (
             <>
               <div className="mt-5 flex items-center justify-between gap-3">
@@ -138,7 +138,7 @@ export function FillGaps({ db, entries, eatenIds, goals }: { db: Db; entries: To
                   </button>
                 )}
               </div>
-              {energyUsedUp && <p className="text-sm text-muted">Your energy goal is reached, so these are light serves.</p>}
+              {energyUsedUp && <p className="text-sm text-muted">You have reached your energy goal, so each serve here has {LIGHT_SERVE_KCAL} kcal or less.</p>}
               <ul className="mt-1 divide-y divide-line">
                 {foods.map((s, i) => (
                   <SuggestionRow
@@ -158,7 +158,7 @@ export function FillGaps({ db, entries, eatenIds, goals }: { db: Db; entries: To
       {(unknown.length > 0 || anyPartial) && (
         <div className="mt-3 space-y-1 border-t border-line pt-3 text-xs text-muted">
           {anyPartial && <p>≥ means some foods have no data, so the gap may be smaller.</p>}
-          {unknown.length > 0 && <p>Not counted, no data: {unknown.map((k) => NUTRIENT_BY_KEY[k].name).join(', ')}.</p>}
+          {unknown.length > 0 && <p>Not counted because there is no data: {unknown.map((k) => NUTRIENT_BY_KEY[k].name).join(', ')}.</p>}
         </div>
       )}
     </section>

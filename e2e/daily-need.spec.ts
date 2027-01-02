@@ -42,7 +42,7 @@ test('liver warns about vitamin A and gives the amount that stays within the lim
   await expect(section(page)).toContainText('More than is safe in a day');
   await expect(section(page)).toContainText('Preformed vitamin A (retinol): 53,760 µg, upper limit 3,000 µg a day');
   await expect(section(page)).toContainText('Up to about 15 g stays within the limit and has 5% of your daily iron.');
-  await expect(section(page)).toContainText('No data to check the upper limit for copper and molybdenum.');
+  await expect(section(page)).toContainText('There is no data to check the upper limit for copper and molybdenum.');
   await expect(section(page).getByRole('button')).toHaveCount(0);
 });
 
@@ -57,7 +57,7 @@ test('an amount no one eats says so and gives the usual serving instead', async 
 
 test('wine is never suggested as a source', async ({ page }) => {
   await page.goto('/food?id=fsanz-F009571');
-  await expect(section(page)).toContainText('It would also pass the limit for alcohol.');
+  await expect(section(page)).toContainText('It would also go over the limit for alcohol.');
   await expect(section(page)).not.toContainText(/bottle|stays within/);
 });
 
@@ -65,7 +65,7 @@ test('a few drinks are compared with the weekly alcohol guideline as a daily amo
   await page.goto('/food?id=fsanz-F010135');
   await picker(page).selectOption('Vitamin C');
   await expect(section(page)).toContainText('Too much alcohol to have every day');
-  await expect(section(page)).toContainText('2.4 standard drinks a day, the guideline is at most 10 a week');
+  await expect(section(page)).toContainText('2.4 standard drinks a day, recommended limit 10 a week');
 });
 
 test('values that are not measured are badged', async ({ page }) => {
