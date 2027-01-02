@@ -31,7 +31,7 @@ const ACTIVITY_LABEL: Record<Activity, string> = {
 };
 
 const NOT_OFFERED = {
-  under_18: 'Energy estimates are not offered under 18.',
+  under_18: 'Energy estimates are not offered to under-18s.',
   pregnant: 'Energy estimates are not offered during pregnancy.',
   breastfeeding: 'Energy estimates are not offered while breastfeeding.',
 } as const;

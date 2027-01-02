@@ -143,8 +143,8 @@ function Results({ db }: { db: Db }) {
         <h1 className="text-2xl font-semibold tracking-tight">Healthiest foods overall</h1>
         <FinderForm filters={filters} />
         <p className="text-sm text-muted">
-          One usual serve of each food, scored out of 100 on vitamins, minerals, protein, fibre, fats, sugar, sodium and the type of food.{' '}
-          {ranking.mixed && 'At most 8 come from one type of food. '}
+          Each food is scored out of 100 for one usual serve. The score counts vitamins, minerals, protein, fibre, fats, sugar, sodium and the type of food.{' '}
+          {ranking.mixed && 'The list has at most 8 foods of one type. '}
           <Link href="/map" className="whitespace-nowrap text-accent underline">
             See every group on the food map
           </Link>
@@ -167,9 +167,9 @@ function Results({ db }: { db: Db }) {
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold tracking-tight">Foods highest in {title}</h1>
       <FinderForm filters={filters} />
-      {sort === 'score' && referenceTarget(key) && (
+      {sort === 'score' && referenceTarget(key) && rows.length > 0 && (
         <p className="text-sm text-muted">
-          Foods with at least 10% of an average adult&apos;s daily {name} ({formatAmount(minValue)} {shownUnit(key)} {BASIS_LABEL[basis]}).
+          These foods have at least 10% of an average adult&apos;s daily {name} ({formatAmount(minValue)} {shownUnit(key)} {BASIS_LABEL[basis]}).
         </p>
       )}
       <Rows

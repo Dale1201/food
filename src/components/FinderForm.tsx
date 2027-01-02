@@ -10,7 +10,7 @@ const set = (k: keyof FinderPatch, v: string) => applyFinder({ [k]: v });
 
 const SORTS = [
   { value: '', label: 'Amount' },
-  { value: 'score', label: 'Overall score' },
+  { value: 'score', label: 'Health score' },
 ];
 const VIEWS = [
   { value: '', label: 'Mixed' },

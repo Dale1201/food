@@ -13,7 +13,7 @@ export function DataSources() {
         </a>
         . Some values are converted, combined or left out. FSANZ does not endorse this app.
       </p>
-      <p>US foods: USDA FoodData Central, SR Legacy (2018). Fast food: the chains&apos; own nutrition guides and a 3rd-party database.</p>
+      <p>US foods: USDA FoodData Central, SR Legacy (2018). Fast food: the chains&apos; own nutrition guides and CalorieKing.</p>
       <p>
         Daily targets: Nutrient Reference Values for Australia and New Zealand, © Commonwealth of Australia. Source: National Health and Medical Research Council, used under{' '}
         <a className={link} href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">

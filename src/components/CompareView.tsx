@@ -48,7 +48,7 @@ export function CompareView({ foods }: { foods: FoodDetail[] }) {
             onClick={() => setMode(m)}
             className={`rounded-md border px-3 py-1.5 ${mode === m ? 'border-accent text-accent' : 'border-line text-muted hover:text-ink'}`}
           >
-            {m === '100g' ? 'Per 100 g' : 'Per default serve'}
+            {m === '100g' ? 'Per 100 g' : 'Per serve'}
           </button>
         ))}
       </div>

@@ -60,7 +60,7 @@ function Search({ initial }: { initial: string }) {
 function AddFromLabel({ name }: { name: string }) {
   return (
     <Link prefetch={false} href={newFoodHref(name)} className="mt-1 inline-block py-2 text-sm text-muted underline hover:text-ink max-sm:py-2.5">
-      Add a food from its packet label
+      Add a food from its label
     </Link>
   );
 }
@@ -70,7 +70,7 @@ function Results({ db, q }: { db: Db; q: string }) {
   if (!foods.length) {
     return (
       <div className="space-y-4 py-6">
-        <p className="text-muted">No foods match &ldquo;{q}&rdquo;. Packaged brands are not included.</p>
+        <p className="text-muted">No foods match &quot;{q}&quot;. Packaged brands are not included.</p>
         <Link prefetch={false} href={newFoodHref(q)} className="inline-block rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-bg hover:opacity-90">
           Add this food
         </Link>

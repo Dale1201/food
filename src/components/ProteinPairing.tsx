@@ -12,7 +12,7 @@ import type { FoodDetail } from '@/lib/types';
 const TYPICAL_LABEL = { food_type: 'typical', estimated: 'est.' } as const;
 
 function headline(p: Pairing): string {
-  if (p.kind === 'typical') return p.gap ? `Low in ${EAA_NAMES[p.gap]}` : 'Other protein foods fill the gaps';
+  if (p.kind === 'typical') return p.gap ? `Low in ${EAA_NAMES[p.gap]}` : 'Add a complete protein';
   const [first] = p.suggestions;
   return first ? `Try ${first.name.toLowerCase()}, ${first.amount.label} (${first.amount.grams} g)` : 'Needs more than one other food';
 }
@@ -21,8 +21,8 @@ function intro(p: Pairing, grams: number): string {
   if (p.kind === 'measured') {
     const serving = `${formatAmount(grams)} g`;
     return p.suggestions.length
-      ? `This food is low in ${EAA_NAMES[p.gap]}. Any one of these makes the protein complete together with ${serving} of it.`
-      : `This food is low in ${EAA_NAMES[p.gap]}. No usual portion of one other food makes the protein in ${serving} of it complete.`;
+      ? `This food is low in ${EAA_NAMES[p.gap]}. Eat ${serving} of it with any one of these to make the protein complete.`
+      : `This food is low in ${EAA_NAMES[p.gap]}. A usual portion of one other food is not enough to make the protein in ${serving} of it complete.`;
   }
   if (!p.gap) return 'The amino acids in this food have not been measured. These foods have complete protein.';
   const from = p.basis === 'estimated' ? 'A similar food is' : 'Foods of this type are usually';
@@ -71,7 +71,7 @@ export function ProteinPairing({ db, food, grams, diet }: { db: Db; food: FoodDe
             : pairing.partners.map((p) => <Row key={p.id} id={p.id} name={p.name} />)}
         </ul>
         {/* https://www.betterhealth.vic.gov.au/health/healthyliving/vegetarian-and-vegan-eating */}
-        <p className="text-xs text-muted">These do not need to be eaten in the same meal.</p>
+        <p className="text-xs text-muted">The foods do not need to be in the same meal.</p>
       </div>
     </details>
   );

@@ -3,7 +3,7 @@ import { macroSource, menuSummary } from './menu';
 
 test('an item says whether its macros are official or third party', () => {
   expect(macroSource([{ key: 'energy_kj', quality: 'official' }, { key: 'iron', quality: 'estimated' }])).toMatch(/official nutrition guide/);
-  expect(macroSource([{ key: 'energy_kj', quality: 'reported' }])).toMatch(/3rd-party/);
+  expect(macroSource([{ key: 'energy_kj', quality: 'reported' }])).toBe('Macros from CalorieKing.');
 });
 
 test('a menu says how much of it is official', () => {

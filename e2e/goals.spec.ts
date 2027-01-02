@@ -93,7 +93,7 @@ test('the energy estimate becomes the goal only when asked, and the body details
 test('no energy estimate under 18, in pregnancy or while breastfeeding', async ({ page }) => {
   await page.goto('/profile');
   await enter(page, 'Age', '17');
-  await expect(page.getByText('not offered under 18')).toBeVisible();
+  await expect(page.getByText('not offered to under-18s')).toBeVisible();
   await expect(page.getByLabel('Height (cm)')).toHaveCount(0);
   await enter(page, 'Age', '30');
   await expect(page.getByLabel('Height (cm)')).toBeVisible();

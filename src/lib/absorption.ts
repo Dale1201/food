@@ -126,7 +126,7 @@ const RULES: Rule[] = [
     tip: (c) =>
       VITAMIN_C_SOURCE.test(c.category) && !NOT_A_SERVING.test(c.name) && givesVitaminC(c)
         ? {
-            title: 'Pairs well with iron from plants',
+            title: 'Have it with plant foods that contain iron',
             text: 'The vitamin C in this helps you absorb more iron from foods such as lentils, tofu or wholegrain bread in the same meal.',
           }
         : null,
@@ -145,7 +145,7 @@ const RULES: Rule[] = [
       return {
         nutrient: hasA ? 'vit_a' : 'vit_k',
         title: 'Eat it with some fat',
-        text: `Fat helps you absorb the ${vitamins} in this, and it has little of its own. Olive oil, avocado or ${c.diet === 'vegan' ? 'nuts' : 'egg'} would do.`,
+        text: `Fat helps you absorb the ${vitamins} in this food, which has little fat itself. Add olive oil, avocado or ${c.diet === 'vegan' ? 'nuts' : 'egg'}.`,
       };
     },
   },
@@ -157,7 +157,7 @@ const RULES: Rule[] = [
       hasPlantIron(c, IRON_RICH_SHARE)
         ? {
             title: 'Keep tea and coffee for later',
-            text: 'Tea and coffee reduce how much of this iron you absorb. If you tend to run low on iron, have them between meals.',
+            text: 'Tea and coffee reduce how much of this iron you absorb. If your iron tends to be low, have them between meals.',
           }
         : null,
   },
@@ -168,8 +168,8 @@ const RULES: Rule[] = [
     tip: (c) =>
       (/^tea, regular, prepared/i.test(c.category) && !/chai mix/i.test(c.name)) || /^beverages, tea, (black|green), brewed/i.test(c.name)
         ? {
-            title: 'Between meals is better for iron',
-            text: 'Tea with a meal reduces the iron you absorb from plant foods. If you tend to run low on iron, wait at least an hour after eating.',
+            title: 'To absorb more iron, drink it between meals',
+            text: 'Tea with a meal reduces the iron you absorb from plant foods. If your iron tends to be low, wait at least an hour after eating.',
           }
         : null,
   },
@@ -180,7 +180,7 @@ const RULES: Rule[] = [
     tip: (c) =>
       /^coffee beverage/i.test(c.category) || /^beverages, coffee, (brewed|instant.*prepared with water)/i.test(c.name)
         ? {
-            title: 'Before a meal is better for iron',
+            title: 'To absorb more iron, drink it before a meal',
             text: 'Coffee with a meal, or an hour after it, reduces the iron you absorb. In one small study, coffee an hour before the meal had no effect.',
           }
         : null,

@@ -163,7 +163,7 @@ export function labelWarnings(label: PacketLabel): string[] {
       out.push(`Energy does not match the protein, fat and carbohydrate.${hint}`);
     }
   } else if (energy > PURE_FAT_KJ * 1.05 * (max / 100)) {
-    out.push('Energy is higher than pure fat.');
+    out.push('Energy is higher than in pure fat.');
   }
   return out;
 }

@@ -155,7 +155,7 @@ function Results({ rows, filters }: { rows: FastFoodRow[]; filters: FastFoodFilt
     <div>
       {limited && (
         <p className="text-xs leading-relaxed text-muted">
-          {sizeRule(filters) === 'largest' ? 'Shown at the largest size within your limits.' : 'Shown at the usual serve, or the closest size that fits.'} Items with no published value are left out.
+          {sizeRule(filters) === 'largest' ? 'Each item is shown at the largest size within your limits.' : 'Each item is shown at its usual serve, or the closest size that fits.'} Items with no published value are left out.
         </p>
       )}
       <ol className="mt-1 divide-y divide-line" data-testid="fast-food-results">

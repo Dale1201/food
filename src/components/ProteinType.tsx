@@ -2,7 +2,7 @@ import { EAA_NAMES } from '@/lib/protein';
 import type { FoodSummary } from '@/lib/types';
 
 const BASIS_NOTE = {
-  amino_acids: 'from measured amino acids',
+  amino_acids: 'measured amino acids',
   food_type: 'typical for this food type',
   estimated: 'estimated from a similar food',
 } as const;

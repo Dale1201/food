@@ -54,7 +54,7 @@ export function MealSearch({ mealName, onPick }: { mealName: string; onPick: (fo
           ))}
           <li className="border-t border-line">
             <Link prefetch={false} href={newFoodHref(q, mealName.toLowerCase())} className="flex items-center px-3 py-2 text-sm text-accent hover:bg-bg max-sm:min-h-11">
-              Add a food from its packet label
+              Add a food from its label
             </Link>
           </li>
         </ul>

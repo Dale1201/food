@@ -18,7 +18,7 @@ test('a food page names the source of its macros', async ({ page }) => {
   await expect(page.getByText("Macros from the chain's official nutrition guide.")).toBeVisible();
   await expect(page.getByRole('link', { name: 'Source' })).toHaveAttribute('href', /^https:\/\/www\.hungryjacks\.com\.au\//);
   await page.goto('/food?id=hungry-jacks-au-whopper');
-  await expect(page.getByText('Macros from a 3rd-party nutrition database.')).toBeVisible();
+  await expect(page.getByText('Macros from CalorieKing.')).toBeVisible();
 });
 
 test.describe('on a 360px phone', () => {

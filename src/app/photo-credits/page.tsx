@@ -11,7 +11,7 @@ export default function PhotoCreditsPage() {
       <header className="max-w-prose space-y-2">
         <h1 className="text-2xl font-semibold tracking-tight">Photo credits</h1>
         <p className="text-sm text-muted">
-          All photos come from Wikimedia Commons and were cropped or padded to a square and made smaller. The photographers do not endorse this app.
+          All photos come from Wikimedia Commons. Each one was cropped or padded to a square, then made smaller. The photographers do not endorse this app.
         </p>
         <Link href="/profile" className="inline-block py-2.5 text-sm text-accent underline">
           Back to Profile

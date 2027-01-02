@@ -126,10 +126,10 @@ test('expanded US section resets for a new search; chips have full-name labels',
   await expect(page.getByRole('link', { name: 'Poached egg' })).toBeVisible();
 });
 
-test('finder can sort a nutrient by overall score', async ({ page }) => {
+test('finder can sort a nutrient by health score', async ({ page }) => {
   await page.goto('/finder?n=iron&b=serve');
-  await page.getByText('Overall score', { exact: true }).click();
-  await expect(page.getByRole('radio', { name: 'Overall score' })).toBeChecked();
+  await page.getByRole('group', { name: 'Sort by' }).getByText('Health score').click();
+  await expect(page.getByRole('radio', { name: 'Health score' })).toBeChecked();
   await expect(page).toHaveURL(/s=score/);
   const grades = await page.getByTestId('finder-grade').allInnerTexts();
   expect(grades.length).toBeGreaterThan(5);
@@ -295,7 +295,7 @@ test('finder lists only foods that contain the nutrient', async ({ page }) => {
   await page.getByLabel('Nutrient').selectOption('Alcohol');
   await expect(page.getByRole('heading', { name: 'Foods highest in alcohol' })).toBeVisible();
   await expect(page.getByTestId('finder-results')).not.toContainText(/(^|\D)0 g/);
-  await page.getByText('Overall score', { exact: true }).click();
+  await page.getByRole('group', { name: 'Sort by' }).getByText('Health score').click();
   await expect(page).toHaveURL(/s=score/);
   await expect(page.getByTestId('finder-results')).not.toContainText(/(^|\D)0 g/);
   await page.getByLabel('Nutrient').selectOption('Omega-6 (linoleic acid)');

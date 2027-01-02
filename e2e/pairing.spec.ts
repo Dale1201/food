@@ -41,13 +41,13 @@ test('a food typed by its kind shows typical partners without amounts', async ({
   await expect(pairing(page)).toContainText('Low in lysine (typical)');
   await pairing(page).getByText('Complete the protein').click();
   await expect(pairing(page).getByRole('link').first()).toHaveText('Cooked lentils');
-  await expect(pairing(page)).toContainText('do not need to be eaten in the same meal');
+  await expect(pairing(page)).toContainText('The foods do not need to be in the same meal.');
 });
 
 test('gelatine is beyond the help of one other food', async ({ page }) => {
   await page.goto('/food?id=fsanz-F004196');
   await pairing(page).getByText('Complete the protein').click();
-  await expect(pairing(page)).toContainText('No usual portion of one other food');
+  await expect(pairing(page)).toContainText('A usual portion of one other food is not enough');
   await expect(pairing(page).getByRole('link')).toHaveCount(0);
 });
 

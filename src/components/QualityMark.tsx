@@ -2,8 +2,8 @@ import type { Quality } from '@/lib/types';
 
 const MARKS: Record<Exclude<Quality, 'measured'>, [text: string, cls: string, title: string]> = {
   official: ['official', 'text-accent', "From the chain's official nutrition guide"],
-  label: ['label', 'text-muted', 'Copied from a packet label'],
-  reported: ['3rd-party', 'text-muted', 'From a 3rd-party nutrition database'],
+  label: ['label', 'text-muted', 'Copied from a label'],
+  reported: ['3rd-party', 'text-muted', 'From CalorieKing'],
   estimated: ['est.', 'text-warn', 'Estimated from a similar food'],
 };
 

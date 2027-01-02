@@ -56,7 +56,7 @@ test('an amount still being typed survives pressing another control', async ({ p
   await expect(page).toHaveURL(/c=protein-min-12$/);
   await expect(page.getByRole('button', { name: 'Add another condition' })).toBeFocused();
   await amount(page, 1).fill('15');
-  await page.getByText('Overall score', { exact: true }).click();
+  await page.getByRole('group', { name: 'Sort by' }).getByText('Health score').click();
   await expect(page).toHaveURL(/c=protein-min-15&s=score$/);
 });
 
