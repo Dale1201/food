@@ -90,3 +90,17 @@ jobs:
           else
             gh release create "$TAG" Yolk.apk --target "$GITHUB_SHA" --title "Yolk build ${{ github.run_number }}" --generate-notes --latest
           fi
+
+      # Tags stay, so an old build can still be rebuilt. A failed delete is retried on the next push.
+      - name: Keep only the newest 3 releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: build-${{ github.run_number }}
+        run: |
+          tags=$(gh release list --limit 100 --json tagName --jq '
+            [.[].tagName | select(test("^build-[0-9]+$"))]
+            | sort_by(ltrimstr("build-") | tonumber) | reverse | .[3:][] | select(. != env.TAG)')
+          for tag in $tags; do
+            gh release delete "$tag" --yes || echo "::warning::Could not delete release $tag"
+          done

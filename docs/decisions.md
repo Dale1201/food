@@ -10,6 +10,7 @@ Agreed with the user, and not visible from the code alone.
 - Each device keeps its own profile, goals, favourites, saved meals, own foods, compare list and "My day".
   Nothing syncs between them, but a backup file from the Profile page can be restored on another device.
 - Every push to `master` publishes the APK, food data included, as a public GitHub release.
+  Only the newest 3 releases are kept, but every `build-*` git tag stays.
   FSANZ licenses its data under CC BY 4.0, so the credit on the Profile page has to stay.
   The same goes for the NHMRC credit for the daily targets.
 - "My day" is one working day. Dated history was declined.
